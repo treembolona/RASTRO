@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RASTRO — Antiparras 100% Oficial</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{border-radius:0 !important;box-shadow:none !important;}
+  html,body{background:#FFFFFF;color:#0A0A0A;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  .font-head{font-family:'Barlow Condensed',sans-serif;letter-spacing:0.04em;}
+  .tr04{letter-spacing:0.04em;}
+  .tr08{letter-spacing:0.08em;}
+  .tr12{letter-spacing:0.12em;}
+  .scroll-lock{overflow:hidden;}
+  .cart-slide,.modal-slide{transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+  .cart-slide.open,.modal-slide.open{transform:translateX(0);}
+  .modal-fade{opacity:0;pointer-events:none;transition:opacity .25s ease;}
+  .modal-fade.open{opacity:1;pointer-events:auto;}
+  .card-hover .quick-add{opacity:0;transform:translateY(8px);transition:all .25s ease;}
+  .card-hover:hover .quick-add{opacity:1;transform:translateY(0);}
+  .card-hover .img-alt{opacity:0;transition:opacity .4s ease;}
+  .card-hover:hover .img-alt{opacity:1;}
+  .card-hover:hover .img-main{opacity:0;}
+  .img-main{transition:opacity .4s ease;}
+  .card-hover .product-visual{transition:transform .6s ease;}
+  .card-hover:hover .product-visual{transform:scale(1.05);}
+  .nav-link{position:relative;}
+  .nav-link::after{content:"";position:absolute;left:0;right:0;bottom:-24px;height:2px;background:#0A0A0A;transform:scaleX(0);transform-origin:left;transition:transform .2s ease;}
+  .nav-link:hover::after{transform:scaleX(1);}
+  .filter-btn.active{background:#0A0A0A;color:#fff;}
+  .no-scrollbar::-webkit-scrollbar{display:none;}
+  .no-scrollbar{scrollbar-width:none;}
+  .tile{position:relative;overflow:hidden;}
+  .tile .tile-arrow{transition:transform .25s ease;}
+  .tile:hover .tile-arrow{transform:translateX(6px);}
+  .tile .tile-visual{transition:transform .5s ease;}
+  .tile:hover .tile-visual{transform:scale(1.06);}
+  .marquee{animation:tick 35s linear infinite;}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .pulse-dot{animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .reveal{opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.2,.6,.3,1);}
+  .reveal.in{opacity:1;transform:none;}
+  .ig-tile{overflow:hidden;position:relative;}
+  .ig-tile .ig-visual{transition:transform .5s ease;}
+  .ig-tile:hover .ig-visual{transform:scale(1.08);}
+  select{appearance:none;background-image:none;}
+  .wa-float{animation:floaty 3s ease-in-out infinite;}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .star{color:#FFB800;}
+  .cat-pill{background:#fff;color:#0A0A0A;transition:all .2s ease;}
+  .cat-pill:hover,.cat-pill.active{background:#0A0A0A;color:#fff;}
+</style>
+</head>
+<body>
+
+<!-- TOP UTILITY BAR -->
+<div style="height:36px;background:#0A0A0A;" class="w-full flex items-center overflow-hidden">
+  <div class="marquee whitespace-nowrap flex text-white text-[11px] font-medium uppercase tr12">
+    <div class="flex items-center gap-10 px-6">
+      <span>COMPRÁ HOY, SALE MAÑANA</span><span class="text-white/30">●</span>
+      <span>3 Y 6 CUOTAS SIN INTERÉS</span><span class="text-white/30">●</span>
+      <span>10% OFF TRANSFERENCIA</span><span class="text-white/30">●</span>
+      <span>ENVÍO GRATIS SUPERANDO $150.000</span><span class="text-white/30">●</span>
+      <span>DISTRIBUIDOR ESPECIALIZADO 100%</span><span class="text-white/30">●</span>
+    </div>
+    <div class="flex items-center gap-10 px-6" aria-hidden="true">
+      <span>COMPRÁ HOY, SALE MAÑANA</span><span class="text-white/30">●</span>
+      <span>3 Y 6 CUOTAS SIN INTERÉS</span><span class="text-white/30">●</span>
+      <span>10% OFF TRANSFERENCIA</span><span class="text-white/30">●</span>
+      <span>ENVÍO GRATIS SUPERANDO $150.000</span><span class="text-white/30">●</span>
+      <span>DISTRIBUIDOR ESPECIALIZADO 100%</span><span class="text-white/30">●</span>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header style="border-bottom:1px solid #E5E5E5;" class="sticky top-0 z-40 bg-white">
+  <div class="max-w-[1440px] mx-auto px-6 h-[72px] flex items-center justify-between">
+    <a href="#" class="font-head italic font-extrabold text-[28px] text-[#0A0A0A] leading-none">RASTRO</a>
+    <nav class="hidden lg:flex items-center gap-10">
+      <a href="#catalogo" class="nav-link filter-link font-head font-bold text-[14px] uppercase tr04" data-filter="ARMEGA">ARMEGA</a>
+      <a href="#catalogo" class="nav-link filter-link font-head font-bold text-[14px] uppercase tr04" data-filter="RACECRAFT 2">RACECRAFT 2</a>
+      <a href="#catalogo" class="nav-link filter-link font-head font-bold text-[14px] uppercase tr04" data-filter="ACCURI 2">ACCURI 2</a>
+      <a href="#catalogo" class="nav-link filter-link font-head font-bold text-[14px] uppercase tr04" data-filter="STRATA 2">STRATA 2</a>
+      <a href="#catalogo" class="nav-link filter-link font-head font-bold text-[14px] uppercase tr04" data-filter="LENTES">LENTES</a>
+    </nav>
+    <div class="flex items-center gap-5">
+      <button aria-label="Buscar" class="w-5 h-5 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button id="openCart" class="font-head font-bold text-[14px] uppercase tr04 hover:text-[#E10600] transition-colors flex items-center gap-1.5">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>(<span id="cartCount">0</span>)</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative w-full overflow-hidden" style="height:88vh;min-height:600px;background:#0A0A0A;">
+  <div class="absolute inset-0" id="heroCanvas"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20"></div>
+  <div class="relative h-full max-w-[1440px] mx-auto px-6 flex flex-col justify-end pb-16 md:pb-24">
+    <div class="flex items-center gap-3 mb-5">
+      <span class="w-10 h-[2px] bg-[#E10600]"></span>
+      <p class="text-white text-[12px] uppercase tr12 font-semibold">DROP 04 // ESPECIALISTAS 100%</p>
+      <span class="hidden md:inline-flex items-center gap-2 ml-3 border border-white/30 px-2.5 py-1">
+        <span class="w-1.5 h-1.5 bg-[#E10600] pulse-dot"></span>
+        <span class="text-white text-[10px] uppercase tr12 font-semibold">EN VIVO · 23 PERSONAS VIENDO</span>
+      </span>
+    </div>
+    <h1 class="font-head font-extrabold text-white uppercase leading-[0.9] text-[52px] md:text-[86px] lg:text-[104px] max-w-5xl">
+      VISIÓN SIN LÍMITES<br/>EN PISTA.
+    </h1>
+    <p class="text-white/80 text-[14px] md:text-[16px] max-w-xl mt-6 leading-relaxed">
+      Somos distribuidores especializados en antiparras <strong class="text-white">100%</strong>. Stock real, garantía oficial y asesoramiento de pista.
+    </p>
+    <div class="flex flex-wrap items-center gap-3 mt-8">
+      <a href="#catalogo" class="inline-block bg-white text-[#0A0A0A] px-8 py-4 font-bold text-[13px] uppercase tr08 hover:bg-[#E10600] hover:text-white transition-colors">
+        VER COLECCIÓN
+      </a>
+      <a href="#tecnologia" class="inline-block border border-white text-white px-8 py-4 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors">
+        TECNOLOGÍA HIPER
+      </a>
+    </div>
+  </div>
+  <div class="absolute bottom-6 right-6 hidden md:flex items-center gap-2 text-white/60 text-[10px] uppercase tr12 font-mono">
+    <span>01</span><span class="w-6 h-[1px] bg-white/40"></span><span>SCROLL</span>
+  </div>
+</section>
+
+<!-- SHOP BY DISCIPLINE -->
+<section class="bg-white py-16 md:py-20 reveal">
+  <div class="max-w-[1440px] mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-[12px] uppercase tr12 text-[#737373] font-semibold mb-2">01 / COMPRÁ POR DISCIPLINA</p>
+        <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">ELEGÍ TU PISTA</h2>
+      </div>
+      <p class="text-[13px] text-[#737373] max-w-sm leading-relaxed">
+        Cada modelo está pensado para un uso específico. Filtrá por disciplina para ver lo que te sirve.
+      </p>
+    </div>
+    <div id="discTiles" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section class="bg-white pb-20 border-t border-[#E5E5E5] reveal">
+  <div class="max-w-[1440px] mx-auto px-6 py-10 flex items-end justify-between flex-wrap gap-4">
+    <div>
+      <p class="text-[12px] uppercase tr12 text-[#737373] font-semibold mb-2">02 / BESTSELLERS 2026</p>
+      <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">LO MÁS VENDIDO</h2>
+    </div>
+    <div class="flex gap-2">
+      <button id="bsPrev" aria-label="Anterior" class="w-11 h-11 border border-[#0A0A0A] flex items-center justify-center hover:bg-[#0A0A0A] hover:text-white transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button id="bsNext" aria-label="Siguiente" class="w-11 h-11 border border-[#0A0A0A] flex items-center justify-center hover:bg-[#0A0A0A] hover:text-white transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="bestsellerTrack" class="flex gap-5 px-6 md:pl-[calc((100vw-1440px)/2+24px)] overflow-x-auto no-scrollbar scroll-smooth"></div>
+</section>
+
+<!-- NEW IN -->
+<section class="bg-[#FAFAFA] pb-20 border-t border-[#E5E5E5] reveal">
+  <div class="max-w-[1440px] mx-auto px-6 py-10 flex items-end justify-between flex-wrap gap-4">
+    <div>
+      <p class="text-[12px] uppercase tr12 text-[#737373] font-semibold mb-2">NUEVO INGRESO · DICIEMBRE 2026</p>
+      <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">NEW IN</h2>
+    </div>
+    <div class="flex gap-2">
+      <button id="newPrev" class="w-11 h-11 border border-[#0A0A0A] flex items-center justify-center hover:bg-[#0A0A0A] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button id="newNext" class="w-11 h-11 border border-[#0A0A0A] flex items-center justify-center hover:bg-[#0A0A0A] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+  <div id="newInTrack" class="flex gap-5 px-6 md:pl-[calc((100vw-1440px)/2+24px)] overflow-x-auto no-scrollbar scroll-smooth"></div>
+</section>
+
+<!-- SALE -->
+<section class="bg-[#0A0A0A] text-white pb-20 reveal">
+  <div class="max-w-[1440px] mx-auto px-6 py-10 flex items-end justify-between flex-wrap gap-4">
+    <div class="flex items-center gap-4">
+      <span class="bg-[#E10600] text-white px-3 py-1 font-head font-extrabold text-[14px] uppercase tr08">SALE</span>
+      <div>
+        <p class="text-[12px] uppercase tr12 text-white/50 font-semibold mb-2">DESCUENTOS POR TIEMPO LIMITADO</p>
+        <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">RASTRO SALE</h2>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <button id="salePrev" class="w-11 h-11 border border-white flex items-center justify-center hover:bg-white hover:text-[#0A0A0A]"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button id="saleNext" class="w-11 h-11 border border-white flex items-center justify-center hover:bg-white hover:text-[#0A0A0A]"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+  <div id="saleTrack" class="flex gap-5 px-6 md:pl-[calc((100vw-1440px)/2+24px)] overflow-x-auto no-scrollbar scroll-smooth"></div>
+</section>
+
+<!-- CATÁLOGO -->
+<section id="catalogo" class="bg-[#FAFAFA] py-20 border-t border-[#E5E5E5] reveal">
+  <div class="max-w-[1440px] mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-[12px] uppercase tr12 text-[#737373] font-semibold mb-2">03 / CATÁLOGO COMPLETO</p>
+        <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">ANTIPARRAS 100%</h2>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button data-lensfilter="ALL" class="filter-btn active font-head font-bold text-[12px] uppercase tr08 px-4 py-2.5 border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">TODOS</button>
+        <button data-lensfilter="ESPEJADO" class="filter-btn font-head font-bold text-[12px] uppercase tr08 px-4 py-2.5 border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">ESPEJADAS</button>
+        <button data-lensfilter="TRANSPARENTE" class="filter-btn font-head font-bold text-[12px] uppercase tr08 px-4 py-2.5 border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">TRANSPARENTES</button>
+        <select id="sort" class="font-head font-bold text-[12px] uppercase tr08 px-4 py-2.5 border border-[#0A0A0A] bg-white cursor-pointer">
+          <option value="default">ORDENAR POR</option>
+          <option value="price-asc">PRECIO ↑</option>
+          <option value="price-desc">PRECIO ↓</option>
+          <option value="name">NOMBRE A-Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 mb-8 flex-wrap">
+      <span class="text-[11px] uppercase tr08 text-[#737373] font-semibold">FILTRO:</span>
+      <button data-cat="ALL" class="cat-pill active text-[12px] uppercase tr04 font-semibold px-3 py-1.5 border border-[#0A0A0A]">TODAS</button>
+      <button data-cat="ARMEGA" class="cat-pill text-[12px] uppercase tr04 font-semibold px-3 py-1.5 border border-[#0A0A0A]">ARMEGA</button>
+      <button data-cat="RACECRAFT 2" class="cat-pill text-[12px] uppercase tr04 font-semibold px-3 py-1.5 border border-[#0A0A0A]">RACECRAFT 2</button>
+      <button data-cat="ACCURI 2" class="cat-pill text-[12px] uppercase tr04 font-semibold px-3 py-1.5 border border-[#0A0A0A]">ACCURI 2</button>
+      <button data-cat="STRATA 2" class="cat-pill text-[12px] uppercase tr04 font-semibold px-3 py-1.5 border border-[#0A0A0A]">STRATA 2</button>
+      <button data-cat="LENTES" class="cat-pill text-[12px] uppercase tr04 font-semibold px-3 py-1.5 border border-[#0A0A0A]">LENTES</button>
+      <span id="resultCount" class="ml-auto text-[11px] uppercase tr08 text-[#737373] font-semibold">—</span>
+    </div>
+    <div id="grid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12"></div>
+  </div>
+</section>
+
+<!-- EDITORIAL / PILOTO -->
+<section class="bg-[#0A0A0A] text-white reveal">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+    <div class="lg:col-span-7 relative min-h-[420px] lg:min-h-[640px] overflow-hidden">
+      <div id="editorialVisual" class="absolute inset-0"></div>
+      <div class="absolute inset-0 bg-gradient-to-br from-black/60 via-transparent to-black/50"></div>
+      <div class="absolute top-6 left-6 flex items-center gap-2">
+        <span class="w-6 h-[2px] bg-[#E10600]"></span>
+        <span class="text-[10px] uppercase tr12 font-semibold text-white">EDITORIAL · PIT NOTES</span>
+      </div>
+      <div class="absolute bottom-6 left-6 text-[11px] uppercase tr08 text-white/70 font-mono">
+        PISTA GENERAL ROCA · PATAGONIA
+      </div>
+    </div>
+    <div class="lg:col-span-5 p-10 md:p-14 flex flex-col justify-center">
+      <p class="text-[12px] uppercase tr12 text-white/50 font-semibold mb-4">RESPALDO PRO</p>
+      <blockquote class="font-head font-extrabold text-[32px] md:text-[42px] uppercase leading-[0.95] mb-6">
+        "La Armega HiPER me da campo de visión real cuando la pista se rompe. No cambio más de marca."
+      </blockquote>
+      <div class="flex items-center gap-4 border-t border-white/15 pt-5 mb-8">
+        <div class="w-12 h-12 bg-white/10 flex items-center justify-center font-head font-extrabold text-[18px]">M.F.</div>
+        <div>
+          <p class="font-head font-bold text-[16px] uppercase tr04">MATÍAS FERREYRA</p>
+          <p class="text-[11px] text-white/60 uppercase tr08">MX2 · CAMPEONATO NACIONAL ARG</p>
+        </div>
+      </div>
+      <button onclick="filterByCat('ARMEGA')" class="inline-block border border-white text-white px-8 py-4 font-bold text-[13px] uppercase tr08 hover:bg-[#E10600] hover:border-[#E10600] transition-colors w-fit">
+        VER LA ARMEGA HIPER
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TECNOLOGÍA -->
+<section id="tecnologia" class="bg-white py-20 border-t border-[#E5E5E5] reveal">
+  <div class="max-w-[1440px] mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <p class="text-[12px] uppercase tr12 text-[#737373] font-semibold mb-3">04 / INNOVACIÓN 100%</p>
+      <h2 class="font-head font-extrabold text-[40px] md:text-[56px] uppercase leading-none mb-5">TECNOLOGÍA ULTRA HD</h2>
+      <p class="text-[14px] text-[#737373] leading-relaxed">
+        Cada antiparra 100% se desarrolla con feedback real de pilotos profesionales del Supercross y MX World Championship.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 border-y border-[#E5E5E5]">
+      <div class="p-10 md:border-r border-[#E5E5E5] border-b md:border-b-0">
+        <span class="font-head font-extrabold text-[11px] uppercase tr12 text-[#E10600]">01</span>
+        <div class="w-14 h-14 border border-[#0A0A0A] flex items-center justify-center my-5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h4 class="font-head font-extrabold uppercase text-[20px] tr04 mb-3">LENTE INYECTADO 2MM</h4>
+        <p class="text-[13px] text-[#737373] leading-relaxed">
+          Policarbonato irrompible de alta densidad con anti-rayas y anti-niebla permanente de fábrica.
+        </p>
+      </div>
+      <div class="p-10 md:border-r border-[#E5E5E5] border-b md:border-b-0">
+        <span class="font-head font-extrabold text-[11px] uppercase tr12 text-[#E10600]">02</span>
+        <div class="w-14 h-14 border border-[#0A0A0A] flex items-center justify-center my-5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.8"><path d="M4 12h16M12 4v16M6 6l12 12M18 6 6 18"/></svg>
+        </div>
+        <h4 class="font-head font-extrabold uppercase text-[20px] tr04 mb-3">LIBERACIÓN 6 PUNTOS</h4>
+        <p class="text-[13px] text-[#737373] leading-relaxed">
+          Sistema de cambio de lente rápido sin herramientas. Reemplazás el lente entre mangas en menos de 10 segundos.
+        </p>
+      </div>
+      <div class="p-10">
+        <span class="font-head font-extrabold text-[11px] uppercase tr12 text-[#E10600]">03</span>
+        <div class="w-14 h-14 border border-[#0A0A0A] flex items-center justify-center my-5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.8"><rect x="3" y="5" width="18" height="14"/><path d="M3 10h18M3 14h18M8 5v14M16 5v14"/></svg>
+        </div>
+        <h4 class="font-head font-extrabold uppercase text-[20px] tr04 mb-3">ESPUMA TRIPLE CAPA</h4>
+        <p class="text-[13px] text-[#737373] leading-relaxed">
+          Espuma facial perforada con capa exterior de velvetex. Disipa el sudor y mantiene la visión clara.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GEAR GUIDE -->
+<section class="bg-[#0A0A0A] text-white py-16 reveal">
+  <div class="max-w-[1440px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-5">
+      <p class="text-[12px] uppercase tr12 text-white/50 font-semibold mb-3">05 / GEAR GUIDE</p>
+      <h2 class="font-head font-extrabold uppercase text-[40px] md:text-[52px] leading-none mb-5">¿CUÁL ELEGIR?</h2>
+      <p class="text-[14px] text-white/70 leading-relaxed mb-6">
+        Comparación directa entre los tres modelos principales. Elegí según nivel de impacto, presupuesto y tipo de pista.
+      </p>
+      <a href="https://wa.me/5492974000000?text=Hola%20RASTRO%2C%20necesito%20asesoramiento%20sobre%20qu%C3%A9%20antiparra%20elegir" target="_blank" class="inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors">
+        CONSULTAR POR WHATSAPP
+      </a>
+    </div>
+    <div class="lg:col-span-7 overflow-x-auto">
+      <table class="w-full border-collapse min-w-[560px]">
+        <thead>
+          <tr class="border-b border-white/15">
+            <th class="text-left py-4 pr-4 text-[11px] uppercase tr08 text-white/50 font-semibold w-[32%]">ESPEC.</th>
+            <th class="text-left py-4 px-4"><div class="font-head font-extrabold text-[20px] uppercase">ARMEGA</div><div class="text-[10px] uppercase tr08 text-[#E10600] font-semibold">TOP</div></th>
+            <th class="text-left py-4 px-4"><div class="font-head font-extrabold text-[20px] uppercase">RACECRAFT 2</div><div class="text-[10px] uppercase tr08 text-white/50 font-semibold">RACE</div></th>
+            <th class="text-left py-4 pl-4"><div class="font-head font-extrabold text-[20px] uppercase">ACCURI 2</div><div class="text-[10px] uppercase tr08 text-white/50 font-semibold">TRAIN</div></th>
+          </tr>
+        </thead>
+        <tbody class="text-[13px]">
+          <tr class="border-b border-white/10"><td class="py-3.5 pr-4 text-white/50 uppercase tr04">Lente</td><td class="py-3.5 px-4">2mm HiPER</td><td class="py-3.5 px-4">1.8mm</td><td class="py-3.5 pl-4">1.5mm</td></tr>
+          <tr class="border-b border-white/10"><td class="py-3.5 pr-4 text-white/50 uppercase tr04">Visión</td><td class="py-3.5 px-4">210°</td><td class="py-3.5 px-4">195°</td><td class="py-3.5 pl-4">180°</td></tr>
+          <tr class="border-b border-white/10"><td class="py-3.5 pr-4 text-white/50 uppercase tr04">Nasal</td><td class="py-3.5 px-4">Removible</td><td class="py-3.5 px-4">Fijo</td><td class="py-3.5 pl-4">—</td></tr>
+          <tr class="border-b border-white/10"><td class="py-3.5 pr-4 text-white/50 uppercase tr04">Correa</td><td class="py-3.5 px-4">50mm x3</td><td class="py-3.5 px-4">45mm x2</td><td class="py-3.5 pl-4">40mm x1</td></tr>
+          <tr><td class="py-3.5 pr-4 text-white/50 uppercase tr04">Desde</td><td class="py-3.5 px-4 font-head font-extrabold text-[18px]">$165.000</td><td class="py-3.5 px-4 font-head font-extrabold text-[18px]">$128.000</td><td class="py-3.5 pl-4 font-head font-extrabold text-[18px]">$89.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS / TESTIMONIALS -->
+<section class="bg-white py-20 border-t border-[#E5E5E5] reveal">
+  <div class="max-w-[1440px] mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <p class="text-[12px] uppercase tr12 text-[#737373] font-semibold mb-2">06 / OPINIONES VERIFICADAS</p>
+        <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">LO QUE DICEN LOS PILOTOS</h2>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="flex gap-0.5 star text-[22px]">★★★★★</div>
+        <div>
+          <p class="font-head font-extrabold text-[18px]">4.9 / 5</p>
+          <p class="text-[11px] uppercase tr08 text-[#737373] font-semibold">BASADO EN 347 COMPRAS</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="border border-[#E5E5E5] p-7 bg-white">
+        <div class="star text-[16px] mb-3">★★★★★</div>
+        <p class="text-[14px] leading-relaxed mb-5">"Tengo la Armega HiPER hace 4 meses y es otra cosa comparada con mis viejas. Visión brutal, el lente no se rompe ni con una piedra. Súper recomendadas."</p>
+        <div class="flex items-center gap-3 border-t border-[#E5E5E5] pt-4">
+          <div class="w-10 h-10 bg-[#0A0A0A] text-white flex items-center justify-center font-head font-extrabold text-[13px]">LN</div>
+          <div>
+            <p class="font-head font-bold uppercase text-[13px] tr04">LUCAS NAVARRO</p>
+            <p class="text-[11px] text-[#737373] uppercase tr08">COMODORO · COMPRA VERIFICADA</p>
+          </div>
+        </div>
+      </div>
+      <div class="border border-[#E5E5E5] p-7 bg-white">
+        <div class="star text-[16px] mb-3">★★★★★</div>
+        <p class="text-[14px] leading-relaxed mb-5">"Fausto me asesoró por WhatsApp para elegir entre Racecraft y Armega. Me dio la posta, compré la Racecraft 2 y me llegó en 4 días a Mendoza. Impecable."</p>
+        <div class="flex items-center gap-3 border-t border-[#E5E5E5] pt-4">
+          <div class="w-10 h-10 bg-[#E10600] text-white flex items-center justify-center font-head font-extrabold text-[13px]">MD</div>
+          <div>
+            <p class="font-head font-bold uppercase text-[13px] tr04">MARTÍN DÍAZ</p>
+            <p class="text-[11px] text-[#737373] uppercase tr08">MENDOZA · COMPRA VERIFICADA</p>
+          </div>
+        </div>
+      </div>
+      <div class="border border-[#E5E5E5] p-7 bg-white">
+        <div class="star text-[16px] mb-3">★★★★★</div>
+        <p class="text-[14px] leading-relaxed mb-5">"Las Accuri 2 Haribo son una locura, color divino y el precio es justo. Vale la pena el cambio desde unas antiparras genéricas. Volvería a comprar."</p>
+        <div class="flex items-center gap-3 border-t border-[#E5E5E5] pt-4">
+          <div class="w-10 h-10 bg-[#0A0A0A] text-white flex items-center justify-center font-head font-extrabold text-[13px]">SR</div>
+          <div>
+            <p class="font-head font-bold uppercase text-[13px] tr04">SOFÍA RÍOS</p>
+            <p class="text-[11px] text-[#737373] uppercase tr08">BARILOCHE · COMPRA VERIFICADA</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK / INSTAGRAM -->
+<section class="bg-[#0A0A0A] text-white py-20 reveal">
+  <div class="max-w-[1440px] mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-[12px] uppercase tr12 text-white/50 font-semibold mb-2">07 / LOOKBOOK · @RASTRO.ARG</p>
+        <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">LA COMUNIDAD</h2>
+      </div>
+      <a href="#" class="font-head font-bold text-[13px] uppercase tr08 border border-white px-6 py-3 hover:bg-white hover:text-[#0A0A0A] transition-colors w-fit">
+        SEGUIR EN INSTAGRAM →
+      </a>
+    </div>
+    <div id="lookbook" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2"></div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="bg-white py-14 border-y border-[#E5E5E5]">
+  <div class="max-w-[1440px] mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+    <div class="flex items-start gap-4">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <div>
+        <h4 class="font-head font-bold uppercase text-[14px] tr04 mb-1">ENVÍOS A TODO EL PAÍS</h4>
+        <p class="text-[12px] text-[#737373] leading-relaxed">Andreani, OCA y Correo Argentino. Gratis desde $150.000.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-4">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><rect x="2" y="5" width="20" height="14"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <div>
+        <h4 class="font-head font-bold uppercase text-[14px] tr04 mb-1">3 Y 6 CUOTAS SIN INTERÉS</h4>
+        <p class="text-[12px] text-[#737373] leading-relaxed">Visa, Mastercard y Mercado Pago. Transferencia -10%.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-4">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div>
+        <h4 class="font-head font-bold uppercase text-[14px] tr04 mb-1">DISTRIBUIDOR ESPECIALIZADO</h4>
+        <p class="text-[12px] text-[#737373] leading-relaxed">Solo 100%. Stock real y garantía de 6 meses.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-4">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 9-9"/><polyline points="3 4 3 12 11 12"/></svg>
+      <div>
+        <h4 class="font-head font-bold uppercase text-[14px] tr04 mb-1">CAMBIOS 15 DÍAS</h4>
+        <p class="text-[12px] text-[#737373] leading-relaxed">Si no es tu talle o color, lo cambiamos sin preguntas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="bg-white py-20 border-t border-[#E5E5E5] reveal">
+  <div class="max-w-[1440px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <div class="lg:col-span-5">
+      <p class="text-[12px] uppercase tr12 text-[#737373] font-semibold mb-3">09 / NOSOTROS</p>
+      <h2 class="font-head font-extrabold uppercase text-[40px] md:text-[56px] leading-none mb-6">UNA TIENDA HECHA EN PISTA</h2>
+      <p class="text-[14px] text-[#333] leading-relaxed mb-4">
+        RASTRO nace en Comodoro Rivadavia de la necesidad de conseguir antiparras <strong>100% originales</strong> en el sur, sin esperas eternas ni cobros abusivos. Somos pilotos y distribuimos solo lo que usamos.
+      </p>
+      <p class="text-[14px] text-[#333] leading-relaxed mb-8">
+        Trabajamos directo con proveedores oficiales, mantenemos stock real permanente y te asesoramos por WhatsApp antes y después de la compra. No vendemos cualquier cosa, vendemos <strong>la antiparra que vos necesitás</strong>.
+      </p>
+      <div class="grid grid-cols-3 gap-6 border-t border-[#E5E5E5] pt-8">
+        <div><div class="font-head font-extrabold text-[36px] leading-none">+800</div><p class="text-[11px] uppercase tr08 text-[#737373] mt-1">PEDIDOS 2026</p></div>
+        <div><div class="font-head font-extrabold text-[36px] leading-none">24<span class="text-[14px]">prov</span></div><p class="text-[11px] uppercase tr08 text-[#737373] mt-1">ARGENTINA</p></div>
+        <div><div class="font-head font-extrabold text-[36px] leading-none">4.9<span class="text-[14px] text-[#E10600]">★</span></div><p class="text-[11px] uppercase tr08 text-[#737373] mt-1">RATING GLOBAL</p></div>
+      </div>
+    </div>
+    <div class="lg:col-span-7 relative aspect-[4/3] bg-[#0A0A0A]" id="nosotrosVisual"></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="bg-[#0A0A0A] text-white py-16 reveal">
+  <div class="max-w-[1440px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+    <div>
+      <p class="text-[12px] uppercase tr12 text-white/50 font-semibold mb-3">08 / SUMATE A LA LISTA</p>
+      <h3 class="font-head font-extrabold uppercase text-[32px] md:text-[42px] leading-none">RECIBÍ LOS DROPS PRIMERO</h3>
+      <p class="text-[13px] text-white/60 mt-3 leading-relaxed max-w-md">Nuevos modelos, restock y descuentos exclusivos. Sin spam.</p>
+    </div>
+    <form class="flex flex-col sm:flex-row gap-0 border border-white" onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('span').textContent='LISTO ✓';">
+      <input type="email" required placeholder="TU EMAIL" class="flex-1 bg-transparent text-white px-5 py-4 text-[13px] uppercase tr08 placeholder-white/40 outline-none"/>
+      <button type="submit" class="bg-white text-[#0A0A0A] px-7 py-4 font-bold text-[13px] uppercase tr08 hover:bg-[#E10600] hover:text-white transition-colors"><span>SUSCRIBIRME</span></button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#0A0A0A] text-white border-t border-white/10">
+  <div class="max-w-[1440px] mx-auto px-6 py-16 grid grid-cols-2 md:grid-cols-5 gap-10">
+    <div class="col-span-2">
+      <div class="font-head italic font-extrabold text-[36px] mb-4">RASTRO</div>
+      <p class="text-[13px] text-white/60 leading-relaxed max-w-xs mb-6">
+        Distribuidor especializado exclusivamente en antiparras 100%. Producto oficial, garantía de fábrica, asesoramiento de pista.
+      </p>
+      <div class="flex gap-3">
+        <a href="#" aria-label="Instagram" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-white hover:text-[#0A0A0A] transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" aria-label="TikTok" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-white hover:text-[#0A0A0A] transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V9.33a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.76z"/></svg>
+        </a>
+        <a href="https://wa.me/5492974000000" aria-label="WhatsApp" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-white hover:text-[#0A0A0A] transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.6-1.4-3.7-3.2-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5s-.6-1.5-.9-2.1c-.2-.5-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.4 4.8 2 .9 2.8.9 3.8.8.6-.1 1.7-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h5 class="font-head font-bold uppercase text-[13px] tr08 mb-5">CATEGORÍAS</h5>
+      <ul class="space-y-3 text-[13px] text-white/60">
+        <li><button onclick="filterByCat('ARMEGA')" class="hover:text-white">Armega</button></li>
+        <li><button onclick="filterByCat('RACECRAFT 2')" class="hover:text-white">Racecraft 2</button></li>
+        <li><button onclick="filterByCat('ACCURI 2')" class="hover:text-white">Accuri 2</button></li>
+        <li><button onclick="filterByCat('STRATA 2')" class="hover:text-white">Strata 2</button></li>
+        <li><button onclick="filterByCat('LENTES')" class="hover:text-white">Lentes y repuestos</button></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="font-head font-bold uppercase text-[13px] tr08 mb-5">AYUDA</h5>
+      <ul class="space-y-3 text-[13px] text-white/60">
+        <li><a href="#" class="hover:text-white">Envíos</a></li>
+        <li><a href="#" class="hover:text-white">Cambios y garantía</a></li>
+        <li><a href="#" class="hover:text-white">Guía de cascos compatibles</a></li>
+        <li><a href="#" class="hover:text-white">Mayoristas</a></li>
+        <li><a href="#" class="hover:text-white">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="font-head font-bold uppercase text-[13px] tr08 mb-5">PAGO</h5>
+      <ul class="space-y-3 text-[13px] text-white/60">
+        <li>Transferencia -10%</li>
+        <li>Mercado Pago</li>
+        <li>Visa / Mastercard</li>
+        <li>3 y 6 cuotas s/int.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-[1440px] mx-auto px-6 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-[11px] text-white/40 uppercase tr08">
+      <span>© 2026 RASTRO · COMODORO RIVADAVIA, ARGENTINA</span>
+      <span>DISTRIBUIDOR ESPECIALIZADO EN 100%</span>
+    </div>
+  </div>
+</footer>
+
+<!-- COOKIE BANNER -->
+<div id="cookieBar" class="fixed bottom-16 lg:bottom-4 left-4 right-4 lg:left-auto lg:right-4 lg:max-w-md z-50 bg-[#0A0A0A] text-white p-5 border border-white/10">
+  <p class="text-[12px] leading-relaxed mb-3">Usamos cookies para mejorar tu experiencia, mostrarte productos relevantes y analizar el tráfico. Al continuar aceptás su uso.</p>
+  <div class="flex gap-2">
+    <button onclick="document.getElementById('cookieBar').remove();localStorage.setItem('cookieOk','1')" class="flex-1 bg-white text-[#0A0A0A] py-2.5 font-bold text-[11px] uppercase tr08 hover:bg-[#E10600] hover:text-white transition-colors">ENTENDIDO</button>
+    <button onclick="document.getElementById('cookieBar').remove();" class="border border-white/40 px-4 text-[11px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A]">×</button>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOATING -->
+<a href="https://wa.me/5492974000000?text=Hola%20RASTRO%2C%20necesito%20asesoramiento" target="_blank"
+   class="wa-float fixed bottom-20 lg:bottom-6 right-6 z-40 bg-[#25D366] text-white w-14 h-14 flex items-center justify-center hover:bg-[#1DA851] transition-colors"
+   aria-label="Consultar por WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.6-1.4-3.7-3.2-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5s-.6-1.5-.9-2.1c-.2-.5-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.4 4.8 2 .9 2.8.9 3.8.8.6-.1 1.7-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<!-- MOBILE STICKY CTA -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-[#E5E5E5] px-4 py-3 z-40 flex gap-2">
+  <button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})" class="flex-1 bg-[#0A0A0A] text-white py-3 font-bold text-[12px] uppercase tr08">VER CATÁLOGO</button>
+  <button onclick="document.getElementById('openCart').click()" class="flex-1 bg-[#E10600] text-white py-3 font-bold text-[12px] uppercase tr08">MI CARRITO</button>
+</div>
+
+<!-- CART DRAWER -->
+<div id="cartOverlay" class="fixed inset-0 bg-black/50 hidden z-50"></div>
+<aside id="cartDrawer" class="cart-slide fixed top-0 right-0 h-full w-full sm:w-[440px] bg-white z-50 flex flex-col">
+  <div class="flex items-center justify-between px-6 py-5 border-b border-[#E5E5E5]">
+    <div>
+      <p class="text-[10px] uppercase tr12 text-[#737373] font-semibold">TU PEDIDO</p>
+      <h3 class="font-head font-extrabold text-[22px] uppercase tr04 leading-none mt-1">CARRITO</h3>
+    </div>
+    <button id="closeCart" class="w-9 h-9 flex items-center justify-center border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="freeShipBar" class="px-6 py-4 bg-[#FFF8E6] border-b border-[#E5E5E5]">
+    <div class="flex items-center justify-between text-[11px] uppercase tr08 font-semibold mb-2">
+      <span id="freeShipMsg">SUMÁ $150.000 Y OBTENÉ ENVÍO GRATIS</span>
+      <span class="text-[#E10600]" id="freeShipAmount">$0 / $150.000</span>
+    </div>
+    <div class="w-full h-1.5 bg-[#E5E5E5]"><div id="freeShipFill" class="h-full bg-[#E10600]" style="width:0%"></div></div>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto"></div>
+  <div class="border-t border-[#E5E5E5] px-6 py-4 bg-[#F5F5F5]">
+    <p class="text-[11px] uppercase tr08 font-semibold mb-2">CALCULAR ENVÍO</p>
+    <form onsubmit="event.preventDefault();calcShip(this.querySelector('input').value);" class="flex gap-0 border border-[#0A0A0A]">
+      <input type="text" placeholder="CÓDIGO POSTAL" maxlength="5" class="flex-1 bg-white px-3 py-2 text-[12px] uppercase tr04 outline-none"/>
+      <button type="submit" class="bg-[#0A0A0A] text-white px-4 text-[11px] font-bold uppercase tr08">CALCULAR</button>
+    </form>
+    <p id="shipResult" class="text-[11px] text-[#737373] mt-2"></p>
+  </div>
+  <div class="border-t border-[#E5E5E5] px-6 py-5 bg-white">
+    <div class="flex justify-between text-[13px] mb-2"><span class="text-[#737373] uppercase tr04">Subtotal</span><span class="font-semibold" id="subTotal">$0</span></div>
+    <div class="flex justify-between text-[13px] mb-2"><span class="text-[#737373] uppercase tr04">Envío</span><span class="text-[#737373]" id="shipLine">A coordinar</span></div>
+    <div class="flex justify-between text-[13px] mb-4 text-[#E10600]"><span class="uppercase tr04 font-semibold">Desc. transferencia 10%</span><span id="discount" class="font-semibold">-$0</span></div>
+    <div class="flex justify-between items-baseline border-t border-[#E5E5E5] pt-4 mb-5"><span class="font-head font-bold uppercase tr04 text-[14px]">TOTAL</span><span class="font-head font-extrabold text-[28px]" id="grandTotal">$0</span></div>
+    <button id="checkout" class="w-full bg-[#0A0A0A] text-white py-4 font-bold text-[13px] uppercase tr08 hover:bg-[#E10600] transition-colors">FINALIZAR POR WHATSAPP →</button>
+    <p class="text-[10px] text-[#737373] uppercase tr08 text-center mt-3">PEDIDO A +54 9 297 400-0000</p>
+  </div>
+</aside>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div id="modalOverlay" class="modal-fade fixed inset-0 bg-black/60 z-50"></div>
+<aside id="productModal" class="modal-slide fixed top-0 right-0 h-full w-full md:w-[720px] lg:w-[860px] bg-white z-50 flex flex-col">
+  <div class="flex items-center justify-between px-6 py-4 border-b border-[#E5E5E5]">
+    <div class="flex items-center gap-3">
+      <span class="text-[11px] uppercase tr12 text-[#737373] font-semibold">FICHA DE PRODUCTO</span>
+      <span class="w-1.5 h-1.5 bg-[#E10600] pulse-dot"></span>
+      <span class="text-[11px] uppercase tr08 text-[#E10600] font-semibold">EN STOCK</span>
+    </div>
+    <button id="closeModal" class="w-9 h-9 flex items-center justify-center border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="modalBody" class="flex-1 overflow-y-auto"></div>
+</aside>
+
+<script>
+/* -------------------- VISUAL DE ANTIPARRA SVG -------------------- */
+function lensColor(label){
+  const l = (label||'').toUpperCase();
+  if(l.includes('RED'))     return {a:'#E10600', b:'#FF9077', c:'#6B0300', shine:'#FFC2A8'};
+  if(l.includes('BLUE'))    return {a:'#1C40F2', b:'#7FA3FF', c:'#0A1F8A', shine:'#C5D4FF'};
+  if(l.includes('SILVER'))  return {a:'#B8B8B8', b:'#F5F5F5', c:'#4A4A4A', shine:'#FFFFFF'};
+  if(l.includes('GOLD'))    return {a:'#D4A017', b:'#FFE089', c:'#6B4B00', shine:'#FFF2C2'};
+  if(l.includes('ORANGE'))  return {a:'#FF7A00', b:'#FFB366', c:'#8A4200', shine:'#FFD6B0'};
+  if(l.includes('SMOKE'))   return {a:'#2A2A2A', b:'#666666', c:'#0A0A0A', shine:'#999999'};
+  if(l.includes('CLEAR'))   return {a:'#D5E8EC', b:'#FFFFFF', c:'#8CA5AA', shine:'#FFFFFF'};
+  if(l.includes('LAMINADO'))return {a:'#F0F0F0', b:'#FFFFFF', c:'#C0C0C0', shine:'#FFFFFF'};
+  return {a:'#333', b:'#555', c:'#111', shine:'#888'};
+}
+
+function goggleSVG(p, opts={}){
+  const L = lensColor(p.lensLabel);
+  const frame  = opts.frame  || p.swatches[1] || p.swatches[0] || '#0A0A0A';
+  const strap  = opts.strap  || p.swatches[0] || '#0A0A0A';
+  const strapIsLight = ['#FFFFFF','#C0C0C0','#FFB800','#D4A017','#FFE089','#FFD966'].includes(strap.toUpperCase());
+  const strapTxt = strapIsLight ? '#0A0A0A' : '#FFFFFF';
+  const uid = Math.random().toString(36).slice(2,8);
+  const angle = opts.angle ?? 0;
+
+  if(p.cat==='LENTES' && p.title.includes('TEAR')){
+    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;transform:rotate(${angle}deg)">
+      <g transform="translate(55,55)">
+        ${[0,1,2,3,4,5,6,7].map(i=>`<path d="M ${i*7} ${i*5} L ${260+i*7} ${i*5} Q ${290+i*7} ${i*5} ${290+i*7} ${30+i*5} L ${290+i*7} ${150+i*5} Q ${290+i*7} ${180+i*5} ${260+i*7} ${180+i*5} L ${i*7} ${180+i*5} Q ${-10+i*7} ${180+i*5} ${-10+i*7} ${150+i*5} L ${-10+i*7} ${30+i*5} Q ${-10+i*7} ${i*5} ${i*7} ${i*5} Z" fill="${L.b}" stroke="${L.c}" stroke-width="1" opacity="${0.9-i*0.08}"/>`).join('')}
+        <text x="145" y="110" text-anchor="middle" font-family="Arial Black" font-size="28" font-weight="900" fill="#0A0A0A" opacity="0.35">x20</text>
+        <text x="145" y="130" text-anchor="middle" font-family="Arial" font-size="9" font-weight="700" fill="#0A0A0A" opacity="0.5" letter-spacing="1">TEAR-OFFS</text>
+      </g>
+    </svg>`;
+  }
+
+  if(p.cat==='LENTES'){
+    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;transform:rotate(${angle}deg)">
+      <defs>
+        <radialGradient id="lens${uid}" cx="30%" cy="25%" r="90%">
+          <stop offset="0" stop-color="${L.shine}" stop-opacity="0.95"/>
+          <stop offset="0.25" stop-color="${L.b}"/>
+          <stop offset="0.6" stop-color="${L.a}"/>
+          <stop offset="1" stop-color="${L.c}"/>
+        </radialGradient>
+      </defs>
+      <path d="M 50 130 Q 50 85 95 80 L 305 80 Q 350 85 350 130 L 350 180 Q 350 208 320 213 L 232 223 Q 200 233 200 233 Q 200 233 168 223 L 80 213 Q 50 208 50 180 Z" fill="url(#lens${uid})" stroke="#0A0A0A" stroke-width="2.5"/>
+      <path d="M 70 105 Q 100 95 170 95 L 170 125 Q 100 130 70 140 Z" fill="#FFFFFF" opacity="0.35"/>
+      <path d="M 240 165 L 330 155 L 330 175 L 240 185 Z" fill="#FFFFFF" opacity="0.12"/>
+      <text x="200" y="265" text-anchor="middle" font-family="Arial Black" font-size="11" font-weight="900" fill="#0A0A0A" letter-spacing="2">LENTE DE REPUESTO</text>
+    </svg>`;
+  }
+
+  return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;transform:rotate(${angle}deg)">
+    <defs>
+      <radialGradient id="lens${uid}" cx="28%" cy="22%" r="95%">
+        <stop offset="0" stop-color="${L.shine}" stop-opacity="0.9"/>
+        <stop offset="0.2" stop-color="${L.b}"/>
+        <stop offset="0.55" stop-color="${L.a}"/>
+        <stop offset="1" stop-color="${L.c}"/>
+      </radialGradient>
+      <linearGradient id="strap${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${strap}"/>
+        <stop offset="0.5" stop-color="${strap}"/>
+        <stop offset="1" stop-color="${strapIsLight?'#B5B5B5':'#000'}" stop-opacity="0.5"/>
+      </linearGradient>
+      <linearGradient id="frame${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${frame}"/>
+        <stop offset="1" stop-color="${frame==='#FFFFFF'?'#C0C0C0':'#000'}" stop-opacity="${frame==='#FFFFFF'?1:0.7}"/>
+      </linearGradient>
+    </defs>
+    <!-- Strap main -->
+    <rect x="0" y="35" width="400" height="48" fill="url(#strap${uid})"/>
+    <rect x="0" y="35" width="400" height="2" fill="#0A0A0A" opacity="0.4"/>
+    <rect x="0" y="81" width="400" height="2" fill="#0A0A0A" opacity="0.4"/>
+    <!-- Silicone dots lines -->
+    ${Array.from({length:22}).map((_,i)=>`<circle cx="${12+i*18}" cy="78" r="1.3" fill="${strapIsLight?'#555':'#FFF'}" opacity="0.55"/>`).join('')}
+    ${Array.from({length:22}).map((_,i)=>`<circle cx="${12+i*18}" cy="42" r="1.3" fill="${strapIsLight?'#555':'#FFF'}" opacity="0.35"/>`).join('')}
+    <!-- Buckle left -->
+    <rect x="20" y="40" width="22" height="38" fill="#2A2A2A" stroke="#0A0A0A" stroke-width="1"/>
+    <rect x="26" y="46" width="10" height="26" fill="none" stroke="#555" stroke-width="1"/>
+    <!-- Buckle right -->
+    <rect x="358" y="40" width="22" height="38" fill="#2A2A2A" stroke="#0A0A0A" stroke-width="1"/>
+    <rect x="364" y="46" width="10" height="26" fill="none" stroke="#555" stroke-width="1"/>
+    <!-- 100% branding -->
+    <text x="200" y="68" text-anchor="middle" font-family="Arial Black" font-size="18" font-weight="900" fill="${strapTxt}" letter-spacing="1">100%</text>
+    <!-- Frame outer shadow -->
+    <path d="M 42 162 Q 42 102 98 97 L 302 97 Q 358 102 358 162 L 358 204 Q 358 238 322 243 L 240 251 Q 215 259 200 259 Q 185 259 160 251 L 78 243 Q 42 238 42 204 Z" fill="#000" opacity="0.15" transform="translate(0,3)"/>
+    <!-- Frame outer -->
+    <path d="M 40 160 Q 40 100 96 95 L 304 95 Q 360 100 360 160 L 360 202 Q 360 236 324 241 L 240 249 Q 215 257 200 257 Q 185 257 160 249 L 76 241 Q 40 236 40 202 Z" fill="url(#frame${uid})" stroke="#0A0A0A" stroke-width="2"/>
+    <!-- Frame ridge -->
+    <path d="M 50 158 Q 50 108 100 103 L 300 103 Q 350 108 350 158" fill="none" stroke="#000" stroke-width="1" opacity="0.3"/>
+    <!-- Vent holes -->
+    <circle cx="65" cy="138" r="2.5" fill="#0A0A0A" opacity="0.6"/>
+    <circle cx="78" cy="130" r="2.5" fill="#0A0A0A" opacity="0.6"/>
+    <circle cx="91" cy="123" r="2.5" fill="#0A0A0A" opacity="0.6"/>
+    <circle cx="335" cy="138" r="2.5" fill="#0A0A0A" opacity="0.6"/>
+    <circle cx="322" cy="130" r="2.5" fill="#0A0A0A" opacity="0.6"/>
+    <circle cx="309" cy="123" r="2.5" fill="#0A0A0A" opacity="0.6"/>
+    <!-- Lens frame inner -->
+    <path d="M 60 158 Q 60 115 104 111 L 296 111 Q 340 115 340 158 L 340 198 Q 340 222 312 226 L 238 234 Q 215 242 200 242 Q 185 242 162 234 L 88 226 Q 60 222 60 198 Z" fill="#0A0A0A"/>
+    <!-- LENS -->
+    <path d="M 66 158 Q 66 120 108 116 L 292 116 Q 334 120 334 158 L 334 195 Q 334 217 308 221 L 236 229 Q 215 237 200 237 Q 185 237 164 229 L 92 221 Q 66 217 66 195 Z" fill="url(#lens${uid})" stroke="#0A0A0A" stroke-width="1"/>
+    <!-- Lens reflections -->
+    <path d="M 82 132 Q 120 118 190 118 L 190 148 Q 120 155 82 162 Z" fill="#FFFFFF" opacity="0.38"/>
+    <path d="M 95 175 Q 130 170 160 175 L 160 190 Q 130 195 95 192 Z" fill="#FFFFFF" opacity="0.15"/>
+    <path d="M 240 152 L 325 148 L 325 170 L 240 178 Z" fill="#FFFFFF" opacity="0.12"/>
+    <!-- Nose cutout -->
+    <path d="M 172 242 Q 200 262 228 242 L 222 234 Q 200 252 178 234 Z" fill="url(#frame${uid})" stroke="#0A0A0A" stroke-width="1.5"/>
+    <!-- 100% brand tag on frame -->
+    <rect x="178" y="106" width="44" height="9" fill="${frame==='#FFFFFF'?'#0A0A0A':'#FFFFFF'}" opacity="0.95"/>
+    <text x="200" y="113.5" text-anchor="middle" font-family="Arial Black" font-size="6.5" font-weight="900" fill="${frame==='#FFFFFF'?'#FFFFFF':'#0A0A0A'}" letter-spacing="0.5">100%</text>
+    <!-- Model badge bottom -->
+    <text x="200" y="252" text-anchor="middle" font-family="Arial Black" font-size="4.5" font-weight="900" fill="${frame==='#FFFFFF'?'#0A0A0A':'#FFFFFF'}" opacity="0.6" letter-spacing="1.5">${p.cat}</text>
+  </svg>`;
+}
+
+/* -------------------- VISUAL DE LOOKBOOK / HERO -------------------- */
+function heroVisual(){
+  return `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+    <defs>
+      <linearGradient id="hgdirt" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6B4A2A"/>
+        <stop offset="0.5" stop-color="#3A2817"/>
+        <stop offset="1" stop-color="#1A0F08"/>
+      </linearGradient>
+      <linearGradient id="hgsky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#C87A3A"/>
+        <stop offset="0.6" stop-color="#5A2E12"/>
+        <stop offset="1" stop-color="#2A1408"/>
+      </linearGradient>
+      <radialGradient id="sun" cx="78%" cy="30%" r="25%">
+        <stop offset="0" stop-color="#FFE0B0" stop-opacity="0.9"/>
+        <stop offset="1" stop-color="#FFE0B0" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <!-- Sky -->
+    <rect width="1440" height="600" fill="url(#hgsky)"/>
+    <circle cx="1120" cy="270" r="200" fill="url(#sun)"/>
+    <!-- Mountains -->
+    <polygon points="0,480 200,340 380,440 560,320 760,420 940,350 1140,440 1300,380 1440,420 1440,620 0,620" fill="#1F0E05" opacity="0.85"/>
+    <!-- Ground -->
+    <rect y="600" width="1440" height="300" fill="url(#hgdirt)"/>
+    <!-- Dirt track -->
+    <path d="M 0 720 Q 400 680 720 740 T 1440 700 L 1440 900 L 0 900 Z" fill="#2A1A0C"/>
+    <path d="M 0 740 Q 400 700 720 760 T 1440 720" fill="none" stroke="#5A3A20" stroke-width="3" opacity="0.6"/>
+    <!-- Rider silhouette -->
+    <g transform="translate(680,480)">
+      <!-- Shadow -->
+      <ellipse cx="80" cy="270" rx="140" ry="12" fill="#000" opacity="0.5"/>
+      <!-- Bike wheel back -->
+      <circle cx="-10" cy="240" r="50" fill="#0A0A0A"/>
+      <circle cx="-10" cy="240" r="35" fill="#1A1A1A"/>
+      <circle cx="-10" cy="240" r="10" fill="#333"/>
+      <!-- Bike wheel front -->
+      <circle cx="180" cy="240" r="50" fill="#0A0A0A"/>
+      <circle cx="180" cy="240" r="35" fill="#1A1A1A"/>
+      <circle cx="180" cy="240" r="10" fill="#333"/>
+      <!-- Bike body -->
+      <path d="M 10 220 L 60 170 L 140 160 L 180 190 L 160 230 L 70 240 Z" fill="#E10600" stroke="#000" stroke-width="2"/>
+      <path d="M 50 180 L 110 150 L 130 160 L 95 195 Z" fill="#0A0A0A"/>
+      <!-- Exhaust -->
+      <rect x="-30" y="180" width="70" height="14" fill="#333" stroke="#000" stroke-width="1"/>
+      <!-- Handlebar -->
+      <line x1="140" y1="160" x2="170" y2="120" stroke="#0A0A0A" stroke-width="5"/>
+      <line x1="150" y1="115" x2="195" y2="115" stroke="#0A0A0A" stroke-width="4"/>
+      <!-- Rider body -->
+      <path d="M 70 140 Q 90 100 110 110 L 130 130 L 145 160 L 120 180 L 80 170 Z" fill="#1A1A1A" stroke="#000" stroke-width="1.5"/>
+      <!-- Rider arm -->
+      <path d="M 120 130 L 165 115 L 175 125 L 130 145 Z" fill="#1A1A1A" stroke="#000" stroke-width="1.5"/>
+      <!-- Helmet -->
+      <path d="M 75 95 Q 75 65 110 60 Q 140 60 140 90 L 135 115 Q 130 125 110 128 Q 85 125 78 115 Z" fill="#0A0A0A" stroke="#000" stroke-width="2"/>
+      <path d="M 95 68 L 130 68 L 128 76 L 97 76 Z" fill="#E10600"/>
+      <!-- Goggle on helmet -->
+      <rect x="82" y="82" width="56" height="18" fill="#0A0A0A" stroke="#000" stroke-width="1"/>
+      <ellipse cx="110" cy="91" rx="24" ry="7" fill="#1C40F2" opacity="0.85"/>
+      <ellipse cx="102" cy="88" rx="10" ry="3" fill="#FFF" opacity="0.5"/>
+      <!-- Dust/dirt behind -->
+      <circle cx="-80" cy="200" r="30" fill="#8A6A40" opacity="0.4"/>
+      <circle cx="-120" cy="220" r="40" fill="#6A4A2A" opacity="0.5"/>
+      <circle cx="-160" cy="240" r="35" fill="#4A3010" opacity="0.6"/>
+      <circle cx="-60" cy="250" r="25" fill="#8A6A40" opacity="0.3"/>
+    </g>
+    <!-- Depth of field dust specs -->
+    ${Array.from({length:40}).map(()=>`<circle cx="${Math.random()*1440}" cy="${400+Math.random()*500}" r="${Math.random()*3}" fill="#D4A878" opacity="${Math.random()*0.4}"/>`).join('')}
+  </svg>`;
+}
+
+function editorialVisual(){
+  return `<svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+    <defs>
+      <radialGradient id="edsky" cx="60%" cy="40%" r="70%"><stop offset="0" stop-color="#FFA050"/><stop offset="0.5" stop-color="#8A3015"/><stop offset="1" stop-color="#1A0A05"/></radialGradient>
+    </defs>
+    <rect width="900" height="640" fill="url(#edsky)"/>
+    <polygon points="0,360 150,260 300,330 450,230 600,310 750,250 900,290 900,500 0,500" fill="#1A0A05" opacity="0.85"/>
+    <rect y="480" width="900" height="160" fill="#2A1510"/>
+    <!-- Big rider helmet closeup -->
+    <g transform="translate(450,320)">
+      <!-- Helmet shape -->
+      <path d="M -180 -100 Q -180 -220 0 -230 Q 180 -220 180 -100 L 170 60 Q 160 120 100 140 Q 0 160 -100 140 Q -160 120 -170 60 Z" fill="#0A0A0A" stroke="#000" stroke-width="3"/>
+      <!-- Helmet accent -->
+      <path d="M -100 -210 L 100 -210 L 85 -180 L -85 -180 Z" fill="#E10600"/>
+      <path d="M -170 -50 L 170 -50 L 160 -20 L -160 -20 Z" fill="#E10600" opacity="0.9"/>
+      <!-- Goggle -->
+      <rect x="-160" y="-100" width="320" height="110" fill="#1A1A1A" stroke="#000" stroke-width="2"/>
+      <!-- Goggle strap sides -->
+      <rect x="-200" y="-90" width="40" height="80" fill="#0A0A0A"/>
+      <rect x="160" y="-90" width="40" height="80" fill="#0A0A0A"/>
+      <!-- Lens -->
+      <defs>
+        <radialGradient id="edlens" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#FFC2A8"/><stop offset="0.3" stop-color="#FF7355"/><stop offset="0.7" stop-color="#E10600"/><stop offset="1" stop-color="#6B0300"/></radialGradient>
+      </defs>
+      <path d="M -150 -90 Q -150 -95 -140 -95 L 140 -95 Q 150 -95 150 -90 L 150 -10 Q 150 0 140 0 L -140 0 Q -150 0 -150 -10 Z" fill="url(#edlens)" stroke="#000" stroke-width="1"/>
+      <path d="M -130 -80 L 20 -85 L 20 -60 L -130 -50 Z" fill="#FFF" opacity="0.4"/>
+      <!-- Mouth guard -->
+      <path d="M -120 20 Q -100 100 0 110 Q 100 100 120 20 L 90 60 Q 0 80 -90 60 Z" fill="#1A1A1A"/>
+    </g>
+  </svg>`;
+}
+
+function lookbookVisual(variant){
+  const palettes = [
+    {bg:'#6B4A2A', mid:'#2A1510', accent:'#E10600'},
+    {bg:'#4A3A5A', mid:'#1A0F2A', accent:'#1C40F2'},
+    {bg:'#5A6A4A', mid:'#1A2A1A', accent:'#D4A017'},
+    {bg:'#8A4A2A', mid:'#2A1A0A', accent:'#FF7A00'},
+    {bg:'#3A4A5A', mid:'#0F1A2A', accent:'#C0C0C0'},
+    {bg:'#5A3A3A', mid:'#2A0F0F', accent:'#E10600'}
+  ];
+  const p = palettes[variant % palettes.length];
+  return `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+    <defs>
+      <radialGradient id="lb${variant}" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="${p.bg}"/><stop offset="1" stop-color="${p.mid}"/></radialGradient>
+    </defs>
+    <rect width="400" height="400" fill="url(#lb${variant})"/>
+    <polygon points="0,220 80,160 180,210 280,150 400,200 400,400 0,400" fill="${p.mid}" opacity="0.7"/>
+    <g transform="translate(200,240)">
+      <ellipse cx="0" cy="110" rx="90" ry="8" fill="#000" opacity="0.4"/>
+      <circle cx="-30" cy="90" r="30" fill="#0A0A0A"/>
+      <circle cx="80" cy="90" r="30" fill="#0A0A0A"/>
+      <path d="M -10 70 L 40 40 L 70 60 L 50 85 L 0 90 Z" fill="${p.accent}"/>
+      <path d="M 10 30 Q 10 -5 40 -10 Q 65 -5 65 25 L 60 50 Q 50 60 35 60 Q 15 58 12 50 Z" fill="#0A0A0A"/>
+      <rect x="12" y="20" width="50" height="12" fill="#1A1A1A"/>
+      <ellipse cx="37" cy="26" rx="22" ry="5" fill="${p.accent}" opacity="0.9"/>
+    </g>
+    <text x="20" y="380" font-family="Arial Black" font-size="10" fill="#FFF" opacity="0.7" letter-spacing="1">@RASTRO.ARG</text>
+  </svg>`;
+}
+
+/* -------------------- CATÁLOGO -------------------- */
+const PRODUCTS = [
+  {id:'armega-hiper-red', cat:'ARMEGA', badge:'LENTE HIPER', badgeColor:'#E10600', title:'ARMEGA HIPER DEFLECT', lens:'ESPEJADO', lensLabel:'HIPER RED MIRROR', price:185000, oldPrice:0, sku:'50014-00001', swatches:['#E10600','#0A0A0A'], bestseller:true, discipline:'MX', stock:4, rating:4.9, reviews:87, desc:'Top de gama 100% con tecnología HiPER: lente inyectado de 2mm, campo de visión 210° y sistema de liberación rápida de 6 puntos. La elección pro.'},
+  {id:'armega-falcon5', cat:'ARMEGA', badge:'LENTE HIPER', badgeColor:'#E10600', title:'ARMEGA FALCON5', lens:'ESPEJADO', lensLabel:'HIPER BLUE MIRROR', price:182000, oldPrice:0, sku:'50014-00014', swatches:['#1C40F2','#0A0A0A'], bestseller:true, discipline:'MX', stock:6, rating:4.9, reviews:62, desc:'Edición Falcon5 con lente HiPER Blue Mirror. Strap siliconado premium y espuma de triple capa.'},
+  {id:'armega-lemkel', cat:'ARMEGA', badge:'NUEVO', badgeColor:'#0A0A0A', title:'ARMEGA LEMKEL', lens:'ESPEJADO', lensLabel:'HIPER SILVER MIRROR', price:175000, oldPrice:0, sku:'50014-00022', swatches:['#C0C0C0','#0A0A0A','#FFFFFF'], bestseller:true, discipline:'MX', stock:3, rating:4.8, reviews:41, desc:'Colorway Lemkel con detalles plateados. Diseño agresivo, performance HiPER de fábrica.'},
+  {id:'armega-nuclear-circus', cat:'ARMEGA', badge:'LIMITADA', badgeColor:'#E10600', title:'ARMEGA NUCLEAR CIRCUS', lens:'ESPEJADO', lensLabel:'HIPER GOLD MIRROR', price:189000, oldPrice:0, sku:'50014-00017', swatches:['#FFB800','#E10600','#0A0A0A'], discipline:'MX', stock:2, rating:5.0, reviews:34, desc:'Edición limitada Nuclear Circus. Lente HiPER Gold Mirror, strap multi-color. Pocas unidades disponibles.'},
+  {id:'armega-black-hd', cat:'ARMEGA', badge:'', title:'ARMEGA BLACK', lens:'TRANSPARENTE', lensLabel:'CLEAR ULTRA HD', price:165000, oldPrice:0, sku:'50014-00004', swatches:['#0A0A0A'], discipline:'MX', stock:8, rating:4.7, reviews:29, desc:'Armega Black con lente Clear Ultra HD, ideal para entrenar a toda hora. Versátil y resistente.'},
+
+  {id:'rc2-st-kith', cat:'RACECRAFT 2', badge:'LENTE HIPER', badgeColor:'#E10600', title:'RACECRAFT 2 ST-KITH', lens:'ESPEJADO', lensLabel:'HIPER RED MIRROR', price:145000, oldPrice:159000, sku:'50010-00007', swatches:['#E10600','#FFFFFF','#0A0A0A'], bestseller:true, discipline:'MX', stock:5, rating:4.8, reviews:103, desc:'Modelo pro-race favorito del paddock. Colorway ST-Kith, lente HiPER Red Mirror incluido.'},
+  {id:'rc2-trevor', cat:'RACECRAFT 2', badge:'', title:'RACECRAFT 2 TREVOR', lens:'ESPEJADO', lensLabel:'HIPER BLUE MIRROR', price:142000, oldPrice:0, sku:'50010-00011', swatches:['#1C40F2','#0A0A0A'], bestseller:true, discipline:'ENDURO', stock:7, rating:4.8, reviews:68, desc:'Diseño Trevor en azul eléctrico con lente HiPER Blue Mirror. Equilibrio perfecto entre precio y performance.'},
+  {id:'rc2-reflex', cat:'RACECRAFT 2', badge:'NUEVO', badgeColor:'#0A0A0A', title:'RACECRAFT 2 REFLEX', lens:'ESPEJADO', lensLabel:'HIPER SILVER MIRROR', price:135000, oldPrice:0, sku:'50010-00015', swatches:['#C0C0C0','#FFFFFF'], discipline:'MX', stock:4, rating:4.7, reviews:38, desc:'Reflex, nuevo del drop 2026. Lente plateado HiPER Silver que corta el sol de frente.'},
+  {id:'rc2-steele', cat:'RACECRAFT 2', badge:'', title:'RACECRAFT 2 STEELE', lens:'ESPEJADO', lensLabel:'MIRROR GOLD', price:132000, oldPrice:0, sku:'50010-00019', swatches:['#FFB800','#0A0A0A'], discipline:'ENDURO', stock:6, rating:4.6, reviews:22, desc:'Steele con lente Gold Mirror. Clásico para enduro y cross country.'},
+  {id:'rc2-arsham', cat:'RACECRAFT 2', badge:'LIMITADA', badgeColor:'#E10600', title:'RACECRAFT 2 ARSHAM', lens:'TRANSPARENTE', lensLabel:'CLEAR', price:128000, oldPrice:0, sku:'50010-00024', swatches:['#D5D5D5','#0A0A0A'], discipline:'ENDURO', stock:3, rating:4.8, reviews:19, desc:'Colaboración con Daniel Arsham. Diseño coleccionable, lente Clear.'},
+
+  {id:'ac2-tirano', cat:'ACCURI 2', badge:'', title:'ACCURI 2 TIRANO', lens:'ESPEJADO', lensLabel:'MIRROR BLUE', price:98000, oldPrice:0, sku:'50221-00011', swatches:['#1C40F2','#0A0A0A'], bestseller:true, discipline:'MTB', stock:12, rating:4.7, reviews:156, desc:'Modelo intermedio con excelente relación precio/calidad. Tirano azul con lente espejado.'},
+  {id:'ac2-haribo', cat:'ACCURI 2', badge:'LIMITADA', badgeColor:'#E10600', title:'ACCURI 2 HARIBO', lens:'ESPEJADO', lensLabel:'MIRROR RED', price:95000, oldPrice:0, sku:'50221-00022', swatches:['#E10600','#FFB800'], bestseller:true, discipline:'MTB', stock:5, rating:4.9, reviews:94, desc:'Colorway Haribo, de los más pedidos. Lente Mirror Red, diseño divertido y agresivo a la vez.'},
+  {id:'ac2-donut', cat:'ACCURI 2', badge:'', title:'ACCURI 2 DONUT', lens:'ESPEJADO', lensLabel:'MIRROR GOLD', price:92000, oldPrice:0, sku:'50221-00028', swatches:['#FFB800','#FF7A00'], discipline:'MX', stock:9, rating:4.6, reviews:47, desc:'Donut con lente Gold Mirror. Visibilidad excelente en días nublados.'},
+  {id:'ac2-sentinel', cat:'ACCURI 2', badge:'', title:'ACCURI 2 SENTINEL', lens:'ESPEJADO', lensLabel:'SMOKE', price:89000, oldPrice:98000, sku:'50221-00033', swatches:['#0A0A0A'], discipline:'MTB', stock:11, rating:4.7, reviews:52, desc:'Sentinel negro total. Lente Smoke para días soleados. Elección segura.'},
+  {id:'ac2-yarger', cat:'ACCURI 2', badge:'', title:'ACCURI 2 YARGER', lens:'TRANSPARENTE', lensLabel:'CLEAR', price:86000, oldPrice:0, sku:'50221-00039', swatches:['#1C40F2','#E10600'], discipline:'TRAIL', stock:14, rating:4.5, reviews:38, desc:'Yarger multicolor con lente Clear. Pensado para trail y XC.'},
+
+  {id:'strata2-everest', cat:'STRATA 2', badge:'', title:'STRATA 2 EVEREST', lens:'ESPEJADO', lensLabel:'MIRROR BLUE', price:76000, oldPrice:0, sku:'50027-00004', swatches:['#1C40F2','#FFFFFF'], bestseller:true, discipline:'MTB', stock:15, rating:4.6, reviews:189, desc:'Entry-level favorita. Everest azul con lente Mirror Blue, excelente para empezar.'},
+  {id:'strata2-kombat', cat:'STRATA 2', badge:'', title:'STRATA 2 KOMBAT', lens:'ESPEJADO', lensLabel:'MIRROR RED', price:74000, oldPrice:0, sku:'50027-00012', swatches:['#E10600','#0A0A0A'], discipline:'MX', stock:10, rating:4.5, reviews:76, desc:'Kombat en rojo/negro con lente Mirror Red. Buena opción para MX a buen precio.'},
+  {id:'strata2-summit', cat:'STRATA 2', badge:'ENTRY', badgeColor:'#0A0A0A', title:'STRATA 2 SUMMIT', lens:'TRANSPARENTE', lensLabel:'CLEAR', price:68000, oldPrice:0, sku:'50027-00018', swatches:['#FFFFFF','#0A0A0A'], discipline:'TRAIL', stock:18, rating:4.4, reviews:112, desc:'Summit blanco con lente Clear. Modelo de entrada perfecto para empezar en el motocross o MTB.'},
+  {id:'strata2-nation', cat:'STRATA 2', badge:'', title:'STRATA 2 NATION', lens:'ESPEJADO', lensLabel:'SMOKE', price:72000, oldPrice:0, sku:'50027-00025', swatches:['#0A0A0A','#C0C0C0'], discipline:'ENDURO', stock:8, rating:4.5, reviews:44, desc:'Nation con strap siliconado y lente Smoke. Opción sobria y funcional.'},
+
+  {id:'lens-armega-hiper-red', cat:'LENTES', badge:'REPUESTO', badgeColor:'#0A0A0A', title:'LENTE ARMEGA HIPER RED', lens:'ESPEJADO', lensLabel:'HIPER RED MIRROR 2MM', price:42000, oldPrice:0, sku:'51091-00001', swatches:['#E10600'], discipline:'MX', stock:25, rating:4.9, reviews:67, desc:'Lente de repuesto original Armega HiPER Red Mirror. Policarbonato inyectado 2mm con tratamiento anti-niebla.'},
+  {id:'lens-armega-hiper-blue', cat:'LENTES', badge:'REPUESTO', badgeColor:'#0A0A0A', title:'LENTE ARMEGA HIPER BLUE', lens:'ESPEJADO', lensLabel:'HIPER BLUE MIRROR 2MM', price:42000, oldPrice:0, sku:'51091-00002', swatches:['#1C40F2'], discipline:'MX', stock:22, rating:4.9, reviews:54, desc:'Lente de repuesto Armega HiPER Blue Mirror. Mismo material premium que la versión Red.'},
+  {id:'lens-racecraft2-mirror', cat:'LENTES', badge:'REPUESTO', badgeColor:'#0A0A0A', title:'LENTE RACECRAFT 2 MIRROR', lens:'ESPEJADO', lensLabel:'MIRROR SILVER', price:28000, oldPrice:0, sku:'51011-00001', swatches:['#C0C0C0','#1C40F2','#E10600'], discipline:'MX', stock:30, rating:4.7, reviews:48, desc:'Lente de repuesto Racecraft 2 Mirror. Varios colores disponibles. Cambio en 10 segundos.'},
+  {id:'lens-accuri2-clear', cat:'LENTES', badge:'REPUESTO', badgeColor:'#0A0A0A', title:'LENTE ACCURI 2 / STRATA 2 CLEAR', lens:'TRANSPARENTE', lensLabel:'CLEAR 1.5MM', price:22000, oldPrice:0, sku:'51031-00001', swatches:['#FFFFFF'], discipline:'MTB', stock:40, rating:4.6, reviews:31, desc:'Lente de repuesto Clear compatible con Accuri 2 y Strata 2. Visión total.'},
+  {id:'tearoffs-armega-x20', cat:'LENTES', badge:'PACK X20', badgeColor:'#0A0A0A', title:'TEAR-OFFS ARMEGA X20', lens:'TRANSPARENTE', lensLabel:'LAMINADO ESTÁNDAR', price:22500, oldPrice:0, sku:'51049-00001', swatches:['#FFFFFF'], discipline:'MX', stock:35, rating:4.8, reviews:89, desc:'Pack de 20 tear-offs específicos para lente Armega. Pines reforzados.'},
+  {id:'tearoffs-racecraft-x20', cat:'LENTES', badge:'PACK X20', badgeColor:'#0A0A0A', title:'TEAR-OFFS RACECRAFT 2 / ACCURI 2 X20', lens:'TRANSPARENTE', lensLabel:'LAMINADO ESTÁNDAR', price:18500, oldPrice:0, sku:'51004-00001', swatches:['#FFFFFF'], discipline:'MX', stock:42, rating:4.8, reviews:104, desc:'Pack de 20 tear-offs compatibles con Racecraft 2 y Accuri 2.'}
+];
+
+const money = n => '$'+n.toLocaleString('es-AR');
+let state = {cat:'ALL', lens:'ALL', sort:'default', cart:{}};
+
+function stars(r){
+  const full = Math.floor(r);
+  const half = r - full >= 0.5;
+  return '★'.repeat(full) + (half?'½':'') + '☆'.repeat(5-full-(half?1:0));
+}
+
+function filterByCat(cat){
+  state.cat = cat;
+  document.querySelectorAll('.cat-pill').forEach(p=>{
+    p.classList.toggle('active', p.dataset.cat===cat);
+  });
+  renderGrid();
+  document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});
+}
+
+function getFiltered(){
+  let list = PRODUCTS.filter(p => (state.cat==='ALL'||p.cat===state.cat) && (state.lens==='ALL'||p.lens===state.lens));
+  if(state.sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+  if(state.sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+  if(state.sort==='name') list.sort((a,b)=>a.title.localeCompare(b.title));
+  return list;
+}
+
+function productCard(p, compact=false){
+  const disc = p.oldPrice ? Math.round((1 - p.price/p.oldPrice)*100) : 0;
+  const lowStock = p.stock <= 5;
+  return `
+    <article class="card-hover group ${compact?'min-w-[260px] md:min-w-[300px]':''}">
+      <div class="relative aspect-square overflow-hidden product-visual cursor-pointer" onclick="openProduct('${p.id}')" style="background:#F5F5F5;">
+        <div class="absolute inset-0 flex items-center justify-center p-8">
+          <div class="img-main w-full h-full flex items-center justify-center">${goggleSVG(p)}</div>
+          <div class="img-alt absolute inset-0 flex items-center justify-center p-8">${goggleSVG(p,{angle:-6})}</div>
+        </div>
+        <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+          ${p.badge ? `<span style="background:${p.badgeColor||'#0A0A0A'}" class="text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">${p.badge}</span>` : ''}
+          ${disc ? `<span class="bg-[#E10600] text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">-${disc}%</span>` : ''}
+        </div>
+        ${lowStock ? `<span class="absolute top-3 right-3 bg-white border border-[#E10600] text-[#E10600] text-[10px] font-bold uppercase tr08 px-2 py-1 flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-[#E10600] pulse-dot"></span>${p.stock} U.</span>` : ''}
+        <button onclick="event.stopPropagation();addToCart('${p.id}')" class="quick-add absolute bottom-3 left-3 right-3 bg-[#0A0A0A] text-white py-3 font-bold text-[11px] uppercase tr08 hover:bg-[#E10600] transition-colors flex items-center justify-center gap-2">
+          <span>AGREGAR RÁPIDO</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+      <div class="pt-4 pb-2 cursor-pointer" onclick="openProduct('${p.id}')">
+        <div class="flex items-center justify-between mb-1">
+          <p class="text-[11px] uppercase tr08 text-[#737373] font-semibold">100% ${p.cat}</p>
+          <div class="flex items-center gap-1 text-[11px]"><span class="star">★</span><span class="font-semibold">${p.rating}</span><span class="text-[#737373]">(${p.reviews})</span></div>
+        </div>
+        <h3 class="font-head font-bold uppercase text-[15px] tr04 text-[#0A0A0A] leading-tight mb-1 hover:text-[#E10600] transition-colors">${p.title}</h3>
+        <p class="text-[11px] text-[#737373] uppercase tr04 mb-3">${p.lensLabel}</p>
+        <div class="flex items-center gap-1.5 mb-3">
+          ${p.swatches.map(c=>`<span style="background:${c};border:1px solid #E5E5E5;" class="w-4 h-4 inline-block"></span>`).join('')}
+          <span class="text-[10px] text-[#737373] ml-1">+${p.swatches.length}</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-head font-extrabold text-[18px] text-[#0A0A0A]">${money(p.price)}</span>
+          ${p.oldPrice ? `<span class="text-[12px] text-[#737373] line-through">${money(p.oldPrice)}</span>` : ''}
+        </div>
+        <p class="text-[11px] text-[#E10600] font-semibold mt-1">${money(Math.round(p.price*0.9))} con transferencia</p>
+        <p class="text-[11px] text-[#737373] mt-0.5">6 x ${money(Math.round(p.price/6))} sin interés</p>
+      </div>
+    </article>`;
+}
+
+function renderGrid(){
+  const list = getFiltered();
+  document.getElementById('resultCount').textContent = String(list.length).padStart(2,'0')+' PRODUCTOS';
+  document.getElementById('grid').innerHTML = list.length
+    ? list.map(p=>productCard(p)).join('')
+    : `<p class="col-span-full text-center py-20 text-[#737373]">Sin resultados para este filtro.</p>`;
+}
+
+function renderBestsellers(){
+  const list = PRODUCTS.filter(p=>p.bestseller);
+  document.getElementById('bestsellerTrack').innerHTML = list.map(p=>`<div class="w-[260px] md:w-[300px] flex-shrink-0">${productCard(p,true)}</div>`).join('');
+}
+
+function renderDisciplines(){
+  const d = [
+    {cat:'ARMEGA',   title:'MOTOCROSS', sub:'Armega / Racecraft 2', num:'01 PRO LEVEL'},
+    {cat:'RACECRAFT 2', title:'ENDURO', sub:'Racecraft 2 / Accuri 2', num:'02 OFF-ROAD'},
+    {cat:'ACCURI 2', title:'MTB', sub:'Accuri 2 / Strata 2', num:'03 DOWNHILL'},
+    {cat:'STRATA 2', title:'TRAIL', sub:'Strata 2 / Accuri 2', num:'04 ENTRY'}
+  ];
+  document.getElementById('discTiles').innerHTML = d.map((x,i)=>`
+    <button onclick="filterByCat('${x.cat}')" class="tile group aspect-[4/5] block bg-[#0A0A0A]">
+      <div class="tile-visual absolute inset-0">${lookbookVisual(i)}</div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 text-left">
+        <p class="text-[10px] uppercase tr12 text-white/70 mb-1">${x.num}</p>
+        <h3 class="font-head font-extrabold text-white uppercase text-[26px] leading-none">${x.title}</h3>
+        <div class="flex items-center justify-between mt-3">
+          <span class="text-[11px] uppercase tr08 text-white font-semibold">${x.sub}</span>
+          <span class="tile-arrow text-white text-xl">→</span>
+        </div>
+      </div>
+    </button>`).join('');
+}
+
+function renderLookbook(){
+  document.getElementById('lookbook').innerHTML = Array.from({length:6}).map((_,i)=>`
+    <a href="#" class="ig-tile aspect-square block bg-[#0A0A0A] relative">
+      <div class="ig-visual absolute inset-0">${lookbookVisual(i)}</div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+      <div class="absolute top-3 right-3 text-white text-[10px] font-bold uppercase tr08 bg-black/60 px-2 py-1">${(Math.floor(Math.random()*900)+100)} ♥</div>
+    </a>`).join('');
+}
+
+/* -------------------- MODAL DE PRODUCTO -------------------- */
+let modalState = {product:null, qty:1, swatchIdx:0};
+
+function openProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  modalState = {product:p, qty:1, swatchIdx:0};
+  renderModal();
+  document.getElementById('productModal').classList.add('open');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.classList.add('scroll-lock');
+}
+function closeProduct(){
+  document.getElementById('productModal').classList.remove('open');
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.classList.remove('scroll-lock');
+}
+function changeModalQty(d){modalState.qty = Math.max(1, modalState.qty+d);renderModal();}
+function pickSwatch(i){modalState.swatchIdx = i;renderModal();}
+
+function renderModal(){
+  const p = modalState.product;
+  if(!p) return;
+  const sw = p.swatches[modalState.swatchIdx] || p.swatches[0];
+  const disc = p.oldPrice ? Math.round((1 - p.price/p.oldPrice)*100) : 0;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-2">
+      <div class="bg-[#F5F5F5] p-10 lg:p-14 flex flex-col items-center justify-center min-h-[380px] lg:min-h-full relative">
+        ${p.badge ? `<span style="background:${p.badgeColor||'#0A0A0A'}" class="absolute top-6 left-6 text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">${p.badge}</span>` : ''}
+        ${disc ? `<span class="absolute top-6 right-6 bg-[#E10600] text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">-${disc}%</span>` : ''}
+        <div class="w-full max-w-md">${goggleSVG(p,{strap:sw})}</div>
+        <div class="grid grid-cols-4 gap-2 mt-8 w-full max-w-sm">
+          ${[0,1,2,3].map(i=>`<div class="aspect-square bg-white border ${i===0?'border-[#0A0A0A]':'border-[#E5E5E5]'} flex items-center justify-center p-2">${goggleSVG(p,{strap:sw,angle:(i-1.5)*8})}</div>`).join('')}
+        </div>
+      </div>
+      <div class="p-7 lg:p-10">
+        <div class="flex items-center justify-between mb-2">
+          <p class="text-[11px] uppercase tr08 text-[#737373] font-semibold">100% ${p.cat} · ${p.sku}</p>
+          <div class="flex items-center gap-1 text-[12px]"><span class="star">★</span><span class="font-semibold">${p.rating}</span><span class="text-[#737373]">(${p.reviews} reviews)</span></div>
+        </div>
+        <h2 class="font-head font-extrabold uppercase text-[28px] tr04 leading-tight mb-2">${p.title}</h2>
+        <p class="text-[12px] uppercase tr04 text-[#737373] mb-5">${p.lensLabel} · USO ${p.discipline}</p>
+        <div class="flex items-baseline gap-3 mb-6 pb-6 border-b border-[#E5E5E5]">
+          <span class="font-head font-extrabold text-[36px]">${money(p.price)}</span>
+          ${p.oldPrice ? `<span class="text-[14px] text-[#737373] line-through">${money(p.oldPrice)}</span>` : ''}
+          <span class="text-[11px] uppercase tr08 text-[#E10600] font-semibold ml-auto">3 cuotas de ${money(Math.round(p.price/3))}</span>
+        </div>
+        <p class="text-[14px] leading-relaxed text-[#333] mb-6">${p.desc}</p>
+
+        <div class="mb-6">
+          <p class="text-[11px] uppercase tr08 font-bold mb-3">COLOR: <span class="text-[#737373] font-normal ml-1">OPCIÓN ${modalState.swatchIdx+1}</span></p>
+          <div class="flex gap-2">
+            ${p.swatches.map((c,i)=>`<button onclick="pickSwatch(${i})" style="background:${c}" class="w-11 h-11 border-2 ${i===modalState.swatchIdx?'border-[#0A0A0A]':'border-[#E5E5E5]'}"></button>`).join('')}
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 mb-6">
+          <div class="flex items-center border border-[#0A0A0A]">
+            <button onclick="changeModalQty(-1)" class="w-10 h-11 font-bold hover:bg-[#0A0A0A] hover:text-white">−</button>
+            <span class="w-10 text-center font-semibold">${modalState.qty}</span>
+            <button onclick="changeModalQty(1)" class="w-10 h-11 font-bold hover:bg-[#0A0A0A] hover:text-white">+</button>
+          </div>
+          <button onclick="addToCart('${p.id}',${modalState.qty});closeProduct();" class="flex-1 bg-[#0A0A0A] text-white py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#E10600] transition-colors">
+            AGREGAR AL CARRITO · ${money(p.price*modalState.qty)}
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 mb-6 p-3 bg-[#F5F5F5]">
+          <span class="w-2 h-2 bg-[#E10600] pulse-dot"></span>
+          <span class="text-[11px] uppercase tr08 font-semibold">${p.stock<=5?`SOLO ${p.stock} UNIDADES`:'EN STOCK'} · DESPACHO 24HS</span>
+        </div>
+
+        <div class="border-t border-[#E5E5E5] pt-5">
+          <h4 class="font-head font-bold uppercase text-[13px] tr04 mb-3">ESPECIFICACIONES</h4>
+          <dl class="grid grid-cols-2 gap-y-2 text-[12px]">
+            <dt class="text-[#737373] uppercase tr04">Modelo</dt><dd class="font-semibold">${p.cat}</dd>
+            <dt class="text-[#737373] uppercase tr04">SKU</dt><dd class="font-mono">${p.sku}</dd>
+            <dt class="text-[#737373] uppercase tr04">Lente</dt><dd class="font-semibold">${p.lensLabel}</dd>
+            <dt class="text-[#737373] uppercase tr04">Uso</dt><dd class="font-semibold">${p.discipline}</dd>
+            <dt class="text-[#737373] uppercase tr04">Stock</dt><dd class="font-semibold">${p.stock} unidades</dd>
+          </dl>
+        </div>
+        <div class="border-t border-[#E5E5E5] pt-5 mt-5">
+          <a href="https://wa.me/5492974000000?text=Hola%2C%20quiero%20consultar%20por%20la%20${encodeURIComponent(p.title)}" target="_blank" class="inline-flex items-center gap-2 text-[13px] font-semibold text-[#25D366] hover:underline">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.6-1.4-3.7-3.2-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5s-.6-1.5-.9-2.1c-.2-.5-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.4 4.8 2 .9 2.8.9 3.8.8.6-.1 1.7-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+            CONSULTAR POR WHATSAPP
+          </a>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* -------------------- FILTROS -------------------- */
+document.querySelectorAll('.filter-link').forEach(el=>el.addEventListener('click',()=>filterByCat(el.dataset.filter)));
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.lens = btn.dataset.lensfilter;
+    renderGrid();
+  });
+});
+document.querySelectorAll('.cat-pill').forEach(p=>p.addEventListener('click',()=>filterByCat(p.dataset.cat)));
+document.getElementById('sort').addEventListener('change',e=>{state.sort=e.target.value;renderGrid();});
+
+document.getElementById('bsPrev').addEventListener('click',()=>document.getElementById('bestsellerTrack').scrollBy({left:-340,behavior:'smooth'}));
+document.getElementById('bsNext').addEventListener('click',()=>document.getElementById('bestsellerTrack').scrollBy({left:340,behavior:'smooth'}));
+
+/* -------------------- CARRITO -------------------- */
+function addToCart(id,qty=1){state.cart[id]=(state.cart[id]||0)+qty;renderCart();openCart();}
+function changeQty(id,d){state.cart[id]=(state.cart[id]||0)+d;if(state.cart[id]<=0)delete state.cart[id];renderCart();}
+function removeItem(id){delete state.cart[id];renderCart();}
+
+function renderCart(){
+  const items = Object.entries(state.cart);
+  const count = items.reduce((s,[,q])=>s+q,0);
+  document.getElementById('cartCount').textContent = count;
+  const container = document.getElementById('cartItems');
+  if(!items.length){
+    container.innerHTML = `
+      <div class="px-6 py-20 text-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D5D5D5" stroke-width="1.2" class="mx-auto mb-4"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <p class="font-head font-extrabold text-[20px] uppercase tr04 mb-2">CARRITO VACÍO</p>
+        <p class="text-[13px] text-[#737373]">Agregá productos para continuar.</p>
+      </div>`;
+  } else {
+    container.innerHTML = items.map(([id,qty])=>{
+      const p = PRODUCTS.find(x=>x.id===id);
+      return `
+        <div class="flex gap-4 px-6 py-5 border-b border-[#E5E5E5]">
+          <div class="w-20 h-20 flex-shrink-0 flex items-center justify-center p-1.5" style="background:#F5F5F5;">${goggleSVG(p)}</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-[10px] uppercase tr08 text-[#737373] font-semibold">100% ${p.cat} · ${p.sku}</p>
+            <h4 class="font-head font-bold uppercase text-[14px] tr04 leading-tight mt-1 mb-3">${p.title}</h4>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center border border-[#0A0A0A]">
+                <button onclick="changeQty('${id}',-1)" class="w-8 h-8 font-bold hover:bg-[#0A0A0A] hover:text-white">−</button>
+                <span class="w-8 text-center text-[13px] font-semibold">${qty}</span>
+                <button onclick="changeQty('${id}',1)" class="w-8 h-8 font-bold hover:bg-[#0A0A0A] hover:text-white">+</button>
+              </div>
+              <span class="font-head font-extrabold text-[15px]">${money(p.price*qty)}</span>
+            </div>
+            <button onclick="removeItem('${id}')" class="mt-2 text-[11px] text-[#737373] hover:text-[#E10600] uppercase tr04">Quitar</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+  const subtotal = items.reduce((s,[id,q])=>s + PRODUCTS.find(x=>x.id===id).price*q, 0);
+  const discount = Math.round(subtotal*0.10);
+  document.getElementById('subTotal').textContent = money(subtotal);
+  document.getElementById('discount').textContent = '-'+money(discount);
+  document.getElementById('grandTotal').textContent = money(subtotal - discount);
+
+  const threshold = 150000;
+  const pct = Math.min(100, Math.round((subtotal/threshold)*100));
+  const remaining = Math.max(0, threshold - subtotal);
+  document.getElementById('freeShipFill').style.width = pct+'%';
+  document.getElementById('freeShipAmount').textContent = `${money(subtotal)} / ${money(threshold)}`;
+  document.getElementById('freeShipMsg').textContent = remaining>0
+    ? `SUMÁ ${money(remaining)} Y OBTENÉ ENVÍO GRATIS`
+    : `¡TENÉS ENVÍO GRATIS! ✓`;
+  if(remaining===0){
+    document.getElementById('freeShipBar').style.background = '#E8F8EA';
+    document.getElementById('freeShipFill').style.background = '#1DA851';
+  } else {
+    document.getElementById('freeShipBar').style.background = '#FFF8E6';
+    document.getElementById('freeShipFill').style.background = '#E10600';
+  }
+}
+
+function calcShip(cp){
+  const el = document.getElementById('shipResult');
+  if(!cp || cp.length<4){el.textContent='Ingresá un CP válido (4-5 dígitos)';return;}
+  const n = parseInt(cp,10);
+  let zona='INTERIOR', dias='4-6 días', costo=8500;
+  if(n>=1000 && n<=1900){zona='CABA'; dias='24-48hs'; costo=4500;}
+  else if(n>=1600 && n<=1900){zona='GBA'; dias='48-72hs'; costo=5500;}
+  else if(n>=5000 && n<=5999){zona='CÓRDOBA'; dias='3-4 días'; costo=6500;}
+  else if(n>=9000 && n<=9499){zona='PATAGONIA'; dias='2-4 días'; costo=5000;}
+  el.innerHTML = `<strong>${zona}</strong> · ${dias} · <span class="text-[#0A0A0A] font-semibold">${money(costo)}</span>`;
+  document.getElementById('shipLine').textContent = money(costo);
+}
+
+function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartOverlay').classList.remove('hidden');document.body.classList.add('scroll-lock');}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartOverlay').classList.add('hidden');document.body.classList.remove('scroll-lock');}
+document.getElementById('openCart').addEventListener('click',openCart);
+document.getElementById('closeCart').addEventListener('click',closeCart);
+document.getElementById('cartOverlay').addEventListener('click',closeCart);
+document.getElementById('closeModal').addEventListener('click',closeProduct);
+document.getElementById('modalOverlay').addEventListener('click',closeProduct);
+
+document.getElementById('checkout').addEventListener('click',()=>{
+  const items = Object.entries(state.cart);
+  if(!items.length){alert('Tu carrito está vacío.');return;}
+  let msg = '*PEDIDO RASTRO*%0A%0A';
+  let sub = 0;
+  items.forEach(([id,q])=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    msg += `• ${p.title} (${p.sku}) x${q} — ${money(p.price*q)}%0A`;
+    sub += p.price*q;
+  });
+  const disc = Math.round(sub*0.10);
+  msg += `%0A*Subtotal:* ${money(sub)}%0A*Desc. transferencia:* -${money(disc)}%0A*TOTAL:* ${money(sub-disc)}%0A%0AConfirmo medio de pago y envío.`;
+  window.open(`https://wa.me/5492974000000?text=${msg}`,'_blank');
+});
+
+/* -------------------- SCROLL REVEAL -------------------- */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* -------------------- INIT -------------------- */
+function renderNewIn(){
+  const list = PRODUCTS.filter(p=>p.badge==='NUEVO');
+  document.getElementById('newInTrack').innerHTML = list.map(p=>`<div class="w-[260px] md:w-[300px] flex-shrink-0">${productCard(p,true)}</div>`).join('');
+}
+function renderSale(){
+  const list = PRODUCTS.filter(p=>p.oldPrice);
+  document.getElementById('saleTrack').innerHTML = list.map(p=>`<div class="w-[260px] md:w-[300px] flex-shrink-0">${productCard(p,true)}</div>`).join('');
+}
+
+document.getElementById('newPrev').addEventListener('click',()=>document.getElementById('newInTrack').scrollBy({left:-340,behavior:'smooth'}));
+document.getElementById('newNext').addEventListener('click',()=>document.getElementById('newInTrack').scrollBy({left:340,behavior:'smooth'}));
+document.getElementById('salePrev').addEventListener('click',()=>document.getElementById('saleTrack').scrollBy({left:-340,behavior:'smooth'}));
+document.getElementById('saleNext').addEventListener('click',()=>document.getElementById('saleTrack').scrollBy({left:340,behavior:'smooth'}));
+
+document.getElementById('heroCanvas').innerHTML = heroVisual();
+document.getElementById('editorialVisual').innerHTML = editorialVisual();
+document.getElementById('nosotrosVisual').innerHTML = editorialVisual();
+renderDisciplines();
+renderBestsellers();
+renderNewIn();
+renderSale();
+renderLookbook();
+renderGrid();
+renderCart();
+
+if(localStorage.getItem('cookieOk')==='1'){const cb=document.getElementById('cookieBar');if(cb)cb.remove();}
+</script>
+</body>
+</html>
