@@ -126,7 +126,7 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">Por disciplina</h2>
       <p class="text-[13px] text-[#737373] max-w-sm leading-relaxed">
-        Cada modelo sirve para algo distinto. Filtrá por lo que hacés.
+        Cada modelo sirve para algo distinto. Tocá y mirá toda la línea.
       </p>
     </div>
     <div id="discTiles" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
@@ -174,6 +174,134 @@
     </div>
   </div>
   <div id="saleTrack" class="flex gap-5 px-6 md:pl-[calc((100vw-1440px)/2+24px)] overflow-x-auto no-scrollbar scroll-smooth"></div>
+</section>
+
+<!-- DISCIPLINE LANDING: ARMEGA -->
+<section id="disc-armega" class="bg-white border-t border-[#E5E5E5] reveal">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2">
+    <div class="relative min-h-[400px] lg:min-h-[600px] overflow-hidden bg-[#0A0A0A]">
+      <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-00981-2.jpg?v=1788372491&width=2000" alt="Motocross Armega" class="absolute inset-0 w-full h-full object-cover"/>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent lg:bg-none"></div>
+      <div class="absolute bottom-6 left-6 lg:hidden">
+        <span class="font-head font-extrabold text-white text-[56px] uppercase leading-none">Armega</span>
+      </div>
+    </div>
+    <div class="p-10 md:p-16 flex flex-col justify-center">
+      <span class="text-[11px] uppercase tr12 text-[#E10600] font-bold mb-4 block">Motocross · Competición</span>
+      <h2 class="font-head font-extrabold text-[48px] md:text-[64px] uppercase leading-none mb-6">Armega</h2>
+      <p class="text-[15px] text-[#555] leading-relaxed mb-4 max-w-md">
+        La línea tope de gama de 100%. Lente inyectado de 2mm con tecnología HiPER, campo de visión de 210° y sistema de cambio rápido de 6 puntos. Es la que usan los pilotos del mundial.
+      </p>
+      <p class="text-[14px] text-[#737373] leading-relaxed mb-8 max-w-md">
+        Correa siliconada de 50mm con 3 bandas de agarre, protector nasal removible y espuma facial triple capa de velvetex.
+      </p>
+      <div class="flex items-center gap-6 mb-10">
+        <div><span class="text-[11px] uppercase tr08 text-[#737373] block">Desde</span><span class="font-head font-extrabold text-[28px]">$168.000</span></div>
+        <div class="w-px h-10 bg-[#E5E5E5]"></div>
+        <div><span class="text-[11px] uppercase tr08 text-[#737373] block">Modelos</span><span class="font-head font-extrabold text-[28px]" id="armega-count">—</span></div>
+      </div>
+      <div id="disc-armega-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
+      <button onclick="filterByCat('ARMEGA')" class="inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors w-fit">
+        Ver todas las Armega
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINE LANDING: RACECRAFT 2 -->
+<section id="disc-racecraft" class="bg-[#0A0A0A] text-white reveal">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2">
+    <div class="p-10 md:p-16 flex flex-col justify-center order-2 lg:order-1">
+      <span class="text-[11px] uppercase tr12 text-[#E10600] font-bold mb-4 block">Enduro · Pista</span>
+      <h2 class="font-head font-extrabold text-[48px] md:text-[64px] uppercase leading-none mb-6">Racecraft 2</h2>
+      <p class="text-[15px] text-white/80 leading-relaxed mb-4 max-w-md">
+        La antiparra de pista seria que no te cobra la etiqueta pro. Lente de 1.8mm, campo de visión de 195° y correa siliconada de 45mm. Es la favorita del paddock argentino.
+      </p>
+      <p class="text-[14px] text-white/50 leading-relaxed mb-8 max-w-md">
+        Protector nasal fijo, sistema de lente compartido con la Armega y espuma dual-density. Para el que va a la pista en serio pero no quiere pagar el top.
+      </p>
+      <div class="flex items-center gap-6 mb-10">
+        <div><span class="text-[11px] uppercase tr08 text-white/50 block">Desde</span><span class="font-head font-extrabold text-[28px]">$125.000</span></div>
+        <div class="w-px h-10 bg-white/15"></div>
+        <div><span class="text-[11px] uppercase tr08 text-white/50 block">Modelos</span><span class="font-head font-extrabold text-[28px]" id="rc2-count">—</span></div>
+      </div>
+      <div id="disc-rc2-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
+      <button onclick="filterByCat('RACECRAFT 2')" class="inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors w-fit">
+        Ver todas las Racecraft 2
+      </button>
+    </div>
+    <div class="relative min-h-[400px] lg:min-h-[600px] overflow-hidden order-1 lg:order-2">
+      <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-PRINT-04134.jpg?v=1788476917&width=1200" alt="Enduro Racecraft 2" class="absolute inset-0 w-full h-full object-cover"/>
+      <div class="absolute inset-0 bg-gradient-to-l from-black/60 via-transparent to-transparent lg:bg-none"></div>
+      <div class="absolute bottom-6 right-6 lg:hidden">
+        <span class="font-head font-extrabold text-white text-[48px] uppercase leading-none">RC2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINE LANDING: ACCURI 2 -->
+<section id="disc-accuri" class="bg-[#FAFAFA] border-t border-[#E5E5E5] reveal">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2">
+    <div class="relative min-h-[400px] lg:min-h-[600px] overflow-hidden bg-[#0A0A0A]">
+      <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-02700_1.jpg?v=1788477327&width=1200" alt="MTB Accuri 2" class="absolute inset-0 w-full h-full object-cover"/>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent lg:bg-none"></div>
+      <div class="absolute bottom-6 left-6 lg:hidden">
+        <span class="font-head font-extrabold text-white text-[48px] uppercase leading-none">Accuri 2</span>
+      </div>
+    </div>
+    <div class="p-10 md:p-16 flex flex-col justify-center">
+      <span class="text-[11px] uppercase tr12 text-[#E10600] font-bold mb-4 block">MTB · Entrenamiento</span>
+      <h2 class="font-head font-extrabold text-[48px] md:text-[64px] uppercase leading-none mb-6">Accuri 2</h2>
+      <p class="text-[15px] text-[#555] leading-relaxed mb-4 max-w-md">
+        La antiparra versátil. Sirve para MTB, para entrenar en la pista y para rodar el fin de semana. Campo de visión de 180° y lente de 1.5mm. Muy buena relación precio-calidad.
+      </p>
+      <p class="text-[14px] text-[#737373] leading-relaxed mb-8 max-w-md">
+        Correa de 40mm, anti-niebla de fábrica y un catálogo de colores enorme. Si estás arrancando o querés una segunda antiparra, esta es.
+      </p>
+      <div class="flex items-center gap-6 mb-10">
+        <div><span class="text-[11px] uppercase tr08 text-[#737373] block">Desde</span><span class="font-head font-extrabold text-[28px]">$89.000</span></div>
+        <div class="w-px h-10 bg-[#E5E5E5]"></div>
+        <div><span class="text-[11px] uppercase tr08 text-[#737373] block">Modelos</span><span class="font-head font-extrabold text-[28px]" id="ac2-count">—</span></div>
+      </div>
+      <div id="disc-ac2-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
+      <button onclick="filterByCat('ACCURI 2')" class="inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors w-fit">
+        Ver todas las Accuri 2
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINE LANDING: STRATA 2 -->
+<section id="disc-strata" class="bg-[#0A0A0A] text-white reveal">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2">
+    <div class="p-10 md:p-16 flex flex-col justify-center order-2 lg:order-1">
+      <span class="text-[11px] uppercase tr12 text-[#E10600] font-bold mb-4 block">Trail · Recreativo</span>
+      <h2 class="font-head font-extrabold text-[48px] md:text-[64px] uppercase leading-none mb-6">Strata 2</h2>
+      <p class="text-[15px] text-white/80 leading-relaxed mb-4 max-w-md">
+        La entrada al mundo 100%. Para trail, para rodar con amigos, para el que quiere una antiparra de marca buena sin gastar de más. Lente espejado y anti-niebla incluido.
+      </p>
+      <p class="text-[14px] text-white/50 leading-relaxed mb-8 max-w-md">
+        Los colores de la Strata 2 son los más llamativos del catálogo. Si te gusta que te vean en la pista, esta es tu línea.
+      </p>
+      <div class="flex items-center gap-6 mb-10">
+        <div><span class="text-[11px] uppercase tr08 text-white/50 block">Desde</span><span class="font-head font-extrabold text-[28px]">$76.000</span></div>
+        <div class="w-px h-10 bg-white/15"></div>
+        <div><span class="text-[11px] uppercase tr08 text-white/50 block">Modelos</span><span class="font-head font-extrabold text-[28px]" id="st2-count">—</span></div>
+      </div>
+      <div id="disc-st2-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
+      <button onclick="filterByCat('STRATA 2')" class="inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors w-fit">
+        Ver todas las Strata 2
+      </button>
+    </div>
+    <div class="relative min-h-[400px] lg:min-h-[600px] overflow-hidden order-1 lg:order-2">
+      <img src="https://www.100percent.com/cdn/shop/files/LoRes-100_-Dual_Pack_Armega-05898_4.jpg?v=1788477720&width=1200" alt="Trail Strata 2" class="absolute inset-0 w-full h-full object-cover"/>
+      <div class="absolute inset-0 bg-gradient-to-l from-black/60 via-transparent to-transparent lg:bg-none"></div>
+      <div class="absolute bottom-6 right-6 lg:hidden">
+        <span class="font-head font-extrabold text-white text-[48px] uppercase leading-none">Strata 2</span>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- CATÁLOGO -->
@@ -942,13 +1070,13 @@ const RIDER_PHOTOS = [
 
 function renderDisciplines(){
   const d = [
-    {cat:'ARMEGA', title:'Motocross', sub:'Armega', img:RIDER_PHOTOS[0]},
-    {cat:'RACECRAFT 2', title:'Enduro', sub:'Racecraft 2', img:RIDER_PHOTOS[1]},
-    {cat:'ACCURI 2', title:'MTB', sub:'Accuri 2', img:RIDER_PHOTOS[2]},
-    {cat:'STRATA 2', title:'Trail', sub:'Strata 2', img:RIDER_PHOTOS[3]}
+    {anchor:'disc-armega', title:'Motocross', sub:'Armega', img:RIDER_PHOTOS[0]},
+    {anchor:'disc-racecraft', title:'Enduro', sub:'Racecraft 2', img:RIDER_PHOTOS[1]},
+    {anchor:'disc-accuri', title:'MTB', sub:'Accuri 2', img:RIDER_PHOTOS[2]},
+    {anchor:'disc-strata', title:'Trail', sub:'Strata 2', img:RIDER_PHOTOS[3]}
   ];
   document.getElementById('discTiles').innerHTML = d.map((x)=>`
-    <button onclick="filterByCat('${x.cat}')" class="tile group aspect-[4/5] block bg-[#0A0A0A]">
+    <a href="#${x.anchor}" class="tile group aspect-[4/5] block bg-[#0A0A0A]">
       <img src="${x.img}" alt="${x.title}" class="tile-visual absolute inset-0 w-full h-full object-cover"/>
       <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
       <div class="absolute bottom-0 left-0 right-0 p-5 text-left">
@@ -958,7 +1086,29 @@ function renderDisciplines(){
           <span class="tile-arrow text-white text-xl">→</span>
         </div>
       </div>
-    </button>`).join('');
+    </a>`).join('');
+}
+
+function renderDiscLandings(){
+  const sections = [
+    {id:'disc-armega-grid', countId:'armega-count', cat:'ARMEGA'},
+    {id:'disc-rc2-grid', countId:'rc2-count', cat:'RACECRAFT 2'},
+    {id:'disc-ac2-grid', countId:'ac2-count', cat:'ACCURI 2'},
+    {id:'disc-st2-grid', countId:'st2-count', cat:'STRATA 2'}
+  ];
+  sections.forEach(s=>{
+    const items = PRODUCTS.filter(p=>p.cat===s.cat);
+    document.getElementById(s.countId).textContent = items.length;
+    const dark = document.getElementById(s.id).closest('section').classList.contains('text-white');
+    document.getElementById(s.id).innerHTML = items.slice(0,6).map(p=>`
+      <div class="cursor-pointer group" onclick="openProduct('${p.id}')">
+        <div class="aspect-square overflow-hidden mb-2" style="background:${dark?'rgba(255,255,255,0.08)':'#F0F0F0'}">
+          <img src="${p.img}" alt="${p.title}" loading="lazy" class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"/>
+        </div>
+        <p class="text-[11px] font-semibold uppercase tr04 leading-tight">${p.title.replace(p.cat+' ','').replace(p.cat,'')}</p>
+        <p class="text-[12px] ${dark?'text-white/50':'text-[#737373]'} mt-0.5">$${p.price.toLocaleString('es-AR')}</p>
+      </div>`).join('');
+  });
 }
 
 function renderLookbook(){
@@ -1202,6 +1352,7 @@ renderDisciplines();
 renderBestsellers();
 renderNewIn();
 renderSale();
+renderDiscLandings();
 renderLookbook();
 renderGrid();
 renderCart();
