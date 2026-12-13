@@ -102,6 +102,29 @@
     html{scroll-behavior:auto;}
     .hero-img{transform:none;}.line-mask>span,.fade-up,.stagger>*,.reveal{opacity:1 !important;transform:none !important;}
   }
+  #catBar,#catView{display:none;}
+  body.cat-mode #catBar{display:block;position:sticky;top:72px;z-index:30;}
+  body.cat-mode #catView{display:block;}
+  body.cat-mode [data-home]{display:none !important;}
+  body.cat-mode [data-landing]:not(.active){display:none !important;}
+  body.cat-mode [data-landing] .landing-extra{display:none !important;}
+  body.cat-mode [data-landing]{opacity:1;transform:none;}
+  .cat-switch{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;color:rgba(255,255,255,.55);white-space:nowrap;transition:color .2s ease,background .2s ease;}
+  .cat-switch:hover{color:#fff;}
+  .cat-switch.current{background:#E10600;color:#fff;}
+  .view-enter{animation:viewIn .5s cubic-bezier(.2,.6,.3,1);}
+  @keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .burger-line{display:block;width:22px;height:2px;background:#0A0A0A;}
+  #mobileMenu{opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s;}
+  #mobileMenu.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease;}
+  #mobileMenu.open .m-link{animation:mIn .4s cubic-bezier(.2,.6,.3,1) both;}
+  #mobileMenu.open .m-link:nth-child(2){animation-delay:.04s}
+  #mobileMenu.open .m-link:nth-child(3){animation-delay:.08s}
+  #mobileMenu.open .m-link:nth-child(4){animation-delay:.12s}
+  #mobileMenu.open .m-link:nth-child(5){animation-delay:.16s}
+  #mobileMenu .m-link.current span:first-child{color:#E10600;}
+  @keyframes mIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+  body.menu-open{overflow:hidden;}
 </style>
 </head>
 <body>
@@ -128,12 +151,13 @@
 <div id="scrollBar"></div>
 <header style="border-bottom:1px solid #E5E5E5;" class="site-header sticky top-0 z-40 bg-white">
   <div class="w-full px-6 md:px-10 xl:px-16 h-[72px] flex items-center justify-between">
-    <a href="#" class="font-head italic font-extrabold text-[28px] text-[#0A0A0A] leading-none">RASTRO</a>
+    <a href="./" data-home-link class="font-head italic font-extrabold text-[28px] text-[#0A0A0A] leading-none">RASTRO</a>
     <nav class="hidden lg:flex items-center gap-10">
-      <a href="#disc-armega" class="nav-link font-head font-bold text-[14px] uppercase tr04" data-section="disc-armega">ARMEGA</a>
-      <a href="#disc-racecraft" class="nav-link font-head font-bold text-[14px] uppercase tr04" data-section="disc-racecraft">RACECRAFT 2</a>
-      <a href="#disc-accuri" class="nav-link font-head font-bold text-[14px] uppercase tr04" data-section="disc-accuri">ACCURI 2</a>
-      <a href="#disc-strata" class="nav-link font-head font-bold text-[14px] uppercase tr04" data-section="disc-strata">STRATA 2</a>
+      <a href="./" data-home-link class="nav-link home-nav font-head font-bold text-[14px] uppercase tr04">INICIO</a>
+      <a href="#armega" class="nav-link font-head font-bold text-[14px] uppercase tr04" data-cat="ARMEGA">ARMEGA</a>
+      <a href="#racecraft" class="nav-link font-head font-bold text-[14px] uppercase tr04" data-cat="RACECRAFT 2">RACECRAFT 2</a>
+      <a href="#accuri" class="nav-link font-head font-bold text-[14px] uppercase tr04" data-cat="ACCURI 2">ACCURI 2</a>
+      <a href="#strata" class="nav-link font-head font-bold text-[14px] uppercase tr04" data-cat="STRATA 2">STRATA 2</a>
     </nav>
     <div class="flex items-center gap-5">
       <button id="openSearch" aria-label="Buscar" class="w-5 h-5 flex items-center justify-center">
@@ -143,12 +167,15 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         <span>(<span id="cartCount">0</span>)</span>
       </button>
+      <button id="openMenu" aria-label="Menú" aria-expanded="false" class="lg:hidden w-8 h-8 -mr-1 flex flex-col items-center justify-center gap-[5px]">
+        <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+      </button>
     </div>
   </div>
 </header>
 
 <!-- HERO -->
-<section class="relative w-full overflow-hidden" style="height:88vh;min-height:600px;background:#0A0A0A;">
+<section data-home class="relative w-full overflow-hidden" style="height:88vh;min-height:600px;background:#0A0A0A;">
   <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-00981-2.jpg?v=1788372491&width=2000" alt="Piloto MX con 100%" class="hero-img absolute inset-0 w-full h-full object-cover"/>
   <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10"></div>
   <div class="relative h-full w-full px-6 md:px-10 xl:px-16 flex flex-col justify-end pb-16 md:pb-24">
@@ -170,7 +197,7 @@
 </section>
 
 <!-- SHOP BY DISCIPLINE -->
-<section class="bg-white py-16 md:py-20 reveal">
+<section data-home class="bg-white py-16 md:py-20 reveal">
   <div class="w-full px-6 md:px-10 xl:px-16">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">Por disciplina</h2>
@@ -183,7 +210,7 @@
 </section>
 
 <!-- BESTSELLERS -->
-<section class="bg-white pb-20 border-t border-[#E5E5E5] reveal">
+<section data-home class="bg-white pb-20 border-t border-[#E5E5E5] reveal">
   <div class="w-full px-6 md:px-10 xl:px-16 py-10 flex items-end justify-between flex-wrap gap-4">
     <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">Más vendidos</h2>
     <div class="flex gap-2">
@@ -199,19 +226,19 @@
 </section>
 
 <!-- NEW IN -->
-<section class="bg-[#FAFAFA] pb-20 border-t border-[#E5E5E5] reveal">
+<section data-home class="bg-[#FAFAFA] pb-20 border-t border-[#E5E5E5] reveal">
   <div class="w-full px-6 md:px-10 xl:px-16 py-10 flex items-end justify-between flex-wrap gap-4">
     <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">Recién llegadas</h2>
-    <div class="flex gap-2">
+    <div class="flex gap-2 lg:hidden">
       <button id="newPrev" class="w-11 h-11 border border-[#0A0A0A] flex items-center justify-center hover:bg-[#0A0A0A] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
       <button id="newNext" class="w-11 h-11 border border-[#0A0A0A] flex items-center justify-center hover:bg-[#0A0A0A] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
     </div>
   </div>
-  <div id="newInTrack" class="flex gap-5 px-6 md:px-10 xl:px-16 overflow-x-auto no-scrollbar scroll-smooth"></div>
+  <div id="newInTrack" class="flex lg:grid lg:grid-cols-4 gap-5 px-6 md:px-10 xl:px-16 overflow-x-auto no-scrollbar scroll-smooth"></div>
 </section>
 
 <!-- SALE -->
-<section class="bg-[#0A0A0A] text-white pb-20 reveal">
+<section data-home class="bg-[#0A0A0A] text-white pb-20 reveal">
   <div class="w-full px-6 md:px-10 xl:px-16 py-10 flex items-end justify-between flex-wrap gap-4">
     <div class="flex items-center gap-4">
       <span class="bg-[#E10600] text-white px-3 py-1 font-head font-extrabold text-[14px] uppercase tr08">Oferta</span>
@@ -225,11 +252,21 @@
   <div id="saleTrack" class="flex gap-5 px-6 md:px-10 xl:px-16 overflow-x-auto no-scrollbar scroll-smooth"></div>
 </section>
 
+<!-- BARRA DE CATEGORÍA -->
+<div id="catBar" class="bg-[#0A0A0A] text-white">
+  <div class="w-full px-6 md:px-10 xl:px-16 h-14 flex items-center justify-between gap-4">
+    <a href="./" data-home-link class="group flex items-center gap-3 font-head font-bold text-[14px] uppercase tr08 hover:text-[#E10600] transition-colors">
+      <span class="inline-block transition-transform group-hover:-translate-x-1">←</span> Inicio
+    </a>
+    <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar" id="catSwitch"></nav>
+  </div>
+</div>
+
 <!-- DISCIPLINE LANDING: ARMEGA -->
-<section id="disc-armega" class="bg-white border-t border-[#E5E5E5] reveal">
+<section data-landing id="disc-armega" class="bg-white border-t border-[#E5E5E5] reveal">
   <div class="w-full grid grid-cols-1 lg:grid-cols-2">
     <div class="relative min-h-[400px] lg:min-h-[600px] overflow-hidden bg-[#0A0A0A]">
-      <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-00981-2.jpg?v=1788372491&width=2000" alt="Motocross Armega" class="parallax absolute inset-0 w-full h-full object-cover"/>
+      <img src="https://www.100percent.com/cdn/shop/files/Adamo_Argentina_2026_Fullspectrum_BS_DSC_3013.jpg?v=1788478365&width=1600" alt="Motocross Armega" class="parallax absolute inset-0 w-full h-full object-cover"/>
       <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent lg:bg-none"></div>
       <div class="absolute bottom-6 left-6 lg:hidden">
         <span class="font-head font-extrabold text-white text-[56px] uppercase leading-none">Armega</span>
@@ -249,8 +286,8 @@
         <div class="w-px h-10 bg-[#E5E5E5]"></div>
         <div><span class="text-[11px] uppercase tr08 text-[#737373] block">Modelos</span><span class="font-head font-extrabold text-[28px]" id="armega-count">—</span></div>
       </div>
-      <div id="disc-armega-grid" class="stagger grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
-      <button onclick="filterByCat('ARMEGA')" class="btn-wipe inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors w-fit">
+      <div id="disc-armega-grid" class="landing-extra stagger grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
+      <button onclick="filterByCat('ARMEGA')" class="landing-extra btn-wipe inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors w-fit">
         Ver todas las Armega
       </button>
     </div>
@@ -258,7 +295,7 @@
 </section>
 
 <!-- DISCIPLINE LANDING: RACECRAFT 2 -->
-<section id="disc-racecraft" class="bg-[#0A0A0A] text-white reveal">
+<section data-landing id="disc-racecraft" class="bg-[#0A0A0A] text-white reveal">
   <div class="w-full grid grid-cols-1 lg:grid-cols-2">
     <div class="p-10 md:p-16 flex flex-col justify-center order-2 lg:order-1">
       <span class="text-[11px] uppercase tr12 text-[#E10600] font-bold mb-4 block">Enduro · Pista</span>
@@ -274,8 +311,8 @@
         <div class="w-px h-10 bg-white/15"></div>
         <div><span class="text-[11px] uppercase tr08 text-white/50 block">Modelos</span><span class="font-head font-extrabold text-[28px]" id="rc2-count">—</span></div>
       </div>
-      <div id="disc-rc2-grid" class="stagger grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
-      <button onclick="filterByCat('RACECRAFT 2')" class="btn-wipe inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors w-fit">
+      <div id="disc-rc2-grid" class="landing-extra stagger grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
+      <button onclick="filterByCat('RACECRAFT 2')" class="landing-extra btn-wipe inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors w-fit">
         Ver todas las Racecraft 2
       </button>
     </div>
@@ -290,7 +327,7 @@
 </section>
 
 <!-- DISCIPLINE LANDING: ACCURI 2 -->
-<section id="disc-accuri" class="bg-[#FAFAFA] border-t border-[#E5E5E5] reveal">
+<section data-landing id="disc-accuri" class="bg-[#FAFAFA] border-t border-[#E5E5E5] reveal">
   <div class="w-full grid grid-cols-1 lg:grid-cols-2">
     <div class="relative min-h-[400px] lg:min-h-[600px] overflow-hidden bg-[#0A0A0A]">
       <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-02700_1.jpg?v=1788477327&width=1200" alt="MTB Accuri 2" class="parallax absolute inset-0 w-full h-full object-cover"/>
@@ -313,8 +350,8 @@
         <div class="w-px h-10 bg-[#E5E5E5]"></div>
         <div><span class="text-[11px] uppercase tr08 text-[#737373] block">Modelos</span><span class="font-head font-extrabold text-[28px]" id="ac2-count">—</span></div>
       </div>
-      <div id="disc-ac2-grid" class="stagger grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
-      <button onclick="filterByCat('ACCURI 2')" class="btn-wipe inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors w-fit">
+      <div id="disc-ac2-grid" class="landing-extra stagger grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
+      <button onclick="filterByCat('ACCURI 2')" class="landing-extra btn-wipe inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors w-fit">
         Ver todas las Accuri 2
       </button>
     </div>
@@ -322,7 +359,7 @@
 </section>
 
 <!-- DISCIPLINE LANDING: STRATA 2 -->
-<section id="disc-strata" class="bg-[#0A0A0A] text-white reveal">
+<section data-landing id="disc-strata" class="bg-[#0A0A0A] text-white reveal">
   <div class="w-full grid grid-cols-1 lg:grid-cols-2">
     <div class="p-10 md:p-16 flex flex-col justify-center order-2 lg:order-1">
       <span class="text-[11px] uppercase tr12 text-[#E10600] font-bold mb-4 block">Trail · Recreativo</span>
@@ -338,8 +375,8 @@
         <div class="w-px h-10 bg-white/15"></div>
         <div><span class="text-[11px] uppercase tr08 text-white/50 block">Modelos</span><span class="font-head font-extrabold text-[28px]" id="st2-count">—</span></div>
       </div>
-      <div id="disc-st2-grid" class="stagger grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
-      <button onclick="filterByCat('STRATA 2')" class="btn-wipe inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors w-fit">
+      <div id="disc-st2-grid" class="landing-extra stagger grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
+      <button onclick="filterByCat('STRATA 2')" class="landing-extra btn-wipe inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors w-fit">
         Ver todas las Strata 2
       </button>
     </div>
@@ -353,8 +390,36 @@
   </div>
 </section>
 
+<!-- PRODUCTOS DE LA CATEGORÍA -->
+<section id="catView" class="bg-[#FAFAFA] py-16 md:py-20 border-t border-[#E5E5E5]">
+  <div class="w-full px-6 md:px-10 xl:px-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span id="catViewCount" class="text-[11px] uppercase tr12 text-[#E10600] font-bold block mb-3"></span>
+        <h2 id="catViewTitle" class="font-head font-extrabold text-[36px] md:text-[56px] uppercase leading-none"></h2>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button data-catlens="ALL" class="cat-lens filter-btn active font-head font-bold text-[12px] uppercase tr08 px-4 py-2.5 border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">Todas</button>
+        <button data-catlens="ESPEJADO" class="cat-lens filter-btn font-head font-bold text-[12px] uppercase tr08 px-4 py-2.5 border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">Espejadas</button>
+        <button data-catlens="TRANSPARENTE" class="cat-lens filter-btn font-head font-bold text-[12px] uppercase tr08 px-4 py-2.5 border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">Transparentes</button>
+        <select id="catSort" class="font-head font-bold text-[12px] uppercase tr08 px-4 py-2.5 border border-[#0A0A0A] bg-white cursor-pointer">
+          <option value="default">Ordenar por</option>
+          <option value="price-asc">Precio ↑</option>
+          <option value="price-desc">Precio ↓</option>
+          <option value="name">Nombre A-Z</option>
+        </select>
+      </div>
+    </div>
+    <div id="catGrid" class="stagger grid grid-cols-2 lg:grid-cols-4 2xl:grid-cols-5 min-[2200px]:grid-cols-6 gap-x-5 gap-y-12"></div>
+    <div class="mt-16 flex flex-wrap items-center gap-3">
+      <a href="./" data-home-link class="btn-wipe inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 transition-colors">← Volver al inicio</a>
+      <a id="catWa" href="https://wa.me/5492974042836" target="_blank" class="inline-block px-7 py-3.5 font-bold text-[13px] uppercase tr08 text-[#737373] hover:text-[#0A0A0A]">Consultar por WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
 <!-- CATÁLOGO -->
-<section id="catalogo" class="bg-[#FAFAFA] py-20 border-t border-[#E5E5E5] reveal">
+<section data-home id="catalogo" class="bg-[#FAFAFA] py-20 border-t border-[#E5E5E5] reveal">
   <div class="w-full px-6 md:px-10 xl:px-16">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">Todo el catálogo</h2>
@@ -384,11 +449,11 @@
 </section>
 
 <!-- EDITORIAL / PILOTO -->
-<section class="bg-[#0A0A0A] text-white reveal">
+<section data-home class="bg-[#0A0A0A] text-white reveal">
   <div class="w-full grid grid-cols-1 lg:grid-cols-12">
-    <div class="lg:col-span-7 relative min-h-[420px] lg:min-h-[640px] overflow-hidden">
-      <img src="https://www.100percent.com/cdn/shop/files/Adamo_Argentina_2026_Fullspectrum_BS_DSC_3013.jpg?v=1788478365&width=1600" alt="Piloto con antiparras 100%" class="parallax absolute inset-0 w-full h-full object-cover"/>
-      <div class="absolute inset-0 bg-gradient-to-br from-black/40 via-transparent to-black/60"></div>
+    <div class="lg:col-span-7 relative min-h-[360px] lg:min-h-[640px] overflow-hidden bg-[#F2F2F2] flex items-center justify-center">
+      <span class="absolute left-6 md:left-10 bottom-4 font-head italic font-extrabold text-[90px] md:text-[180px] leading-none text-[#0A0A0A]/[0.06] select-none" aria-hidden="true">HIPER</span>
+      <img src="https://pro.100percent.com/cdn/shop/files/0002_FA23_ARMEGA_HIPER-Red-Mirror_50003-00012_c841d3a7-060d-417f-b150-2d75186f91cf.jpg?v=1764797692" alt="Armega HiPER Red Mirror" class="parallax relative w-[78%] max-w-[720px] mix-blend-multiply"/>
     </div>
     <div class="lg:col-span-5 p-10 md:p-14 flex flex-col justify-center">
       <blockquote class="font-head font-extrabold text-[32px] md:text-[42px] uppercase leading-[0.95] mb-6">
@@ -403,7 +468,7 @@
 </section>
 
 <!-- TECNOLOGÍA -->
-<section id="tecnologia" class="bg-white border-t border-[#E5E5E5] reveal">
+<section data-home id="tecnologia" class="bg-white border-t border-[#E5E5E5] reveal">
   <div class="w-full grid grid-cols-1 lg:grid-cols-2">
     <div class="bg-[#F5F5F5] relative aspect-square lg:aspect-auto lg:min-h-[640px]">
       <img src="https://www.100percent.com/cdn/shop/files/FA26_ARMEGA_HIPER_50003-10026-FACING_LEFT_20_281_29.jpg?v=1786653840" alt="Armega HiPER detalle" class="absolute inset-0 w-full h-full object-contain p-16"/>
@@ -439,7 +504,7 @@
 </section>
 
 <!-- GEAR GUIDE -->
-<section class="bg-[#0A0A0A] text-white py-16 reveal">
+<section data-home class="bg-[#0A0A0A] text-white py-16 reveal">
   <div class="w-full px-6 md:px-10 xl:px-16 grid grid-cols-1 lg:grid-cols-12 gap-x-10">
     <div class="lg:col-span-12 mb-10">
       <h2 class="font-head font-extrabold uppercase text-[40px] md:text-[56px] leading-none mb-4">¿Cuál me compro?</h2>
@@ -491,7 +556,7 @@
 </section>
 
 <!-- RESEÑAS -->
-<section class="bg-white py-20 border-t border-[#E5E5E5] reveal">
+<section data-home class="bg-white py-20 border-t border-[#E5E5E5] reveal">
   <div class="w-full px-6 md:px-10 xl:px-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
     <div>
       <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none mb-4">¿Ya rodaste con la tuya?</h2>
@@ -502,7 +567,7 @@
 </section>
 
 <!-- TRUST STRIP -->
-<section class="bg-white py-14 border-y border-[#E5E5E5]">
+<section data-home class="bg-white py-14 border-y border-[#E5E5E5]">
   <div class="w-full px-6 md:px-10 xl:px-16 grid grid-cols-2 md:grid-cols-4 gap-8">
     <div class="flex items-start gap-4">
       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
@@ -536,7 +601,7 @@
 </section>
 
 <!-- AYUDA -->
-<section id="ayuda" class="bg-[#FAFAFA] py-20 border-t border-[#E5E5E5] reveal">
+<section data-home id="ayuda" class="bg-[#FAFAFA] py-20 border-t border-[#E5E5E5] reveal">
   <div class="w-full px-6 md:px-10 xl:px-16">
     <h2 class="font-head font-extrabold uppercase text-[36px] md:text-[48px] leading-none mb-10">Ayuda</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -558,7 +623,7 @@
 </section>
 
 <!-- NOSOTROS -->
-<section class="bg-white py-20 border-t border-[#E5E5E5] reveal">
+<section data-home class="bg-white py-20 border-t border-[#E5E5E5] reveal">
   <div class="w-full px-6 md:px-10 xl:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
     <div class="lg:col-span-5">
       <h2 class="font-head font-extrabold uppercase text-[40px] md:text-[56px] leading-none mb-6">Quiénes somos</h2>
@@ -576,7 +641,7 @@
 </section>
 
 <!-- NEWSLETTER -->
-<section class="bg-[#0A0A0A] text-white py-16 reveal">
+<section data-home class="bg-[#0A0A0A] text-white py-16 reveal">
   <div class="w-full px-6 md:px-10 xl:px-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
     <div>
       <h3 class="font-head font-extrabold uppercase text-[32px] md:text-[42px] leading-none">Enterate de lo nuevo</h3>
@@ -606,10 +671,10 @@
     <div>
       <h5 class="font-head font-bold uppercase text-[13px] tr08 mb-5">CATEGORÍAS</h5>
       <ul class="space-y-3 text-[13px] text-white/60">
-        <li><a href="#disc-armega" class="hover:text-white">Armega</a></li>
-        <li><a href="#disc-racecraft" class="hover:text-white">Racecraft 2</a></li>
-        <li><a href="#disc-accuri" class="hover:text-white">Accuri 2</a></li>
-        <li><a href="#disc-strata" class="hover:text-white">Strata 2</a></li>
+        <li><a href="#armega" class="hover:text-white">Armega</a></li>
+        <li><a href="#racecraft" class="hover:text-white">Racecraft 2</a></li>
+        <li><a href="#accuri" class="hover:text-white">Accuri 2</a></li>
+        <li><a href="#strata" class="hover:text-white">Strata 2</a></li>
       </ul>
     </div>
     <div>
@@ -640,12 +705,36 @@
   </div>
 </footer>
 
-<!-- COOKIE BANNER -->
-<div id="cookieBar" class="fixed bottom-16 lg:bottom-4 left-4 right-4 lg:left-auto lg:right-4 lg:max-w-md z-50 bg-[#0A0A0A] text-white p-5 border border-white/10">
-  <p class="text-[12px] leading-relaxed mb-3">Usamos cookies para mejorar tu experiencia, mostrarte productos relevantes y analizar el tráfico. Al continuar aceptás su uso.</p>
-  <div class="flex gap-2">
-    <button onclick="document.getElementById('cookieBar').remove();localStorage.setItem('cookieOk','1')" class="flex-1 bg-white text-[#0A0A0A] py-2.5 font-bold text-[11px] uppercase tr08 hover:bg-[#E10600] hover:text-white transition-colors">ENTENDIDO</button>
-    <button onclick="document.getElementById('cookieBar').remove();" class="border border-white/40 px-4 text-[11px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A]">×</button>
+<!-- MENÚ CELULAR -->
+<div id="mobileMenu" class="lg:hidden fixed inset-0 z-[60] bg-[#0A0A0A] text-white flex flex-col" aria-hidden="true">
+  <div class="h-[72px] px-6 flex items-center justify-between border-b border-white/10">
+    <a href="./" data-home-link class="font-head italic font-extrabold text-[28px] leading-none">RASTRO</a>
+    <button id="closeMenu" aria-label="Cerrar menú" class="w-10 h-10 -mr-2 flex items-center justify-center text-[28px] leading-none">×</button>
+  </div>
+  <nav class="flex-1 overflow-y-auto px-6 py-6">
+    <a href="./" data-home-link class="m-link flex items-baseline justify-between py-4 border-b border-white/10">
+      <span class="font-head font-extrabold text-[40px] uppercase leading-none">Inicio</span>
+    </a>
+    <a href="#armega" class="m-link flex items-baseline justify-between py-4 border-b border-white/10">
+      <span class="font-head font-extrabold text-[40px] uppercase leading-none">Armega</span>
+      <span class="text-[11px] uppercase tr12 text-white/50">Motocross</span>
+    </a>
+    <a href="#racecraft" class="m-link flex items-baseline justify-between py-4 border-b border-white/10">
+      <span class="font-head font-extrabold text-[40px] uppercase leading-none">Racecraft 2</span>
+      <span class="text-[11px] uppercase tr12 text-white/50">Enduro</span>
+    </a>
+    <a href="#accuri" class="m-link flex items-baseline justify-between py-4 border-b border-white/10">
+      <span class="font-head font-extrabold text-[40px] uppercase leading-none">Accuri 2</span>
+      <span class="text-[11px] uppercase tr12 text-white/50">MTB</span>
+    </a>
+    <a href="#strata" class="m-link flex items-baseline justify-between py-4 border-b border-white/10">
+      <span class="font-head font-extrabold text-[40px] uppercase leading-none">Strata 2</span>
+      <span class="text-[11px] uppercase tr12 text-white/50">Trail</span>
+    </a>
+  </nav>
+  <div class="px-6 pb-8 pt-4 flex flex-col gap-3">
+    <a href="https://wa.me/5492974042836?text=Hola%20RASTRO%2C%20necesito%20asesoramiento" target="_blank" class="block text-center bg-[#E10600] py-4 font-bold text-[13px] uppercase tr08">Consultar por WhatsApp</a>
+    <p class="text-[11px] uppercase tr08 text-white/40 text-center">Envíos a todo el país · Retiro en Comodoro</p>
   </div>
 </div>
 
@@ -1010,7 +1099,7 @@ function stars(r){
   return '★'.repeat(full) + (half?'½':'') + '☆'.repeat(5-full-(half?1:0));
 }
 
-function filterByCat(cat){
+function filterCatalog(cat){
   state.cat = cat;
   document.querySelectorAll('.cat-pill').forEach(p=>{
     p.classList.toggle('active', p.dataset.cat===cat);
@@ -1094,10 +1183,10 @@ const RIDER_PHOTOS = [
 
 function renderDisciplines(){
   const d = [
-    {anchor:'disc-armega', title:'Motocross', sub:'Armega', img:RIDER_PHOTOS[0]},
-    {anchor:'disc-racecraft', title:'Enduro', sub:'Racecraft 2', img:RIDER_PHOTOS[1]},
-    {anchor:'disc-accuri', title:'MTB', sub:'Accuri 2', img:RIDER_PHOTOS[2]},
-    {anchor:'disc-strata', title:'Trail', sub:'Strata 2', img:RIDER_PHOTOS[3]}
+    {anchor:'armega', title:'Motocross', sub:'Armega', img:RIDER_PHOTOS[0]},
+    {anchor:'racecraft', title:'Enduro', sub:'Racecraft 2', img:RIDER_PHOTOS[1]},
+    {anchor:'accuri', title:'MTB', sub:'Accuri 2', img:RIDER_PHOTOS[2]},
+    {anchor:'strata', title:'Trail', sub:'Strata 2', img:RIDER_PHOTOS[3]}
   ];
   document.getElementById('discTiles').innerHTML = d.map((x)=>`
     <a href="#${x.anchor}" class="tile group aspect-[4/5] block bg-[#0A0A0A]">
@@ -1229,15 +1318,15 @@ function renderModal(){
 }
 
 /* -------------------- FILTROS -------------------- */
-document.querySelectorAll('.filter-btn').forEach(btn=>{
+document.querySelectorAll('.filter-btn[data-lensfilter]').forEach(btn=>{
   btn.addEventListener('click',()=>{
-    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.filter-btn[data-lensfilter]').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
     state.lens = btn.dataset.lensfilter;
     renderGrid();
   });
 });
-document.querySelectorAll('.cat-pill').forEach(p=>p.addEventListener('click',()=>filterByCat(p.dataset.cat)));
+document.querySelectorAll('.cat-pill').forEach(p=>p.addEventListener('click',()=>filterCatalog(p.dataset.cat)));
 document.getElementById('sort').addEventListener('change',e=>{state.sort=e.target.value;renderGrid();});
 
 document.getElementById('bsPrev').addEventListener('click',()=>document.getElementById('bestsellerTrack').scrollBy({left:-340,behavior:'smooth'}));
@@ -1349,8 +1438,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* -------------------- INIT -------------------- */
 function renderNewIn(){
-  const list = PRODUCTS.filter(p=>p.badge.startsWith('NUEVO'));
-  document.getElementById('newInTrack').innerHTML = list.map(p=>`<div class="w-[260px] md:w-[300px] flex-shrink-0">${productCard(p,true)}</div>`).join('');
+  const list = PRODUCTS.filter(p=>p.badge.startsWith('NUEVO')).slice(0,4);
+  document.getElementById('newInTrack').innerHTML = list.map(p=>`<div class="w-[260px] md:w-[300px] lg:w-auto flex-shrink-0">${productCard(p,true)}</div>`).join('');
 }
 function renderSale(){
   const list = PRODUCTS.filter(p=>p.oldPrice);
@@ -1403,35 +1492,101 @@ const staggerIO = new IntersectionObserver(entries=>{
 },{threshold:0.05});
 document.querySelectorAll('.stagger').forEach(el=>staggerIO.observe(el));
 
-/* -------------------- NAVEGACIÓN POR CATEGORÍA -------------------- */
-const SECTION_ALIAS = {armega:'disc-armega', racecraft:'disc-racecraft', 'racecraft-2':'disc-racecraft', accuri:'disc-accuri', 'accuri-2':'disc-accuri', strata:'disc-strata', 'strata-2':'disc-strata'};
-const navLinks = [...document.querySelectorAll('.nav-link[data-section]')];
-const spyIO = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting) navLinks.forEach(a=>a.classList.toggle('current', a.dataset.section===e.target.id));
-  });
-},{rootMargin:'-45% 0px -50% 0px'});
-navLinks.forEach(a=>{const sec=document.getElementById(a.dataset.section); if(sec) spyIO.observe(sec);});
+/* -------------------- VISTAS POR CATEGORÍA -------------------- */
+const CATS = {
+  armega:{cat:'ARMEGA', landing:'disc-armega', name:'Armega'},
+  racecraft:{cat:'RACECRAFT 2', landing:'disc-racecraft', name:'Racecraft 2'},
+  accuri:{cat:'ACCURI 2', landing:'disc-accuri', name:'Accuri 2'},
+  strata:{cat:'STRATA 2', landing:'disc-strata', name:'Strata 2'}
+};
+const SLUG_BY_CAT = Object.fromEntries(Object.entries(CATS).map(([k,v])=>[v.cat,k]));
+const HOME_TITLE = document.title;
+let catState = {slug:null, lens:'ALL', sort:'default'};
 
-function goToSection(id){
-  const sec = document.getElementById(id);
-  if(!sec) return;
-  sec.classList.add('in');
-  sec.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'});
-  sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash');
+document.getElementById('catSwitch').innerHTML = Object.entries(CATS).map(([slug,c])=>`<a href="#${slug}" class="cat-switch" data-slug="${slug}">${c.name}</a>`).join('');
+
+function renderCatGrid(){
+  const c = CATS[catState.slug]; if(!c) return;
+  let list = PRODUCTS.filter(p=>p.cat===c.cat && (catState.lens==='ALL' || p.lens===catState.lens));
+  if(catState.sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+  if(catState.sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+  if(catState.sort==='name') list.sort((a,b)=>a.title.localeCompare(b.title));
+  const total = PRODUCTS.filter(p=>p.cat===c.cat).length;
+  document.getElementById('catViewTitle').textContent = `Todas las ${c.name}`;
+  document.getElementById('catViewCount').textContent = `${String(list.length).padStart(2,'0')} de ${String(total).padStart(2,'0')} modelos`;
+  document.getElementById('catGrid').innerHTML = list.length ? list.map(p=>productCard(p)).join('')
+    : `<p class="col-span-full text-center py-20 text-[#737373]">No hay ${c.name} con este lente por ahora.</p>`;
+  document.getElementById('catWa').href = `https://wa.me/5492974042836?text=${encodeURIComponent('Hola RASTRO, consulto por la línea '+c.name)}`;
 }
-document.querySelectorAll('a[href^="#disc-"]').forEach(a=>a.addEventListener('click',ev=>{
-  ev.preventDefault();
-  const id = a.getAttribute('href').slice(1);
-  history.replaceState(null,'','#'+Object.keys(SECTION_ALIAS).find(k=>SECTION_ALIAS[k]===id));
-  goToSection(id);
+
+function showView(slug){
+  const c = CATS[slug];
+  document.body.classList.toggle('cat-mode', !!c);
+  document.querySelectorAll('[data-landing]').forEach(sec=>sec.classList.toggle('active', !!c && sec.id===c.landing));
+  document.querySelectorAll('.nav-link[data-cat]').forEach(a=>a.classList.toggle('current', !!c && a.dataset.cat===c.cat));
+  document.querySelector('.home-nav').classList.toggle('current', !c);
+  document.querySelectorAll('.cat-switch').forEach(a=>a.classList.toggle('current', a.dataset.slug===slug));
+  if(c){
+    catState = {slug, lens:'ALL', sort:'default'};
+    document.querySelectorAll('.cat-lens').forEach(b=>b.classList.toggle('active', b.dataset.catlens==='ALL'));
+    document.getElementById('catSort').value = 'default';
+    renderCatGrid();
+    const landing = document.getElementById(c.landing);
+    landing.classList.add('in');
+    [landing, document.getElementById('catView')].forEach(el=>{el.classList.remove('view-enter'); void el.offsetWidth; el.classList.add('view-enter');});
+    document.getElementById('catGrid').classList.add('in');
+    document.title = `${c.name} | RASTRO · Antiparras 100%`;
+  } else {
+    document.title = HOME_TITLE;
+  }
+  header.classList.remove('hide');
+  window.scrollTo({top:0, behavior:'auto'});
+  onScroll();
+}
+
+function route(){
+  const key = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/^disc-/,'').replace(/-2$/,'');
+  showView(CATS[key] ? key : null);
+}
+function goCat(slug){ if(location.hash !== '#'+slug) location.hash = slug; else route(); }
+function goHome(){ history.pushState(null,'',location.pathname + location.search); route(); }
+function filterByCat(cat){ const slug = SLUG_BY_CAT[cat]; if(slug) goCat(slug); }
+
+document.querySelectorAll('[data-home-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); goHome();}));
+document.querySelectorAll('.cat-lens').forEach(b=>b.addEventListener('click',()=>{
+  catState.lens = b.dataset.catlens;
+  document.querySelectorAll('.cat-lens').forEach(x=>x.classList.toggle('active', x===b));
+  renderCatGrid();
 }));
-function openFromHash(){
-  const key = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-  if(SECTION_ALIAS[key]) setTimeout(()=>goToSection(SECTION_ALIAS[key]),150);
+document.getElementById('catSort').addEventListener('change',e=>{catState.sort = e.target.value; renderCatGrid();});
+window.addEventListener('hashchange',route);
+window.addEventListener('popstate',route);
+route();
+
+/* -------------------- MENÚ CELULAR -------------------- */
+const mobileMenu = document.getElementById('mobileMenu');
+const openMenuBtn = document.getElementById('openMenu');
+function setMenu(open){
+  mobileMenu.classList.toggle('open', open);
+  mobileMenu.setAttribute('aria-hidden', String(!open));
+  openMenuBtn.setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('menu-open', open);
 }
-window.addEventListener('hashchange',openFromHash);
-openFromHash();
+openMenuBtn.addEventListener('click',()=>setMenu(true));
+document.getElementById('closeMenu').addEventListener('click',()=>setMenu(false));
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') setMenu(false); });
+function markMenu(){
+  const slug = location.hash.slice(1);
+  mobileMenu.querySelectorAll('.m-link').forEach(a=>{
+    const h = a.getAttribute('href');
+    a.classList.toggle('current', h==='./' ? !CATS[slug] : h==='#'+slug);
+  });
+}
+window.addEventListener('hashchange',markMenu);
+window.addEventListener('popstate',markMenu);
+document.querySelectorAll('[data-home-link]').forEach(a=>a.addEventListener('click',markMenu));
+markMenu();
 
 /* -------------------- BUSCADOR -------------------- */
 const searchPanel = document.getElementById('searchPanel');
@@ -1459,7 +1614,6 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/' && !/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();openSearch();}
 });
 
-if(localStorage.getItem('cookieOk')==='1'){const cb=document.getElementById('cookieBar');if(cb)cb.remove();}
 </script>
 </body>
 </html>
