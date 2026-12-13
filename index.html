@@ -102,6 +102,26 @@
     html{scroll-behavior:auto;}
     .hero-img{transform:none;}.line-mask>span,.fade-up,.stagger>*,.reveal{opacity:1 !important;transform:none !important;}
   }
+  .lens-stage{position:relative;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize;}
+  .lens-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;}
+  .lens-view{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut,50%));transition:filter .5s ease;}
+  .lens-tint{position:absolute;inset:0;mix-blend-mode:multiply;transition:background .5s ease;}
+  .lens-glare{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);transform:translateX(-60%);transition:transform 1.2s cubic-bezier(.2,.6,.3,1);}
+  .lens-stage.swap .lens-glare{transform:translateX(60%);}
+  .lens-handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;}
+  .lens-handle::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;border:2px solid #fff;border-radius:999px;transform:translate(-50%,-50%);background:rgba(10,10,10,.35);backdrop-filter:blur(4px);}
+  .lens-btn{border:1px solid rgba(255,255,255,.25);padding:10px 14px;text-align:left;transition:border-color .2s ease,background .2s ease;}
+  .lens-btn:hover{border-color:#fff;}
+  .lens-btn.active{background:#fff;color:#0A0A0A;border-color:#fff;}
+  .lens-chip{display:inline-block;width:14px;height:14px;border-radius:999px;margin-right:8px;vertical-align:-2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);}
+  .quiz-opt{border:1px solid #E5E5E5;padding:18px 20px;text-align:left;transition:border-color .2s ease,transform .2s ease;}
+  .quiz-opt:hover{border-color:#0A0A0A;transform:translateY(-2px);}
+  .quiz-step{animation:viewIn .45s cubic-bezier(.2,.6,.3,1);}
+  .quiz-dot{height:3px;flex:1;background:#E5E5E5;transition:background .3s ease;}
+  .quiz-dot.on{background:#E10600;}
+  .tilt{transition:transform .35s cubic-bezier(.2,.6,.3,1);transform-style:preserve-3d;}
+  .bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1);}
+  @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
   #catBar,#catView{display:none;}
   body.cat-mode #catBar{display:block;position:sticky;top:72px;z-index:30;}
   body.cat-mode #catView{display:block;}
@@ -464,13 +484,39 @@
   </div>
 </section>
 
+<!-- SIMULADOR DE LENTES -->
+<section data-home id="lentes" class="bg-[#0A0A0A] text-white reveal">
+  <div class="w-full grid grid-cols-1 lg:grid-cols-[1.6fr_1fr]">
+    <div id="lensStage" class="lens-stage aspect-[4/3] lg:aspect-auto lg:min-h-[640px]" style="--cut:50%">
+      <img src="https://www.100percent.com/cdn/shop/files/Adamo_Argentina_2026_Fullspectrum_BS_DSC_3013.jpg?v=1788478365&width=1600" alt="Pista vista sin antiparra"/>
+      <div id="lensView" class="lens-view">
+        <img src="https://www.100percent.com/cdn/shop/files/Adamo_Argentina_2026_Fullspectrum_BS_DSC_3013.jpg?v=1788478365&width=1600" alt="Pista vista con el lente elegido"/>
+        <div id="lensTint" class="lens-tint"></div>
+        <div class="lens-glare"></div>
+      </div>
+      <div class="lens-handle"></div>
+      <span class="absolute top-5 left-5 text-[10px] font-bold uppercase tr12 bg-black/60 px-2.5 py-1.5">A ojo</span>
+      <span id="lensTag" class="absolute top-5 right-5 text-[10px] font-bold uppercase tr12 bg-[#E10600] px-2.5 py-1.5">Red Mirror</span>
+      <input id="lensRange" type="range" min="0" max="100" value="50" aria-label="Comparar con y sin lente" class="absolute inset-x-0 bottom-0 w-full opacity-0 h-10 cursor-ew-resize"/>
+    </div>
+    <div class="p-8 md:p-12 xl:p-16 flex flex-col justify-center">
+      <p class="text-[11px] uppercase tr12 text-[#E10600] font-bold mb-3">Probá el lente</p>
+      <h2 class="font-head font-extrabold uppercase text-[40px] md:text-[56px] leading-none mb-4">Mirá la pista como la vas a ver</h2>
+      <p class="text-[14px] text-white/70 leading-relaxed mb-8 max-w-md">Arrastrá la línea y cambiá de lente. Es una simulación aproximada para que entiendas qué hace cada uno con la luz.</p>
+      <div id="lensBtns" class="grid grid-cols-2 gap-2 mb-6"></div>
+      <p id="lensInfo" class="text-[14px] text-white/80 leading-relaxed min-h-[64px] mb-6"></p>
+      <button id="lensShop" class="btn-wipe self-start border border-white px-6 py-3 font-bold text-[12px] uppercase tr08">Ver antiparras con este lente</button>
+    </div>
+  </div>
+</section>
+
 <!-- GEAR GUIDE -->
 <section data-home class="bg-[#0A0A0A] text-white py-16 reveal">
   <div class="w-full px-6 md:px-10 xl:px-16 grid grid-cols-1 lg:grid-cols-12 gap-x-10">
     <div class="lg:col-span-12 mb-10">
       <h2 class="font-head font-extrabold uppercase text-[40px] md:text-[56px] leading-none mb-4">¿Cuál me compro?</h2>
       <p class="text-[15px] text-white/70 leading-relaxed max-w-2xl">
-        Tres modelos, tres usos. Si no estás seguro de cuál te sirve, mirá la comparación de abajo o escribinos y te decimos.
+        Tres modelos, tres usos. Mirá la comparación de abajo o <a href="#test" data-scroll="test" class="underline text-white">hacé el test de 30 segundos</a>.
       </p>
     </div>
     <div class="lg:col-span-12 grid grid-cols-1 md:grid-cols-3 border-t border-white/15">
@@ -513,6 +559,19 @@
         Dudas → WhatsApp
       </a>
     </div>
+  </div>
+</section>
+
+<!-- TEST -->
+<section data-home id="test" class="bg-white py-20 border-t border-[#E5E5E5] reveal">
+  <div class="w-full px-6 md:px-10 xl:px-16 grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16">
+    <div>
+      <p class="text-[11px] uppercase tr12 text-[#E10600] font-bold mb-3">30 segundos</p>
+      <h2 class="font-head font-extrabold uppercase text-[40px] md:text-[56px] leading-none mb-4">¿Cuál es tu antiparra?</h2>
+      <p class="text-[15px] text-[#555] leading-relaxed max-w-sm">Tres preguntas y te decimos qué línea y qué lente te conviene. Sin vueltas.</p>
+      <div id="quizDots" class="flex gap-1.5 mt-8 max-w-xs"><span class="quiz-dot"></span><span class="quiz-dot"></span><span class="quiz-dot"></span></div>
+    </div>
+    <div id="quizBox"></div>
   </div>
 </section>
 
@@ -611,7 +670,6 @@
         <div class="pb-6 text-[14px] text-[#555] leading-relaxed space-y-3 max-w-3xl">
           <p>Si compraste a distancia (web, WhatsApp o redes), podés arrepentirte de la compra dentro de los 10 días corridos desde que recibiste el producto o desde la compra, lo que ocurra último, sin dar motivos y sin costo (Ley 24.240, art. 34, y Res. 424/2020).</p>
           <p>El producto tiene que volver en el mismo estado en que lo recibiste. Los gastos de devolución corren por nuestra cuenta y te reintegramos el total pagado por el mismo medio de pago.</p>
-          <p>Dentro de las 24 hs de recibida tu solicitud te enviamos un código de identificación del trámite.</p>
           <a href="https://wa.me/5492974042836?text=Hola%20RASTRO%2C%20quiero%20ejercer%20mi%20derecho%20de%20arrepentimiento.%0ANombre%20y%20apellido%3A%20%0AFecha%20de%20compra%3A%20%0AProducto%3A%20" target="_blank" rel="noopener" class="inline-block mt-2 bg-[#0A0A0A] text-white px-6 py-3 font-bold text-[12px] uppercase tr08 hover:bg-[#E10600] transition-colors">Quiero arrepentirme de mi compra</a>
         </div>
       </details>
@@ -1646,6 +1704,117 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && searchPanel.classList.contains('open')) closeSearch();
   if(e.key==='/' && !/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();openSearch();}
 });
+
+/* -------------------- SIMULADOR DE LENTES -------------------- */
+const LENSES = [
+  {id:'red', name:'Red Mirror', chip:'linear-gradient(135deg,#ff3b1f,#7a0a00)', q:'red', filter:'brightness(.78) contrast(1.18) saturate(1.1)', tint:'rgba(255,120,80,.22)', info:'Sol fuerte. Corta el brillo y marca el relieve del barro. El más elegido para motocross.'},
+  {id:'black', name:'Black Mirror', chip:'linear-gradient(135deg,#444,#050505)', q:'black', filter:'brightness(.6) contrast(1.12) saturate(.95)', tint:'rgba(60,60,70,.18)', info:'Sol de mediodía y pistas de arena clara. El que más oscurece.'},
+  {id:'silver', name:'Silver Mirror', chip:'linear-gradient(135deg,#f2f2f2,#8a8a8a)', q:'silver', filter:'brightness(.72) contrast(1.1)', tint:'rgba(180,190,200,.18)', info:'Sol fuerte con colores reales. Oscurece sin teñir la pista.'},
+  {id:'blue', name:'Blue Mirror', chip:'linear-gradient(135deg,#4a7bff,#0b1f73)', q:'blue', filter:'brightness(.76) contrast(1.12) saturate(1.05)', tint:'rgba(120,150,255,.16)', info:'Días soleados. Un tono frío que descansa la vista en jornadas largas.'},
+  {id:'gold', name:'True Gold', chip:'linear-gradient(135deg,#ffd35c,#a86b00)', q:'gold', filter:'brightness(1.02) contrast(1.28) saturate(1.25) sepia(.18)', tint:'rgba(255,190,60,.2)', info:'Nublado o sol bajo. Levanta el contraste para ver pozos y huellas cuando la luz es plana.'},
+  {id:'smoke', name:'Smoke', chip:'linear-gradient(135deg,#6b6b6b,#1f1f1f)', q:'smoke', filter:'brightness(.7) contrast(1.06) saturate(.9)', tint:'rgba(80,80,80,.16)', info:'Sol medio. Tono neutro y versátil para cuando el día cambia.'}
+];
+const lensStage = document.getElementById('lensStage');
+let lensCur = LENSES[0];
+function setLens(l){
+  lensCur = l;
+  document.getElementById('lensView').style.filter = l.filter;
+  document.getElementById('lensTint').style.background = l.tint;
+  document.getElementById('lensTag').textContent = l.name;
+  document.getElementById('lensInfo').textContent = l.info;
+  document.querySelectorAll('#lensBtns .lens-btn').forEach(b=>b.classList.toggle('active', b.dataset.lens===l.id));
+  lensStage.classList.remove('swap'); void lensStage.offsetWidth; lensStage.classList.add('swap');
+}
+document.getElementById('lensBtns').innerHTML = LENSES.map(l=>`<button class="lens-btn font-head font-bold uppercase text-[13px] tr04" data-lens="${l.id}"><span class="lens-chip" style="background:${l.chip}"></span>${l.name}</button>`).join('');
+document.getElementById('lensBtns').addEventListener('click',e=>{const b=e.target.closest('[data-lens]'); if(b) setLens(LENSES.find(l=>l.id===b.dataset.lens));});
+function setCut(pct){pct=Math.max(0,Math.min(100,pct));lensStage.style.setProperty('--cut',pct+'%');document.getElementById('lensRange').value=pct;}
+document.getElementById('lensRange').addEventListener('input',e=>setCut(+e.target.value));
+let lensDrag=false;
+lensStage.addEventListener('pointerdown',e=>{lensDrag=true;const r=lensStage.getBoundingClientRect();if(r.width)setCut((e.clientX-r.left)/r.width*100);});
+window.addEventListener('pointermove',e=>{if(!lensDrag)return;const r=lensStage.getBoundingClientRect();if(r.width)setCut((e.clientX-r.left)/r.width*100);});
+window.addEventListener('pointerup',()=>lensDrag=false);
+document.getElementById('lensShop').addEventListener('click',()=>{searchInput.value=lensCur.q;openSearch();});
+setLens(LENSES[0]);
+
+/* -------------------- TEST -------------------- */
+const QUIZ = [
+  {q:'¿Dónde rodás?', opts:[['mx','Motocross','Pista, saltos y carreras'],['enduro','Enduro','Pista y campo, ritmo fuerte'],['mtb','MTB o entrenamiento','Bici o entrenar en moto'],['trail','Trail','Paseo con amigos, fin de semana']]},
+  {q:'¿Cómo es la luz donde andás?', opts:[['sun','Sol fuerte','Días despejados, mucho brillo'],['cloud','Nublado o cambiante','Luz plana, sombras, bosque'],['mixed','De todo','No sé qué día me toca']]},
+  {q:'¿Cuánto querés gastar?', opts:[['low','Hasta $100.000','Buena antiparra sin estirarme'],['mid','Hasta $140.000','Algo serio para pista'],['top','Lo mejor que haya','Quiero el tope de gama']]}
+];
+const LINE_ORDER = ['strata','accuri','racecraft','armega'];
+const LINE_FOR = {mx:'armega',enduro:'racecraft',mtb:'accuri',trail:'strata'};
+const BUDGET_MAX = {low:100000,mid:140000,top:Infinity};
+let quizAns = [];
+function lineFrom(slug){return PRODUCTS.filter(p=>p.cat===CATS[slug].cat);}
+function quizResult(){
+  const [use,light,budget] = quizAns;
+  let idx = LINE_ORDER.indexOf(LINE_FOR[use]);
+  if(budget==='top') idx = Math.max(idx, LINE_ORDER.indexOf('armega'));
+  while(idx>0 && Math.min(...lineFrom(LINE_ORDER[idx]).map(p=>p.price)) > BUDGET_MAX[budget]) idx--;
+  const slug = LINE_ORDER[idx];
+  const list = lineFrom(slug).filter(p=>p.price<=BUDGET_MAX[budget]);
+  const pool = list.length ? list : lineFrom(slug);
+  const want = light==='sun' ? /RED|BLACK|SILVER|BLUE|PURPLE/ : light==='cloud' ? /TRUE GOLD|CLEAR|SMOKE/ : /SMOKE|SILVER|GOLD/;
+  const sorted = [...pool].sort((x,y)=>(y.reviews||0)-(x.reviews||0));
+  const match = sorted.find(p=>want.test(p.lensLabel.toUpperCase()));
+  const pick = match || sorted.find(p=>p.bestseller) || sorted[0];
+  const lensTxt = light==='sun' ? 'un espejado (red, black o silver) para cortar el brillo' : light==='cloud' ? 'un lente que levante contraste, como el True Gold' : 'un tono neutro como Smoke o Silver, que rinde en casi cualquier luz';
+  return {slug,pick,lensTxt,match:!!match};
+}
+function renderQuiz(){
+  document.querySelectorAll('#quizDots .quiz-dot').forEach((d,i)=>d.classList.toggle('on', i<quizAns.length || (i===quizAns.length && quizAns.length<3)));
+  const box = document.getElementById('quizBox');
+  if(quizAns.length < QUIZ.length){
+    const st = QUIZ[quizAns.length];
+    box.innerHTML = `<div class="quiz-step">
+      <p class="text-[11px] uppercase tr12 text-[#737373] font-bold mb-2">Pregunta ${quizAns.length+1} de 3</p>
+      <h3 class="font-head font-extrabold uppercase text-[28px] md:text-[34px] leading-none mb-6">${st.q}</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${st.opts.map(([v,t,d])=>`<button class="quiz-opt" data-ans="${v}"><span class="block font-head font-bold uppercase text-[17px] tr04">${t}</span><span class="block text-[13px] text-[#737373] mt-1">${d}</span></button>`).join('')}</div>
+      ${quizAns.length?'<button data-back class="mt-5 text-[12px] uppercase tr08 font-bold text-[#737373] hover:text-[#0A0A0A]">← Atrás</button>':''}
+    </div>`;
+    return;
+  }
+  const r = quizResult();
+  box.innerHTML = `<div class="quiz-step grid grid-cols-1 md:grid-cols-[1fr_1.1fr] gap-8 items-center">
+    <div>${productCard(r.pick)}</div>
+    <div>
+      <p class="text-[11px] uppercase tr12 text-[#E10600] font-bold mb-2">Tu antiparra</p>
+      <h3 class="font-head font-extrabold uppercase text-[34px] md:text-[44px] leading-none mb-4">${CATS[r.slug].name}</h3>
+      <p class="text-[14px] text-[#555] leading-relaxed mb-6">Para lo que contaste te va la línea ${CATS[r.slug].name}, con ${r.lensTxt}. ${r.match ? `La ${r.pick.title} es la que elegiríamos primero.` : `Hoy esta línea no tiene ese lente en stock, así que te mostramos la ${r.pick.title}, la más elegida. Escribinos y te decimos si lo podemos conseguir.`}</p>
+      <div class="flex flex-wrap gap-3">
+        <button data-goline="${r.slug}" class="btn-wipe bg-[#0A0A0A] text-white px-6 py-3 font-bold text-[12px] uppercase tr08">Ver toda la línea</button>
+        <button data-restart class="border border-[#0A0A0A] px-6 py-3 font-bold text-[12px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors">Hacerlo de nuevo</button>
+      </div>
+    </div>
+  </div>`;
+}
+document.getElementById('quizBox').addEventListener('click',e=>{
+  const a=e.target.closest('[data-ans]'); if(a){quizAns.push(a.dataset.ans);renderQuiz();return;}
+  if(e.target.closest('[data-back]')){quizAns.pop();renderQuiz();return;}
+  if(e.target.closest('[data-restart]')){quizAns=[];renderQuiz();return;}
+  const g=e.target.closest('[data-goline]'); if(g){goCat(g.dataset.goline);}
+});
+renderQuiz();
+
+/* -------------------- TARJETAS Y CARRITO -------------------- */
+if(!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+  document.addEventListener('pointermove',e=>{
+    const v=e.target.closest && e.target.closest('.product-visual');
+    document.querySelectorAll('.product-visual.tilt').forEach(el=>{if(el!==v){el.style.transform='';el.classList.remove('tilt');}});
+    if(!v) return;
+    const r=v.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    v.classList.add('tilt');
+    v.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;
+  });
+}
+const _addToCart = addToCart;
+addToCart = function(id,qty=1){
+  _addToCart(id,qty);
+  const c=document.getElementById('cartCount').parentElement;
+  c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+};
 
 </script>
 </body>
