@@ -52,10 +52,10 @@
   .tile:hover .tile-arrow{transform:translateX(6px);}
   .tile .tile-visual{transition:transform .5s ease;}
   .tile:hover .tile-visual{transform:scale(1.06);}
-  .marquee{animation:tick 35s linear infinite;}
-  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  .pulse-dot{animation:pulse 1.6s ease-in-out infinite;}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .pol summary{list-style:none;cursor:pointer;}
+  .pol summary::-webkit-details-marker{display:none;}
+  .pol .pol-x{transition:transform .25s ease;}
+  .pol[open] .pol-x{transform:rotate(45deg);}
   .reveal{opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.2,.6,.3,1);}
   .reveal.in{opacity:1;transform:none;}
   .ig-tile{overflow:hidden;position:relative;}
@@ -129,22 +129,13 @@
 </head>
 <body>
 
-<!-- TOP UTILITY BAR -->
-<div style="height:36px;background:#0A0A0A;" class="w-full flex items-center overflow-hidden">
-  <div class="marquee whitespace-nowrap flex text-white text-[11px] font-medium uppercase tr12">
-    <div class="flex items-center gap-10 px-6">
-      <span>Envío a todo el país</span><span class="text-white/30">·</span>
-      <span>3 y 6 cuotas sin interés</span><span class="text-white/30">·</span>
-      <span>10% off con transferencia</span><span class="text-white/30">·</span>
-      <span>Retiro en Comodoro Rivadavia</span><span class="text-white/30">·</span>
-    </div>
-    <div class="flex items-center gap-10 px-6" aria-hidden="true">
-      <span>Envío a todo el país</span><span class="text-white/30">·</span>
-      <span>3 y 6 cuotas sin interés</span><span class="text-white/30">·</span>
-      <span>10% off con transferencia</span><span class="text-white/30">·</span>
-      <span>Retiro en Comodoro Rivadavia</span><span class="text-white/30">·</span>
-    </div>
-  </div>
+<!-- BARRA SUPERIOR -->
+<div style="height:36px;background:#0A0A0A;" class="w-full flex items-center justify-center text-white text-[11px] font-medium uppercase tr12">
+  <span>Envío a todo el país</span>
+  <span class="hidden md:inline text-white/30 mx-4">·</span>
+  <span class="hidden md:inline">3 y 6 cuotas sin interés</span>
+  <span class="hidden md:inline text-white/30 mx-4">·</span>
+  <span class="hidden md:inline">10% off con transferencia</span>
 </div>
 
 <!-- HEADER -->
@@ -572,22 +563,81 @@
 
 <!-- AYUDA -->
 <section data-home id="ayuda" class="bg-[#FAFAFA] py-20 border-t border-[#E5E5E5] reveal">
-  <div class="w-full px-6 md:px-10 xl:px-16">
-    <h2 class="font-head font-extrabold uppercase text-[36px] md:text-[48px] leading-none mb-10">Ayuda</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div id="ayuda-envios" class="border border-[#E5E5E5] bg-white p-7">
-        <h3 class="font-head font-bold uppercase text-[18px] tr04 mb-3">Envíos</h3>
-        <p class="text-[14px] text-[#555] leading-relaxed">Mandamos a todo el país por Andreani, OCA y Correo Argentino. El envío es gratis desde $150.000. En Comodoro Rivadavia podés retirar sin cargo.</p>
-      </div>
-      <div id="ayuda-cambios" class="border border-[#E5E5E5] bg-white p-7">
-        <h3 class="font-head font-bold uppercase text-[18px] tr04 mb-3">Cambios y garantía</h3>
-        <p class="text-[14px] text-[#555] leading-relaxed">Si no es lo que esperabas, lo cambiamos dentro de los 15 días, sin uso y en su caja. Todas las antiparras tienen garantía de fábrica de 100%.</p>
-      </div>
-      <div id="ayuda-contacto" class="border border-[#E5E5E5] bg-white p-7">
-        <h3 class="font-head font-bold uppercase text-[18px] tr04 mb-3">Contacto</h3>
-        <p class="text-[14px] text-[#555] leading-relaxed mb-4">Escribinos por WhatsApp antes de comprar y te ayudamos a elegir modelo y lente.</p>
-        <a href="https://wa.me/5492974042836" target="_blank" class="inline-block border border-[#0A0A0A] px-5 py-2.5 font-bold text-[12px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors">+54 9 297 404-2836</a>
-      </div>
+  <div class="w-full px-6 md:px-10 xl:px-16 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10">
+    <div>
+      <h2 class="font-head font-extrabold uppercase text-[36px] md:text-[48px] leading-none mb-4">Ayuda y políticas</h2>
+      <p class="text-[14px] text-[#555] leading-relaxed max-w-sm">Cómo enviamos, cómo cambiás y qué cubre la garantía. Si algo no está acá, preguntanos.</p>
+    </div>
+    <div class="border-t border-[#E5E5E5]">
+      <details id="ayuda-envios" class="pol border-b border-[#E5E5E5]">
+        <summary class="flex items-center justify-between py-5">
+          <span class="font-head font-bold uppercase text-[18px] tr04">Envíos</span>
+          <span class="pol-x text-[24px] leading-none font-light">+</span>
+        </summary>
+        <div class="pb-6 text-[14px] text-[#555] leading-relaxed space-y-3 max-w-3xl">
+          <p>Enviamos a todo el país por Andreani, OCA o Correo Argentino. Despachamos dentro de las 24 hs hábiles de confirmado el pago y te mandamos el número de seguimiento por WhatsApp.</p>
+          <p>El envío es gratis en compras desde $150.000. Para montos menores te pasamos el costo según tu código postal antes de cobrar.</p>
+          <p>En Comodoro Rivadavia podés retirar sin cargo coordinando día y horario por WhatsApp.</p>
+          <p>El plazo de entrega lo define el correo según el destino. Si el paquete llega dañado, no lo recibas o dejalo asentado y escribinos con fotos.</p>
+        </div>
+      </details>
+      <details id="ayuda-cambios" class="pol border-b border-[#E5E5E5]">
+        <summary class="flex items-center justify-between py-5">
+          <span class="font-head font-bold uppercase text-[18px] tr04">Cambios y devoluciones</span>
+          <span class="pol-x text-[24px] leading-none font-light">+</span>
+        </summary>
+        <div class="pb-6 text-[14px] text-[#555] leading-relaxed space-y-3 max-w-3xl">
+          <p>Tenés 15 días corridos desde que recibís la antiparra para cambiarla por otro modelo, color o lente. Tiene que estar sin uso, con sus films protectores, accesorios y caja original.</p>
+          <p>Para iniciar un cambio escribinos por WhatsApp con tu nombre y el producto. Te indicamos cómo enviarla. El costo del envío del cambio corre por tu cuenta, salvo que el producto tenga una falla o te hayamos mandado otro distinto al que pediste.</p>
+          <p>Si preferís devolver el producto y que te reintegremos el dinero, ver Botón de arrepentimiento.</p>
+        </div>
+      </details>
+      <details id="ayuda-garantia" class="pol border-b border-[#E5E5E5]">
+        <summary class="flex items-center justify-between py-5">
+          <span class="font-head font-bold uppercase text-[18px] tr04">Garantía</span>
+          <span class="pol-x text-[24px] leading-none font-light">+</span>
+        </summary>
+        <div class="pb-6 text-[14px] text-[#555] leading-relaxed space-y-3 max-w-3xl">
+          <p>Todas las antiparras son 100% originales y nuevas. Tienen 6 meses de garantía legal por fallas de fabricación desde la fecha de entrega, según la Ley 24.240 de Defensa del Consumidor.</p>
+          <p>La garantía cubre defectos de material o armado: costuras o strap que se despegan, marco que se fisura sin golpe, espuma que se desprende. No cubre rayones del lente, roturas por caídas o golpes, desgaste normal ni daños por mal uso o limpieza con productos abrasivos.</p>
+          <p>Para usarla escribinos con fotos y tu comprobante. Revisamos el caso y, si corresponde, reparamos, cambiamos la pieza o la antiparra sin costo.</p>
+        </div>
+      </details>
+      <details id="arrepentimiento" class="pol border-b border-[#E5E5E5]">
+        <summary class="flex items-center justify-between py-5">
+          <span class="font-head font-bold uppercase text-[18px] tr04">Botón de arrepentimiento</span>
+          <span class="pol-x text-[24px] leading-none font-light">+</span>
+        </summary>
+        <div class="pb-6 text-[14px] text-[#555] leading-relaxed space-y-3 max-w-3xl">
+          <p>Si compraste a distancia (web, WhatsApp o redes), podés arrepentirte de la compra dentro de los 10 días corridos desde que recibiste el producto o desde la compra, lo que ocurra último, sin dar motivos y sin costo (Ley 24.240, art. 34, y Res. 424/2020).</p>
+          <p>El producto tiene que volver en el mismo estado en que lo recibiste. Los gastos de devolución corren por nuestra cuenta y te reintegramos el total pagado por el mismo medio de pago.</p>
+          <p>Dentro de las 24 hs de recibida tu solicitud te enviamos un código de identificación del trámite.</p>
+          <a href="https://wa.me/5492974042836?text=Hola%20RASTRO%2C%20quiero%20ejercer%20mi%20derecho%20de%20arrepentimiento.%0ANombre%20y%20apellido%3A%20%0AFecha%20de%20compra%3A%20%0AProducto%3A%20" target="_blank" rel="noopener" class="inline-block mt-2 bg-[#0A0A0A] text-white px-6 py-3 font-bold text-[12px] uppercase tr08 hover:bg-[#E10600] transition-colors">Quiero arrepentirme de mi compra</a>
+        </div>
+      </details>
+      <details id="ayuda-terminos" class="pol border-b border-[#E5E5E5]">
+        <summary class="flex items-center justify-between py-5">
+          <span class="font-head font-bold uppercase text-[18px] tr04">Términos y condiciones</span>
+          <span class="pol-x text-[24px] leading-none font-light">+</span>
+        </summary>
+        <div class="pb-6 text-[14px] text-[#555] leading-relaxed space-y-3 max-w-3xl">
+          <p>Los precios están expresados en pesos argentinos y pueden cambiar sin aviso. Vale el precio publicado al momento de confirmar el pedido.</p>
+          <p>Cada pedido se confirma por WhatsApp. Si un producto se quedó sin stock antes de la confirmación, te avisamos y te ofrecemos otro modelo o la devolución total de lo pagado.</p>
+          <p>Las cuotas sin interés y el descuento por transferencia aplican según el medio de pago y no se combinan con otras promociones salvo que se indique.</p>
+          <p>Las fotos son ilustrativas. Colores y reflejos del lente pueden variar levemente según la pantalla.</p>
+          <p>Tus datos (nombre, teléfono, dirección) se usan solo para gestionar tu pedido y el envío, y no se comparten con terceros salvo el correo. Podés pedir que los borremos cuando quieras (Ley 25.326).</p>
+        </div>
+      </details>
+      <details id="ayuda-contacto" class="pol border-b border-[#E5E5E5]">
+        <summary class="flex items-center justify-between py-5">
+          <span class="font-head font-bold uppercase text-[18px] tr04">Contacto</span>
+          <span class="pol-x text-[24px] leading-none font-light">+</span>
+        </summary>
+        <div class="pb-6 text-[14px] text-[#555] leading-relaxed space-y-3 max-w-3xl">
+          <p>Escribinos por WhatsApp antes de comprar y te ayudamos a elegir modelo y lente para tu casco y tu tipo de pista.</p>
+          <a href="https://wa.me/5492974042836" target="_blank" class="inline-block border border-[#0A0A0A] px-5 py-2.5 font-bold text-[12px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors">+54 9 297 404-2836</a>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -650,11 +700,13 @@
     <div>
       <h5 class="font-head font-bold uppercase text-[13px] tr08 mb-5">AYUDA</h5>
       <ul class="space-y-3 text-[13px] text-white/60">
-        <li><a href="#ayuda-envios" class="hover:text-white">Envíos</a></li>
-        <li><a href="#ayuda-cambios" class="hover:text-white">Cambios y garantía</a></li>
+        <li><a href="#ayuda-envios" data-policy="ayuda-envios" class="hover:text-white">Envíos</a></li>
+        <li><a href="#ayuda-cambios" data-policy="ayuda-cambios" class="hover:text-white">Cambios y devoluciones</a></li>
+        <li><a href="#ayuda-garantia" data-policy="ayuda-garantia" class="hover:text-white">Garantía</a></li>
+        <li><a href="#ayuda-terminos" data-policy="ayuda-terminos" class="hover:text-white">Términos y condiciones</a></li>
         <li><a href="https://wa.me/5492974042836?text=Hola%20RASTRO%2C%20quiero%20saber%20qu%C3%A9%20antiparra%20va%20con%20mi%20casco" target="_blank" class="hover:text-white">Compatibilidad con tu casco</a></li>
         <li><a href="https://wa.me/5492974042836?text=Hola%20RASTRO%2C%20consulto%20por%20precios%20mayoristas" target="_blank" class="hover:text-white">Mayoristas</a></li>
-        <li><a href="#ayuda-contacto" class="hover:text-white">Contacto</a></li>
+        <li><a href="#ayuda-contacto" data-policy="ayuda-contacto" class="hover:text-white">Contacto</a></li>
       </ul>
     </div>
     <div>
@@ -670,7 +722,16 @@
   <div class="border-t border-white/10">
     <div class="w-full px-6 md:px-10 xl:px-16 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-[11px] text-white/40 uppercase tr08">
       <span>© 2026 RASTRO · COMODORO RIVADAVIA, ARGENTINA</span>
-      <span>DISTRIBUIDOR ESPECIALIZADO EN 100%</span>
+      <a href="#arrepentimiento" data-policy="arrepentimiento" class="border border-white/40 text-white px-4 py-2 font-bold hover:bg-white hover:text-[#0A0A0A] transition-colors">Botón de arrepentimiento</a>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="w-full px-6 md:px-10 xl:px-16 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-[11px] text-white/40 leading-relaxed">
+      <div>
+        <p>Titular: [COMPLETAR NOMBRE O RAZÓN SOCIAL] · CUIT [COMPLETAR] · Comodoro Rivadavia, Chubut</p>
+        <p>Contacto: +54 9 297 404-2836 · Venta de productos originales 100%</p>
+      </div>
+      <div class="w-[60px] h-[80px] border border-dashed border-white/30 flex items-center justify-center text-center text-[8px] uppercase tr08">QR Data Fiscal</div>
     </div>
   </div>
 </footer>
@@ -1035,9 +1096,9 @@ function lookbookVisual(variant){
 const PRODUCTS = [
   {id:'armega-fausto', cat:'ARMEGA', badge:'EDICIÓN FAUSTO', badgeColor:'#E10600', title:'ARMEGA FAUSTO', lens:'ESPEJADO', lensLabel:'RED MIRROR', price:189000, oldPrice:0, sku:'50005-10049', swatches:['#E10600','#0A0A0A'], bestseller:true, discipline:'MX', stock:3, rating:5.0, reviews:34, desc:'Edición Fausto 2026. Lente Red Mirror, strap siliconado de 48mm y espuma facial de triple capa. Un homenaje al apellido que nadie esperaba.', img:'https://www.100percent.com/cdn/shop/files/SP26_ARMEGA_50005-10049.jpg?v=1770059700'},
   {id:'armega-hiper-red', cat:'ARMEGA', badge:'LENTE HIPER', badgeColor:'#E10600', title:'ARMEGA HIPER DEFLECT', lens:'ESPEJADO', lensLabel:'HIPER RED MIRROR', price:185000, oldPrice:0, sku:'50014-00001', swatches:['#E10600','#0A0A0A'], bestseller:true, discipline:'MX', stock:4, rating:4.9, reviews:87, desc:'Top de gama 100% con tecnología HiPER: lente inyectado de 2mm, campo de visión 210° y sistema de liberación rápida de 6 puntos. La elección pro.', img:'https://pro.100percent.com/cdn/shop/files/0002_FA23_ARMEGA_HIPER-Red-Mirror_50003-00012_c841d3a7-060d-417f-b150-2d75186f91cf.jpg?v=1764797692'},
-  {id:'armega-fallbrook', cat:'ARMEGA', badge:'NUEVO 2026', badgeColor:'#0A0A0A', title:'ARMEGA FALLBROOK', lens:'ESPEJADO', lensLabel:'RED MIRROR', price:178000, oldPrice:0, sku:'50005-10053', swatches:['#E10600','#0A0A0A'], bestseller:true, discipline:'MX', stock:6, rating:4.9, reviews:62, desc:'Edición Fallbrook FA26. Frame negro, lente Red Mirror. Doble inyección reforzada.', img:'https://www.100percent.com/cdn/shop/files/FA26_ARMEGA_50005-10053_20_281_29.jpg?v=1786653782'},
-  {id:'armega-invicto', cat:'ARMEGA', badge:'NUEVO 2026', badgeColor:'#0A0A0A', title:'ARMEGA INVICTO', lens:'ESPEJADO', lensLabel:'BLACK MIRROR', price:175000, oldPrice:0, sku:'50005-10052', swatches:['#0A0A0A'], bestseller:true, discipline:'MX', stock:4, rating:4.8, reviews:41, desc:'Colorway Invicto FA26. Blackout total con lente Black Mirror. Agresiva y discreta.', img:'https://www.100percent.com/cdn/shop/files/FA26_ARMEGA_50005-10052.jpg?v=1786653809'},
-  {id:'armega-m1', cat:'ARMEGA', badge:'NUEVO 2026', badgeColor:'#0A0A0A', title:'ARMEGA M1', lens:'ESPEJADO', lensLabel:'BLUE MIRROR', price:178000, oldPrice:0, sku:'50005-10054', swatches:['#1C40F2','#0A0A0A'], discipline:'MX', stock:5, rating:4.8, reviews:38, desc:'M1 colorway FA26. Frame blanco/azul con lente Blue Mirror. Clásico y elegante.', img:'https://www.100percent.com/cdn/shop/files/FA26_ARMEGA_50005-10054-FACING_LEFT_20_281_29.jpg?v=1786653752'},
+  {id:'armega-fallbrook', cat:'ARMEGA', badge:'', isNew:true, title:'ARMEGA FALLBROOK', lens:'ESPEJADO', lensLabel:'RED MIRROR', price:178000, oldPrice:0, sku:'50005-10053', swatches:['#E10600','#0A0A0A'], bestseller:true, discipline:'MX', stock:6, rating:4.9, reviews:62, desc:'Edición Fallbrook FA26. Frame negro, lente Red Mirror. Doble inyección reforzada.', img:'https://www.100percent.com/cdn/shop/files/FA26_ARMEGA_50005-10053_20_281_29.jpg?v=1786653782'},
+  {id:'armega-invicto', cat:'ARMEGA', badge:'', isNew:true, title:'ARMEGA INVICTO', lens:'ESPEJADO', lensLabel:'BLACK MIRROR', price:175000, oldPrice:0, sku:'50005-10052', swatches:['#0A0A0A'], bestseller:true, discipline:'MX', stock:4, rating:4.8, reviews:41, desc:'Colorway Invicto FA26. Blackout total con lente Black Mirror. Agresiva y discreta.', img:'https://www.100percent.com/cdn/shop/files/FA26_ARMEGA_50005-10052.jpg?v=1786653809'},
+  {id:'armega-m1', cat:'ARMEGA', badge:'', isNew:true, title:'ARMEGA M1', lens:'ESPEJADO', lensLabel:'BLUE MIRROR', price:178000, oldPrice:0, sku:'50005-10054', swatches:['#1C40F2','#0A0A0A'], discipline:'MX', stock:5, rating:4.8, reviews:38, desc:'M1 colorway FA26. Frame blanco/azul con lente Blue Mirror. Clásico y elegante.', img:'https://www.100percent.com/cdn/shop/files/FA26_ARMEGA_50005-10054-FACING_LEFT_20_281_29.jpg?v=1786653752'},
   {id:'armega-bruni', cat:'ARMEGA', badge:'SIGNATURE', badgeColor:'#E10600', title:'ARMEGA BRUNI SIGNATURE', lens:'ESPEJADO', lensLabel:'NAVY / GOLD MIRROR', price:195000, oldPrice:0, sku:'50005-10051', swatches:['#FFB800','#1C40F2','#0A0A0A'], discipline:'MX', stock:2, rating:5.0, reviews:19, desc:'Edición Signature Bruni. Frame Navy, lente Gold Mirror. Muy pocas unidades disponibles.', img:'https://www.100percent.com/cdn/shop/files/SP26_ARMEGA_BRUNI_50005-10051-002.jpg?v=1770054880'},
   {id:'armega-tetsumi-hiper', cat:'ARMEGA', badge:'LENTE HIPER', badgeColor:'#E10600', title:'ARMEGA TETSUMI HIPER', lens:'ESPEJADO', lensLabel:'HIPER BLACK MIRROR', price:189000, oldPrice:0, sku:'50003-10024', swatches:['#0A0A0A','#C0C0C0'], bestseller:true, discipline:'MX', stock:3, rating:4.9, reviews:54, desc:'Colorway Tetsumi con tecnología HiPER. Lente negro espejado de alto contraste. El top-top.', img:'https://www.100percent.com/cdn/shop/files/SP26_ARMEGA_HIPER_50003-10024_20_281_29.jpg?v=1770054893'},
   {id:'armega-difenbak', cat:'ARMEGA', badge:'', title:'ARMEGA DIFENBAK', lens:'ESPEJADO', lensLabel:'PURPLE MIRROR', price:175000, oldPrice:0, sku:'50005-10050', swatches:['#8B5CF6','#0A0A0A'], discipline:'MX', stock:7, rating:4.7, reviews:28, desc:'Difenbak con lente Purple Mirror. Un color poco común en pista, imposible de confundir.', img:'https://www.100percent.com/cdn/shop/files/SP26_ARMEGA_50005_10050.jpg?v=1770054945'},
@@ -1049,14 +1110,14 @@ const PRODUCTS = [
   {id:'rc2-blue', cat:'RACECRAFT 2', badge:'', title:'RACECRAFT 2 BLUE', lens:'ESPEJADO', lensLabel:'MIRROR BLUE', price:125000, oldPrice:0, sku:'50010-00035', swatches:['#1C40F2','#FFFFFF'], discipline:'ENDURO', stock:9, rating:4.7, reviews:96, desc:'Racecraft 2 Blue con lente Mirror Blue. Campo de visión 195°, correa 45mm siliconada.', img:'https://www.100percent.com/cdn/shop/files/SP24_RACECRAFT_2_50010_00035.jpg?v=1713210707'},
   {id:'rc2-panam', cat:'RACECRAFT 2', badge:'LIMITADA', badgeColor:'#E10600', title:'RACECRAFT 2 PANAM', lens:'ESPEJADO', lensLabel:'MIRROR SILVER', price:132000, oldPrice:0, sku:'50010-00021', swatches:['#C0C0C0','#E10600'], discipline:'MX', stock:3, rating:4.9, reviews:45, desc:'Panam colorway, edición limitada. Lente Mirror Silver con detalles rojos.', img:'https://pro.100percent.com/cdn/shop/files/Z-50009-50010-00021_1.jpg?v=1728691618'},
 
-  {id:'ac2-gatorback', cat:'ACCURI 2', badge:'NUEVO 2026', badgeColor:'#0A0A0A', title:'ACCURI 2 GATORBACK', lens:'ESPEJADO', lensLabel:'MIRROR RED', price:95000, oldPrice:0, sku:'50014-10063', swatches:['#E10600','#0A0A0A'], bestseller:true, discipline:'MTB', stock:11, rating:4.8, reviews:124, desc:'Gatorback SP26 con lente Mirror Red. Buenísima relación precio-calidad.', img:'https://pro.100percent.com/cdn/shop/files/SP26_ACCURI_2_50014-10063.jpg?v=1771446689'},
-  {id:'ac2-superdome', cat:'ACCURI 2', badge:'NUEVO 2026', badgeColor:'#0A0A0A', title:'ACCURI 2 SUPERDOME', lens:'ESPEJADO', lensLabel:'DARK RED MIRROR', price:98000, oldPrice:0, sku:'50014-10064', swatches:['#8B0000','#0A0A0A'], discipline:'MX', stock:7, rating:4.7, reviews:67, desc:'Superdome con lente Dark Red Mirror. Nuevo drop SP26 con diseño agresivo.', img:'https://pro.100percent.com/cdn/shop/files/SP26_ACCURI_2_50014-10064.jpg?v=1771446657'},
-  {id:'ac2-desoto', cat:'ACCURI 2', badge:'NUEVO 2026', badgeColor:'#0A0A0A', title:'ACCURI 2 DESOTO', lens:'ESPEJADO', lensLabel:'TRUE GOLD', price:98000, oldPrice:0, sku:'50014-10062', swatches:['#D4A017','#0A0A0A'], bestseller:true, discipline:'ENDURO', stock:9, rating:4.8, reviews:89, desc:'Desoto con lente True Gold. Modelo versátil para días nublados o con sol bajo.', img:'https://pro.100percent.com/cdn/shop/files/SP26_ACCURI_2_50014-10062.jpg?v=1771446700'},
+  {id:'ac2-gatorback', cat:'ACCURI 2', badge:'', isNew:true, title:'ACCURI 2 GATORBACK', lens:'ESPEJADO', lensLabel:'MIRROR RED', price:95000, oldPrice:0, sku:'50014-10063', swatches:['#E10600','#0A0A0A'], bestseller:true, discipline:'MTB', stock:11, rating:4.8, reviews:124, desc:'Gatorback SP26 con lente Mirror Red. Buenísima relación precio-calidad.', img:'https://pro.100percent.com/cdn/shop/files/SP26_ACCURI_2_50014-10063.jpg?v=1771446689'},
+  {id:'ac2-superdome', cat:'ACCURI 2', badge:'', isNew:true, title:'ACCURI 2 SUPERDOME', lens:'ESPEJADO', lensLabel:'DARK RED MIRROR', price:98000, oldPrice:0, sku:'50014-10064', swatches:['#8B0000','#0A0A0A'], discipline:'MX', stock:7, rating:4.7, reviews:67, desc:'Superdome con lente Dark Red Mirror. Nuevo drop SP26 con diseño agresivo.', img:'https://pro.100percent.com/cdn/shop/files/SP26_ACCURI_2_50014-10064.jpg?v=1771446657'},
+  {id:'ac2-desoto', cat:'ACCURI 2', badge:'', isNew:true, title:'ACCURI 2 DESOTO', lens:'ESPEJADO', lensLabel:'TRUE GOLD', price:98000, oldPrice:0, sku:'50014-10062', swatches:['#D4A017','#0A0A0A'], bestseller:true, discipline:'ENDURO', stock:9, rating:4.8, reviews:89, desc:'Desoto con lente True Gold. Modelo versátil para días nublados o con sol bajo.', img:'https://pro.100percent.com/cdn/shop/files/SP26_ACCURI_2_50014-10062.jpg?v=1771446700'},
   {id:'ac2-fairbanks', cat:'ACCURI 2', badge:'', title:'ACCURI 2 FAIRBANKS', lens:'ESPEJADO', lensLabel:'MIRROR SILVER', price:92000, oldPrice:0, sku:'50014-00058', swatches:['#C0C0C0','#FFFFFF'], discipline:'MTB', stock:12, rating:4.6, reviews:52, desc:'Fairbanks con lente Mirror Silver. Un clásico del catálogo Accuri 2.', img:'https://pro.100percent.com/cdn/shop/files/FA25_ACCURI_2_50014-00058.jpg?v=1760656607'},
   {id:'ac2-torken', cat:'ACCURI 2', badge:'', title:'ACCURI 2 TORKEN', lens:'ESPEJADO', lensLabel:'MIRROR SMOKE', price:89000, oldPrice:95000, sku:'50014-00060', swatches:['#0A0A0A','#8B0000'], discipline:'MTB', stock:14, rating:4.7, reviews:78, desc:'Torken con lente Mirror Smoke. Elección sobria y versátil.', img:'https://pro.100percent.com/cdn/shop/files/FA25_ACCURI_2_50014-00060_20_281_29.jpg?v=1760656574'},
 
-  {id:'strata2-grey', cat:'STRATA 2', badge:'NUEVO 2026', badgeColor:'#0A0A0A', title:'STRATA 2 GREY', lens:'ESPEJADO', lensLabel:'MIRROR RED', price:76000, oldPrice:0, sku:'50028-10026', swatches:['#737373','#E10600'], bestseller:true, discipline:'MTB', stock:15, rating:4.6, reviews:98, desc:'Strata 2 Grey SP26 con lente Mirror Red. Entry-level con buen acabado.', img:'https://pro.100percent.com/cdn/shop/files/SP26_STRATA_2_50028-10026.jpg?v=1771446481'},
-  {id:'strata2-neon', cat:'STRATA 2', badge:'NUEVO 2026', badgeColor:'#0A0A0A', title:'STRATA 2 NEON GREEN', lens:'ESPEJADO', lensLabel:'MIRROR BLUE', price:76000, oldPrice:0, sku:'50028-10027', swatches:['#00FF88','#1C40F2'], discipline:'MTB', stock:10, rating:4.5, reviews:62, desc:'Strata 2 Neon Green con lente Mirror Blue. Un color explosivo para la pista.', img:'https://pro.100percent.com/cdn/shop/files/SP26_STRATA_2_50028-10027.jpg?v=1771446470'},
+  {id:'strata2-grey', cat:'STRATA 2', badge:'', isNew:true, title:'STRATA 2 GREY', lens:'ESPEJADO', lensLabel:'MIRROR RED', price:76000, oldPrice:0, sku:'50028-10026', swatches:['#737373','#E10600'], bestseller:true, discipline:'MTB', stock:15, rating:4.6, reviews:98, desc:'Strata 2 Grey SP26 con lente Mirror Red. Entry-level con buen acabado.', img:'https://pro.100percent.com/cdn/shop/files/SP26_STRATA_2_50028-10026.jpg?v=1771446481'},
+  {id:'strata2-neon', cat:'STRATA 2', badge:'', isNew:true, title:'STRATA 2 NEON GREEN', lens:'ESPEJADO', lensLabel:'MIRROR BLUE', price:76000, oldPrice:0, sku:'50028-10027', swatches:['#00FF88','#1C40F2'], discipline:'MTB', stock:10, rating:4.5, reviews:62, desc:'Strata 2 Neon Green con lente Mirror Blue. Un color explosivo para la pista.', img:'https://pro.100percent.com/cdn/shop/files/SP26_STRATA_2_50028-10027.jpg?v=1771446470'},
 
 ];
 
@@ -1069,6 +1130,17 @@ function stars(r){
   return '★'.repeat(full) + (half?'½':'') + '☆'.repeat(5-full-(half?1:0));
 }
 
+function lensUse(p){
+  const l = p.lensLabel.toUpperCase();
+  let t;
+  if(/CLEAR|TRANSPAREN/.test(l)) t = 'Días nublados, lluvia, barro y bosque cerrado. Deja pasar casi toda la luz.';
+  else if(/GOLD/.test(l) && !/MIRROR/.test(l)) t = 'Días nublados o con sol bajo. Levanta el contraste cuando la luz es pareja.';
+  else if(/SMOKE/.test(l)) t = 'Sol medio a fuerte. Un tono neutro que no cambia los colores del terreno.';
+  else t = 'Sol fuerte y días despejados. El espejado corta el reflejo y baja el brillo.';
+  if(/HIPER/.test(l)) t += ' La tecnología HiPER suma contraste para leer mejor huellas y pozos.';
+  return t;
+}
+
 function productCard(p, compact=false){
   const disc = p.oldPrice ? Math.round((1 - p.price/p.oldPrice)*100) : 0;
   return `
@@ -1079,8 +1151,7 @@ function productCard(p, compact=false){
           <div class="img-alt absolute inset-0 flex items-center justify-center p-8">${p.img?`<img src="${p.img}" alt="${p.title}" loading="lazy" class="w-full h-full object-contain" style="transform:scale(1.08)">`:goggleSVG(p,{angle:-6})}</div>
         </div>
         <div class="absolute top-3 left-3 flex flex-col gap-1.5">
-          ${p.badge ? `<span style="background:${p.badgeColor||'#0A0A0A'}" class="text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">${p.badge}</span>` : ''}
-          ${disc ? `<span class="bg-[#E10600] text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">-${disc}%</span>` : ''}
+          ${disc ? `<span class="bg-[#E10600] text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">-${disc}%</span>` : p.badge ? `<span style="background:${p.badgeColor||'#0A0A0A'}" class="text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">${p.badge}</span>` : ''}
         </div>
         <button onclick="event.stopPropagation();addToCart('${p.id}')" class="quick-add absolute bottom-3 left-3 right-3 bg-[#0A0A0A] text-white py-3 font-bold text-[11px] uppercase tr08 hover:bg-[#E10600] transition-colors flex items-center justify-center gap-2">
           <span>AGREGAR RÁPIDO</span>
@@ -1198,8 +1269,7 @@ function renderModal(){
   document.getElementById('modalBody').innerHTML = `
     <div class="grid grid-cols-1 lg:grid-cols-2">
       <div class="bg-[#F5F5F5] p-10 lg:p-14 flex flex-col items-center justify-center min-h-[380px] lg:min-h-full relative">
-        ${p.badge ? `<span style="background:${p.badgeColor||'#0A0A0A'}" class="absolute top-6 left-6 text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">${p.badge}</span>` : ''}
-        ${disc ? `<span class="absolute top-6 right-6 bg-[#E10600] text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">-${disc}%</span>` : ''}
+        ${disc ? `<span class="absolute top-6 left-6 bg-[#E10600] text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">-${disc}%</span>` : p.badge ? `<span style="background:${p.badgeColor||'#0A0A0A'}" class="absolute top-6 left-6 text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">${p.badge}</span>` : ''}
         <div class="w-full max-w-md">${p.img?`<img src="${p.img}" alt="${p.title}" class="w-full h-full object-contain">`:goggleSVG(p,{strap:sw})}</div>
         <div class="grid grid-cols-4 gap-2 mt-8 w-full max-w-sm">
           ${[0,1,2,3].map(i=>`<div class="aspect-square bg-white border ${i===0?'border-[#0A0A0A]':'border-[#E5E5E5]'} flex items-center justify-center p-2">${p.img?`<img src="${p.img}" alt="${p.title}" class="w-full h-full object-contain" style="transform:scale(${1+(i*0.03)})rotate(${(i-1.5)*3}deg)">`:goggleSVG(p,{strap:sw,angle:(i-1.5)*8})}</div>`).join('')}
@@ -1237,7 +1307,7 @@ function renderModal(){
         </div>
 
         <div class="flex items-center gap-2 mb-6 p-3 bg-[#F5F5F5]">
-          <span class="w-2 h-2 bg-[#E10600] pulse-dot"></span>
+          <span class="w-2 h-2 bg-[#0A0A0A]"></span>
           <span class="text-[11px] uppercase tr08 font-semibold">EN STOCK · DESPACHO 24HS</span>
         </div>
 
@@ -1249,6 +1319,20 @@ function renderModal(){
             <dt class="text-[#737373] uppercase tr04">Lente</dt><dd class="font-semibold">${p.lensLabel}</dd>
             <dt class="text-[#737373] uppercase tr04">Uso</dt><dd class="font-semibold">${p.discipline}</dd>
           </dl>
+        </div>
+        <div class="border-t border-[#E5E5E5] pt-5 mt-5 space-y-4 text-[13px] leading-relaxed">
+          <div>
+            <h4 class="font-head font-bold uppercase text-[13px] tr04 mb-1">LENTE IDEAL PARA</h4>
+            <p class="text-[#333]">${lensUse(p)}</p>
+          </div>
+          <div>
+            <h4 class="font-head font-bold uppercase text-[13px] tr04 mb-1">QUÉ TRAE LA CAJA</h4>
+            <p class="text-[#333]">Antiparra 100% original en su caja, con la funda y los accesorios que trae de fábrica este modelo. Si querés saber el contenido exacto, preguntanos antes de comprar.</p>
+          </div>
+          <div>
+            <h4 class="font-head font-bold uppercase text-[13px] tr04 mb-1">GARANTÍA Y CAMBIOS</h4>
+            <p class="text-[#333]">6 meses de garantía por fallas de fabricación. Cambio dentro de los 15 días sin uso y en su caja. <a href="#ayuda-garantia" data-policy="ayuda-garantia" class="underline">Ver políticas</a></p>
+          </div>
         </div>
         <div class="border-t border-[#E5E5E5] pt-5 mt-5">
           <a href="https://wa.me/5492974042836?text=Hola%2C%20quiero%20consultar%20por%20la%20${encodeURIComponent(p.title)}" target="_blank" class="inline-flex items-center gap-2 text-[13px] font-semibold text-[#25D366] hover:underline">
@@ -1370,7 +1454,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* -------------------- INIT -------------------- */
 function renderNewIn(){
-  const list = PRODUCTS.filter(p=>p.badge.startsWith('NUEVO')).slice(0,4);
+  const list = PRODUCTS.filter(p=>p.isNew).slice(0,4);
   document.getElementById('newInTrack').innerHTML = list.map(p=>`<div class="w-[260px] md:w-[300px] lg:w-auto flex-shrink-0">${productCard(p,true)}</div>`).join('');
 }
 function renderSale(){
@@ -1499,6 +1583,18 @@ document.querySelectorAll('[data-scroll]').forEach(el=>el.addEventListener('clic
   if(document.body.classList.contains('cat-mode')) goHome();
   document.getElementById(el.dataset.scroll).scrollIntoView({behavior:'smooth'});
 }));
+
+document.addEventListener('click',e=>{
+  const a = e.target.closest('[data-policy]');
+  if(!a) return;
+  e.preventDefault();
+  const d = document.getElementById(a.dataset.policy);
+  if(!d) return;
+  if(typeof closeProduct==='function' && a.closest('#modalBody')) closeProduct();
+  if(document.body.classList.contains('cat-mode')) goHome();
+  d.open = true;
+  setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30);
+});
 
 /* -------------------- MENÚ CELULAR -------------------- */
 const mobileMenu = document.getElementById('mobileMenu');
