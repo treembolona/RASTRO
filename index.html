@@ -186,8 +186,8 @@
       Armega, Racecraft 2, Accuri 2 y Strata 2. Stock real desde Comodoro Rivadavia, envíos a todo el país.
     </p>
     <div class="fade-up flex flex-wrap items-center gap-3 mt-8" style="animation-delay:.6s">
-      <a href="#catalogo" class="btn-wipe inline-block bg-white text-[#0A0A0A] px-8 py-4 font-bold text-[13px] uppercase tr08 hover:bg-[#E10600] hover:text-white transition-colors">
-        Ver catálogo
+      <a href="#lineas" data-scroll="lineas" class="btn-wipe inline-block bg-white text-[#0A0A0A] px-8 py-4 font-bold text-[13px] uppercase tr08 hover:bg-[#E10600] hover:text-white transition-colors">
+        Ver modelos
       </a>
       <a href="https://wa.me/5492974042836" target="_blank" class="inline-block border border-white text-white px-8 py-4 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors">
         WhatsApp
@@ -197,7 +197,7 @@
 </section>
 
 <!-- SHOP BY DISCIPLINE -->
-<section data-home class="bg-white py-16 md:py-20 reveal">
+<section data-home id="lineas" class="bg-white py-16 md:py-20 reveal">
   <div class="w-full px-6 md:px-10 xl:px-16">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">Por disciplina</h2>
@@ -415,36 +415,6 @@
       <a href="./" data-home-link class="btn-wipe inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 transition-colors">← Volver al inicio</a>
       <a id="catWa" href="https://wa.me/5492974042836" target="_blank" class="inline-block px-7 py-3.5 font-bold text-[13px] uppercase tr08 text-[#737373] hover:text-[#0A0A0A]">Consultar por WhatsApp →</a>
     </div>
-  </div>
-</section>
-
-<!-- CATÁLOGO -->
-<section data-home id="catalogo" class="bg-[#FAFAFA] py-20 border-t border-[#E5E5E5] reveal">
-  <div class="w-full px-6 md:px-10 xl:px-16">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-      <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none">Todo el catálogo</h2>
-      <div class="flex items-center gap-2 flex-wrap">
-        <button data-lensfilter="ALL" class="filter-btn active font-head font-bold text-[12px] uppercase tr08 px-4 py-2.5 border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">TODOS</button>
-        <button data-lensfilter="ESPEJADO" class="filter-btn font-head font-bold text-[12px] uppercase tr08 px-4 py-2.5 border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">ESPEJADAS</button>
-        <button data-lensfilter="TRANSPARENTE" class="filter-btn font-head font-bold text-[12px] uppercase tr08 px-4 py-2.5 border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">TRANSPARENTES</button>
-        <select id="sort" class="font-head font-bold text-[12px] uppercase tr08 px-4 py-2.5 border border-[#0A0A0A] bg-white cursor-pointer">
-          <option value="default">ORDENAR POR</option>
-          <option value="price-asc">PRECIO ↑</option>
-          <option value="price-desc">PRECIO ↓</option>
-          <option value="name">NOMBRE A-Z</option>
-        </select>
-      </div>
-    </div>
-    <div class="flex items-center gap-2 mb-8 flex-wrap">
-      <span class="text-[11px] uppercase tr08 text-[#737373] font-semibold">FILTRO:</span>
-      <button data-cat="ALL" class="cat-pill active text-[12px] uppercase tr04 font-semibold px-3 py-1.5 border border-[#0A0A0A]">TODAS</button>
-      <button data-cat="ARMEGA" class="cat-pill text-[12px] uppercase tr04 font-semibold px-3 py-1.5 border border-[#0A0A0A]">ARMEGA</button>
-      <button data-cat="RACECRAFT 2" class="cat-pill text-[12px] uppercase tr04 font-semibold px-3 py-1.5 border border-[#0A0A0A]">RACECRAFT 2</button>
-      <button data-cat="ACCURI 2" class="cat-pill text-[12px] uppercase tr04 font-semibold px-3 py-1.5 border border-[#0A0A0A]">ACCURI 2</button>
-      <button data-cat="STRATA 2" class="cat-pill text-[12px] uppercase tr04 font-semibold px-3 py-1.5 border border-[#0A0A0A]">STRATA 2</button>
-      <span id="resultCount" class="ml-auto text-[11px] uppercase tr08 text-[#737373] font-semibold">—</span>
-    </div>
-    <div id="grid" class="stagger grid grid-cols-2 lg:grid-cols-4 2xl:grid-cols-5 min-[2200px]:grid-cols-6 gap-x-5 gap-y-12"></div>
   </div>
 </section>
 
@@ -748,7 +718,7 @@
 
 <!-- MOBILE STICKY CTA -->
 <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-[#E5E5E5] px-4 py-3 z-40 flex gap-2">
-  <button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})" class="flex-1 bg-[#0A0A0A] text-white py-3 font-bold text-[12px] uppercase tr08">VER CATÁLOGO</button>
+  <button data-scroll="lineas" class="flex-1 bg-[#0A0A0A] text-white py-3 font-bold text-[12px] uppercase tr08">VER MODELOS</button>
   <button onclick="document.getElementById('openCart').click()" class="flex-1 bg-[#E10600] text-white py-3 font-bold text-[12px] uppercase tr08">MI CARRITO</button>
 </div>
 
@@ -1099,26 +1069,8 @@ function stars(r){
   return '★'.repeat(full) + (half?'½':'') + '☆'.repeat(5-full-(half?1:0));
 }
 
-function filterCatalog(cat){
-  state.cat = cat;
-  document.querySelectorAll('.cat-pill').forEach(p=>{
-    p.classList.toggle('active', p.dataset.cat===cat);
-  });
-  renderGrid();
-  document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});
-}
-
-function getFiltered(){
-  let list = PRODUCTS.filter(p => (state.cat==='ALL'||p.cat===state.cat) && (state.lens==='ALL'||p.lens===state.lens));
-  if(state.sort==='price-asc') list.sort((a,b)=>a.price-b.price);
-  if(state.sort==='price-desc') list.sort((a,b)=>b.price-a.price);
-  if(state.sort==='name') list.sort((a,b)=>a.title.localeCompare(b.title));
-  return list;
-}
-
 function productCard(p, compact=false){
   const disc = p.oldPrice ? Math.round((1 - p.price/p.oldPrice)*100) : 0;
-  const lowStock = p.stock <= 5;
   return `
     <article class="card-hover group ${compact?'min-w-[260px] md:min-w-[300px]':''}">
       <div class="relative aspect-square overflow-hidden product-visual cursor-pointer" onclick="openProduct('${p.id}')" style="background:#F5F5F5;">
@@ -1130,7 +1082,6 @@ function productCard(p, compact=false){
           ${p.badge ? `<span style="background:${p.badgeColor||'#0A0A0A'}" class="text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">${p.badge}</span>` : ''}
           ${disc ? `<span class="bg-[#E10600] text-white text-[10px] font-bold uppercase tr08 px-2.5 py-1.5">-${disc}%</span>` : ''}
         </div>
-        ${lowStock ? `<span class="absolute top-3 right-3 bg-white border border-[#E10600] text-[#E10600] text-[10px] font-bold uppercase tr08 px-2 py-1 flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-[#E10600] pulse-dot"></span>${p.stock} U.</span>` : ''}
         <button onclick="event.stopPropagation();addToCart('${p.id}')" class="quick-add absolute bottom-3 left-3 right-3 bg-[#0A0A0A] text-white py-3 font-bold text-[11px] uppercase tr08 hover:bg-[#E10600] transition-colors flex items-center justify-center gap-2">
           <span>AGREGAR RÁPIDO</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -1156,13 +1107,6 @@ function productCard(p, compact=false){
     </article>`;
 }
 
-function renderGrid(){
-  const list = getFiltered();
-  document.getElementById('resultCount').textContent = String(list.length).padStart(2,'0')+' PRODUCTOS';
-  document.getElementById('grid').innerHTML = list.length
-    ? list.map(p=>productCard(p)).join('')
-    : `<p class="col-span-full text-center py-20 text-[#737373]">Sin resultados para este filtro.</p>`;
-}
 
 function renderBestsellers(){
   const list = PRODUCTS.filter(p=>p.bestseller);
@@ -1294,7 +1238,7 @@ function renderModal(){
 
         <div class="flex items-center gap-2 mb-6 p-3 bg-[#F5F5F5]">
           <span class="w-2 h-2 bg-[#E10600] pulse-dot"></span>
-          <span class="text-[11px] uppercase tr08 font-semibold">${p.stock<=5?`SOLO ${p.stock} UNIDADES`:'EN STOCK'} · DESPACHO 24HS</span>
+          <span class="text-[11px] uppercase tr08 font-semibold">EN STOCK · DESPACHO 24HS</span>
         </div>
 
         <div class="border-t border-[#E5E5E5] pt-5">
@@ -1304,7 +1248,6 @@ function renderModal(){
             <dt class="text-[#737373] uppercase tr04">SKU</dt><dd class="font-mono">${p.sku}</dd>
             <dt class="text-[#737373] uppercase tr04">Lente</dt><dd class="font-semibold">${p.lensLabel}</dd>
             <dt class="text-[#737373] uppercase tr04">Uso</dt><dd class="font-semibold">${p.discipline}</dd>
-            <dt class="text-[#737373] uppercase tr04">Stock</dt><dd class="font-semibold">${p.stock} unidades</dd>
           </dl>
         </div>
         <div class="border-t border-[#E5E5E5] pt-5 mt-5">
@@ -1317,17 +1260,6 @@ function renderModal(){
     </div>`;
 }
 
-/* -------------------- FILTROS -------------------- */
-document.querySelectorAll('.filter-btn[data-lensfilter]').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.filter-btn[data-lensfilter]').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    state.lens = btn.dataset.lensfilter;
-    renderGrid();
-  });
-});
-document.querySelectorAll('.cat-pill').forEach(p=>p.addEventListener('click',()=>filterCatalog(p.dataset.cat)));
-document.getElementById('sort').addEventListener('change',e=>{state.sort=e.target.value;renderGrid();});
 
 document.getElementById('bsPrev').addEventListener('click',()=>document.getElementById('bestsellerTrack').scrollBy({left:-340,behavior:'smooth'}));
 document.getElementById('bsNext').addEventListener('click',()=>document.getElementById('bestsellerTrack').scrollBy({left:340,behavior:'smooth'}));
@@ -1457,7 +1389,6 @@ renderNewIn();
 renderSale();
 renderDiscLandings();
 
-renderGrid();
 renderCart();
 
 
@@ -1562,6 +1493,12 @@ document.getElementById('catSort').addEventListener('change',e=>{catState.sort =
 window.addEventListener('hashchange',route);
 window.addEventListener('popstate',route);
 route();
+
+document.querySelectorAll('[data-scroll]').forEach(el=>el.addEventListener('click',e=>{
+  e.preventDefault();
+  if(document.body.classList.contains('cat-mode')) goHome();
+  document.getElementById(el.dataset.scroll).scrollIntoView({behavior:'smooth'});
+}));
 
 /* -------------------- MENÚ CELULAR -------------------- */
 const mobileMenu = document.getElementById('mobileMenu');
