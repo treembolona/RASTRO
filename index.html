@@ -67,6 +67,41 @@
   .star{color:#FFB800;}
   .cat-pill{background:#fff;color:#0A0A0A;transition:all .2s ease;}
   .cat-pill:hover,.cat-pill.active{background:#0A0A0A;color:#fff;}
+
+  html{scroll-behavior:smooth;}
+  section[id]{scroll-margin-top:72px;}
+  #scrollBar{position:fixed;top:0;left:0;height:3px;width:100%;background:#E10600;transform:scaleX(0);transform-origin:left;z-index:60;pointer-events:none;}
+  .site-header{transition:transform .35s cubic-bezier(.4,0,.2,1);}
+  .site-header.hide{transform:translateY(-100%);}
+  .nav-link.current::after{transform:scaleX(1);background:#E10600;}
+  .hero-img{transform:scale(1.12);animation:heroIn 2.2s cubic-bezier(.2,.6,.2,1) forwards;will-change:transform;}
+  @keyframes heroIn{to{transform:scale(1.02)}}
+  .line-mask{display:block;overflow:hidden;}
+  .line-mask>span{display:block;transform:translateY(105%);animation:lineUp .9s cubic-bezier(.2,.7,.2,1) forwards;}
+  .line-mask:nth-child(2)>span{animation-delay:.12s;}
+  @keyframes lineUp{to{transform:none}}
+  .fade-up{opacity:0;transform:translateY(16px);animation:fadeUp .8s ease forwards;}
+  @keyframes fadeUp{to{opacity:1;transform:none}}
+  .btn-wipe{position:relative;overflow:hidden;z-index:0;}
+  .btn-wipe::before{content:"";position:absolute;inset:0;background:#E10600;transform:translateX(-101%);transition:transform .35s cubic-bezier(.4,0,.2,1);z-index:-1;}
+  .btn-wipe:hover::before{transform:none;}
+  .btn-wipe:hover{color:#fff !important;border-color:#E10600 !important;background:transparent !important;}
+  .parallax{will-change:transform;}
+  .stagger>*{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.6,.3,1);}
+  .stagger.in>*{opacity:1;transform:none;}
+  .stagger.in>*:nth-child(2){transition-delay:.06s}.stagger.in>*:nth-child(3){transition-delay:.12s}.stagger.in>*:nth-child(4){transition-delay:.18s}
+  .stagger.in>*:nth-child(5){transition-delay:.24s}.stagger.in>*:nth-child(6){transition-delay:.3s}.stagger.in>*:nth-child(7){transition-delay:.36s}.stagger.in>*:nth-child(8){transition-delay:.42s}
+  .flash{animation:flash 1.2s ease;}
+  @keyframes flash{0%{outline:4px solid transparent;outline-offset:-4px}20%{outline:4px solid #E10600;outline-offset:-4px}100%{outline:4px solid transparent;outline-offset:-4px}}
+  #searchPanel{opacity:0;pointer-events:none;transition:opacity .25s ease;}
+  #searchPanel.open{opacity:1;pointer-events:auto;}
+  #searchPanel .search-box{transform:translateY(-20px);transition:transform .3s cubic-bezier(.2,.6,.3,1);}
+  #searchPanel.open .search-box{transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;}
+    html{scroll-behavior:auto;}
+    .hero-img{transform:none;}.line-mask>span,.fade-up,.stagger>*,.reveal{opacity:1 !important;transform:none !important;}
+  }
 </style>
 </head>
 <body>
@@ -90,17 +125,18 @@
 </div>
 
 <!-- HEADER -->
-<header style="border-bottom:1px solid #E5E5E5;" class="sticky top-0 z-40 bg-white">
+<div id="scrollBar"></div>
+<header style="border-bottom:1px solid #E5E5E5;" class="site-header sticky top-0 z-40 bg-white">
   <div class="w-full px-6 md:px-10 xl:px-16 h-[72px] flex items-center justify-between">
     <a href="#" class="font-head italic font-extrabold text-[28px] text-[#0A0A0A] leading-none">RASTRO</a>
     <nav class="hidden lg:flex items-center gap-10">
-      <a href="#catalogo" class="nav-link filter-link font-head font-bold text-[14px] uppercase tr04" data-filter="ARMEGA">ARMEGA</a>
-      <a href="#catalogo" class="nav-link filter-link font-head font-bold text-[14px] uppercase tr04" data-filter="RACECRAFT 2">RACECRAFT 2</a>
-      <a href="#catalogo" class="nav-link filter-link font-head font-bold text-[14px] uppercase tr04" data-filter="ACCURI 2">ACCURI 2</a>
-      <a href="#catalogo" class="nav-link filter-link font-head font-bold text-[14px] uppercase tr04" data-filter="STRATA 2">STRATA 2</a>
+      <a href="#disc-armega" class="nav-link font-head font-bold text-[14px] uppercase tr04" data-section="disc-armega">ARMEGA</a>
+      <a href="#disc-racecraft" class="nav-link font-head font-bold text-[14px] uppercase tr04" data-section="disc-racecraft">RACECRAFT 2</a>
+      <a href="#disc-accuri" class="nav-link font-head font-bold text-[14px] uppercase tr04" data-section="disc-accuri">ACCURI 2</a>
+      <a href="#disc-strata" class="nav-link font-head font-bold text-[14px] uppercase tr04" data-section="disc-strata">STRATA 2</a>
     </nav>
     <div class="flex items-center gap-5">
-      <button aria-label="Buscar" class="w-5 h-5 flex items-center justify-center">
+      <button id="openSearch" aria-label="Buscar" class="w-5 h-5 flex items-center justify-center">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
       <button id="openCart" class="font-head font-bold text-[14px] uppercase tr04 hover:text-[#E10600] transition-colors flex items-center gap-1.5">
@@ -113,17 +149,17 @@
 
 <!-- HERO -->
 <section class="relative w-full overflow-hidden" style="height:88vh;min-height:600px;background:#0A0A0A;">
-  <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-00981-2.jpg?v=1788372491&width=2000" alt="Piloto MX con 100%" class="absolute inset-0 w-full h-full object-cover"/>
+  <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-00981-2.jpg?v=1788372491&width=2000" alt="Piloto MX con 100%" class="hero-img absolute inset-0 w-full h-full object-cover"/>
   <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10"></div>
   <div class="relative h-full w-full px-6 md:px-10 xl:px-16 flex flex-col justify-end pb-16 md:pb-24">
     <h1 class="font-head font-extrabold text-white uppercase leading-[0.9] text-[52px] md:text-[86px] lg:text-[104px] max-w-5xl">
-      Antiparras 100%<br/>en Argentina.
+      <span class="line-mask"><span>Antiparras 100%</span></span><span class="line-mask"><span>en Argentina.</span></span>
     </h1>
-    <p class="text-white/80 text-[14px] md:text-[16px] max-w-xl mt-6 leading-relaxed">
+    <p class="fade-up text-white/80 text-[14px] md:text-[16px] max-w-xl mt-6 leading-relaxed" style="animation-delay:.45s">
       Armega, Racecraft 2, Accuri 2 y Strata 2. Stock real desde Comodoro Rivadavia, envíos a todo el país.
     </p>
-    <div class="flex flex-wrap items-center gap-3 mt-8">
-      <a href="#catalogo" class="inline-block bg-white text-[#0A0A0A] px-8 py-4 font-bold text-[13px] uppercase tr08 hover:bg-[#E10600] hover:text-white transition-colors">
+    <div class="fade-up flex flex-wrap items-center gap-3 mt-8" style="animation-delay:.6s">
+      <a href="#catalogo" class="btn-wipe inline-block bg-white text-[#0A0A0A] px-8 py-4 font-bold text-[13px] uppercase tr08 hover:bg-[#E10600] hover:text-white transition-colors">
         Ver catálogo
       </a>
       <a href="https://wa.me/5492974042836" target="_blank" class="inline-block border border-white text-white px-8 py-4 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors">
@@ -142,7 +178,7 @@
         Cada modelo sirve para algo distinto. Tocá y mirá toda la línea.
       </p>
     </div>
-    <div id="discTiles" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    <div id="discTiles" class="stagger grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
   </div>
 </section>
 
@@ -193,7 +229,7 @@
 <section id="disc-armega" class="bg-white border-t border-[#E5E5E5] reveal">
   <div class="w-full grid grid-cols-1 lg:grid-cols-2">
     <div class="relative min-h-[400px] lg:min-h-[600px] overflow-hidden bg-[#0A0A0A]">
-      <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-00981-2.jpg?v=1788372491&width=2000" alt="Motocross Armega" class="absolute inset-0 w-full h-full object-cover"/>
+      <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-00981-2.jpg?v=1788372491&width=2000" alt="Motocross Armega" class="parallax absolute inset-0 w-full h-full object-cover"/>
       <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent lg:bg-none"></div>
       <div class="absolute bottom-6 left-6 lg:hidden">
         <span class="font-head font-extrabold text-white text-[56px] uppercase leading-none">Armega</span>
@@ -213,8 +249,8 @@
         <div class="w-px h-10 bg-[#E5E5E5]"></div>
         <div><span class="text-[11px] uppercase tr08 text-[#737373] block">Modelos</span><span class="font-head font-extrabold text-[28px]" id="armega-count">—</span></div>
       </div>
-      <div id="disc-armega-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
-      <button onclick="filterByCat('ARMEGA')" class="inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors w-fit">
+      <div id="disc-armega-grid" class="stagger grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
+      <button onclick="filterByCat('ARMEGA')" class="btn-wipe inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors w-fit">
         Ver todas las Armega
       </button>
     </div>
@@ -238,13 +274,13 @@
         <div class="w-px h-10 bg-white/15"></div>
         <div><span class="text-[11px] uppercase tr08 text-white/50 block">Modelos</span><span class="font-head font-extrabold text-[28px]" id="rc2-count">—</span></div>
       </div>
-      <div id="disc-rc2-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
-      <button onclick="filterByCat('RACECRAFT 2')" class="inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors w-fit">
+      <div id="disc-rc2-grid" class="stagger grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
+      <button onclick="filterByCat('RACECRAFT 2')" class="btn-wipe inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors w-fit">
         Ver todas las Racecraft 2
       </button>
     </div>
     <div class="relative min-h-[400px] lg:min-h-[600px] overflow-hidden order-1 lg:order-2">
-      <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-PRINT-04134.jpg?v=1788476917&width=1200" alt="Enduro Racecraft 2" class="absolute inset-0 w-full h-full object-cover"/>
+      <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-PRINT-04134.jpg?v=1788476917&width=1200" alt="Enduro Racecraft 2" class="parallax absolute inset-0 w-full h-full object-cover"/>
       <div class="absolute inset-0 bg-gradient-to-l from-black/60 via-transparent to-transparent lg:bg-none"></div>
       <div class="absolute bottom-6 right-6 lg:hidden">
         <span class="font-head font-extrabold text-white text-[48px] uppercase leading-none">RC2</span>
@@ -257,7 +293,7 @@
 <section id="disc-accuri" class="bg-[#FAFAFA] border-t border-[#E5E5E5] reveal">
   <div class="w-full grid grid-cols-1 lg:grid-cols-2">
     <div class="relative min-h-[400px] lg:min-h-[600px] overflow-hidden bg-[#0A0A0A]">
-      <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-02700_1.jpg?v=1788477327&width=1200" alt="MTB Accuri 2" class="absolute inset-0 w-full h-full object-cover"/>
+      <img src="https://www.100percent.com/cdn/shop/files/Stoo-FA26_MX-02700_1.jpg?v=1788477327&width=1200" alt="MTB Accuri 2" class="parallax absolute inset-0 w-full h-full object-cover"/>
       <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent lg:bg-none"></div>
       <div class="absolute bottom-6 left-6 lg:hidden">
         <span class="font-head font-extrabold text-white text-[48px] uppercase leading-none">Accuri 2</span>
@@ -277,8 +313,8 @@
         <div class="w-px h-10 bg-[#E5E5E5]"></div>
         <div><span class="text-[11px] uppercase tr08 text-[#737373] block">Modelos</span><span class="font-head font-extrabold text-[28px]" id="ac2-count">—</span></div>
       </div>
-      <div id="disc-ac2-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
-      <button onclick="filterByCat('ACCURI 2')" class="inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors w-fit">
+      <div id="disc-ac2-grid" class="stagger grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
+      <button onclick="filterByCat('ACCURI 2')" class="btn-wipe inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors w-fit">
         Ver todas las Accuri 2
       </button>
     </div>
@@ -302,13 +338,13 @@
         <div class="w-px h-10 bg-white/15"></div>
         <div><span class="text-[11px] uppercase tr08 text-white/50 block">Modelos</span><span class="font-head font-extrabold text-[28px]" id="st2-count">—</span></div>
       </div>
-      <div id="disc-st2-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
-      <button onclick="filterByCat('STRATA 2')" class="inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors w-fit">
+      <div id="disc-st2-grid" class="stagger grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"></div>
+      <button onclick="filterByCat('STRATA 2')" class="btn-wipe inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors w-fit">
         Ver todas las Strata 2
       </button>
     </div>
     <div class="relative min-h-[400px] lg:min-h-[600px] overflow-hidden order-1 lg:order-2">
-      <img src="https://www.100percent.com/cdn/shop/files/LoRes-100_-Dual_Pack_Armega-05898_4.jpg?v=1788477720&width=1200" alt="Trail Strata 2" class="absolute inset-0 w-full h-full object-cover"/>
+      <img src="https://www.100percent.com/cdn/shop/files/LoRes-100_-Dual_Pack_Armega-05898_4.jpg?v=1788477720&width=1200" alt="Trail Strata 2" class="parallax absolute inset-0 w-full h-full object-cover"/>
       <div class="absolute inset-0 bg-gradient-to-l from-black/60 via-transparent to-transparent lg:bg-none"></div>
       <div class="absolute bottom-6 right-6 lg:hidden">
         <span class="font-head font-extrabold text-white text-[48px] uppercase leading-none">Strata 2</span>
@@ -343,7 +379,7 @@
       <button data-cat="STRATA 2" class="cat-pill text-[12px] uppercase tr04 font-semibold px-3 py-1.5 border border-[#0A0A0A]">STRATA 2</button>
       <span id="resultCount" class="ml-auto text-[11px] uppercase tr08 text-[#737373] font-semibold">—</span>
     </div>
-    <div id="grid" class="grid grid-cols-2 lg:grid-cols-4 2xl:grid-cols-5 min-[2200px]:grid-cols-6 gap-x-5 gap-y-12"></div>
+    <div id="grid" class="stagger grid grid-cols-2 lg:grid-cols-4 2xl:grid-cols-5 min-[2200px]:grid-cols-6 gap-x-5 gap-y-12"></div>
   </div>
 </section>
 
@@ -351,7 +387,7 @@
 <section class="bg-[#0A0A0A] text-white reveal">
   <div class="w-full grid grid-cols-1 lg:grid-cols-12">
     <div class="lg:col-span-7 relative min-h-[420px] lg:min-h-[640px] overflow-hidden">
-      <img src="https://www.100percent.com/cdn/shop/files/Adamo_Argentina_2026_Fullspectrum_BS_DSC_3013.jpg?v=1788478365&width=1600" alt="Piloto con antiparras 100%" class="absolute inset-0 w-full h-full object-cover"/>
+      <img src="https://www.100percent.com/cdn/shop/files/Adamo_Argentina_2026_Fullspectrum_BS_DSC_3013.jpg?v=1788478365&width=1600" alt="Piloto con antiparras 100%" class="parallax absolute inset-0 w-full h-full object-cover"/>
       <div class="absolute inset-0 bg-gradient-to-br from-black/40 via-transparent to-black/60"></div>
     </div>
     <div class="lg:col-span-5 p-10 md:p-14 flex flex-col justify-center">
@@ -447,7 +483,7 @@
       </div>
     </div>
     <div class="lg:col-span-12 mt-10">
-      <a href="https://wa.me/5492974042836?text=Hola%2C%20necesito%20ayuda%20para%20elegir%20una%20antiparra" target="_blank" class="inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors">
+      <a href="https://wa.me/5492974042836?text=Hola%2C%20necesito%20ayuda%20para%20elegir%20una%20antiparra" target="_blank" class="btn-wipe inline-block border border-white px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-white hover:text-[#0A0A0A] transition-colors">
         Dudas → WhatsApp
       </a>
     </div>
@@ -461,7 +497,7 @@
       <h2 class="font-head font-extrabold text-[36px] md:text-[48px] uppercase leading-none mb-4">¿Ya rodaste con la tuya?</h2>
       <p class="text-[15px] text-[#555] leading-relaxed max-w-md">Estamos juntando las primeras reseñas de quienes compraron en RASTRO. Mandanos una foto en pista y tu opinión, y la publicamos acá.</p>
     </div>
-    <a href="https://wa.me/5492974042836?text=Hola%20RASTRO%2C%20quiero%20dejar%20mi%20rese%C3%B1a" target="_blank" class="inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors w-fit md:justify-self-end">Dejar mi reseña</a>
+    <a href="https://wa.me/5492974042836?text=Hola%20RASTRO%2C%20quiero%20dejar%20mi%20rese%C3%B1a" target="_blank" class="btn-wipe inline-block border border-[#0A0A0A] px-7 py-3.5 font-bold text-[13px] uppercase tr08 hover:bg-[#0A0A0A] hover:text-white transition-colors w-fit md:justify-self-end">Dejar mi reseña</a>
   </div>
 </section>
 
@@ -570,10 +606,10 @@
     <div>
       <h5 class="font-head font-bold uppercase text-[13px] tr08 mb-5">CATEGORÍAS</h5>
       <ul class="space-y-3 text-[13px] text-white/60">
-        <li><button onclick="filterByCat('ARMEGA')" class="hover:text-white">Armega</button></li>
-        <li><button onclick="filterByCat('RACECRAFT 2')" class="hover:text-white">Racecraft 2</button></li>
-        <li><button onclick="filterByCat('ACCURI 2')" class="hover:text-white">Accuri 2</button></li>
-        <li><button onclick="filterByCat('STRATA 2')" class="hover:text-white">Strata 2</button></li>
+        <li><a href="#disc-armega" class="hover:text-white">Armega</a></li>
+        <li><a href="#disc-racecraft" class="hover:text-white">Racecraft 2</a></li>
+        <li><a href="#disc-accuri" class="hover:text-white">Accuri 2</a></li>
+        <li><a href="#disc-strata" class="hover:text-white">Strata 2</a></li>
       </ul>
     </div>
     <div>
@@ -625,6 +661,18 @@
 <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-[#E5E5E5] px-4 py-3 z-40 flex gap-2">
   <button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})" class="flex-1 bg-[#0A0A0A] text-white py-3 font-bold text-[12px] uppercase tr08">VER CATÁLOGO</button>
   <button onclick="document.getElementById('openCart').click()" class="flex-1 bg-[#E10600] text-white py-3 font-bold text-[12px] uppercase tr08">MI CARRITO</button>
+</div>
+
+<!-- BUSCADOR -->
+<div id="searchPanel" class="fixed inset-0 z-[70] bg-black/80" aria-hidden="true">
+  <div class="search-box bg-white w-full px-6 md:px-10 xl:px-16 pt-8 pb-10">
+    <div class="flex items-center gap-4 border-b-2 border-[#0A0A0A] pb-3">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="search" placeholder="Buscá modelo, color o lente" class="flex-1 font-head font-bold uppercase text-[24px] md:text-[36px] tr04 outline-none bg-transparent"/>
+      <button id="closeSearch" aria-label="Cerrar" class="font-head font-bold text-[14px] uppercase tr08 hover:text-[#E10600]">Cerrar</button>
+    </div>
+    <div id="searchResults" class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-4 mt-6 max-h-[60vh] overflow-y-auto"></div>
+  </div>
 </div>
 
 <!-- CART DRAWER -->
@@ -1181,7 +1229,6 @@ function renderModal(){
 }
 
 /* -------------------- FILTROS -------------------- */
-document.querySelectorAll('.filter-link').forEach(el=>el.addEventListener('click',()=>filterByCat(el.dataset.filter)));
 document.querySelectorAll('.filter-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
     document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
@@ -1323,6 +1370,94 @@ renderDiscLandings();
 
 renderGrid();
 renderCart();
+
+
+/* -------------------- EFECTOS -------------------- */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const header = document.querySelector('.site-header');
+const bar = document.getElementById('scrollBar');
+const parallaxEls = [...document.querySelectorAll('.parallax')];
+let lastY = window.scrollY, ticking = false;
+function onScroll(){
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.transform = `scaleX(${max>0 ? y/max : 0})`;
+  if(y > 400 && y > lastY + 4) header.classList.add('hide');
+  else if(y < lastY - 4 || y < 400) header.classList.remove('hide');
+  lastY = y;
+  if(!reduceMotion){
+    parallaxEls.forEach(el=>{
+      const r = el.parentElement.getBoundingClientRect();
+      if(r.bottom < 0 || r.top > window.innerHeight) return;
+      const offset = (r.top + r.height/2 - window.innerHeight/2) * -0.08;
+      el.style.transform = `translateY(${offset}px) scale(1.12)`;
+    });
+  }
+  ticking = false;
+}
+window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true;}},{passive:true});
+onScroll();
+
+const staggerIO = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');staggerIO.unobserve(e.target);}});
+},{threshold:0.05});
+document.querySelectorAll('.stagger').forEach(el=>staggerIO.observe(el));
+
+/* -------------------- NAVEGACIÓN POR CATEGORÍA -------------------- */
+const SECTION_ALIAS = {armega:'disc-armega', racecraft:'disc-racecraft', 'racecraft-2':'disc-racecraft', accuri:'disc-accuri', 'accuri-2':'disc-accuri', strata:'disc-strata', 'strata-2':'disc-strata'};
+const navLinks = [...document.querySelectorAll('.nav-link[data-section]')];
+const spyIO = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) navLinks.forEach(a=>a.classList.toggle('current', a.dataset.section===e.target.id));
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+navLinks.forEach(a=>{const sec=document.getElementById(a.dataset.section); if(sec) spyIO.observe(sec);});
+
+function goToSection(id){
+  const sec = document.getElementById(id);
+  if(!sec) return;
+  sec.classList.add('in');
+  sec.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'});
+  sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash');
+}
+document.querySelectorAll('a[href^="#disc-"]').forEach(a=>a.addEventListener('click',ev=>{
+  ev.preventDefault();
+  const id = a.getAttribute('href').slice(1);
+  history.replaceState(null,'','#'+Object.keys(SECTION_ALIAS).find(k=>SECTION_ALIAS[k]===id));
+  goToSection(id);
+}));
+function openFromHash(){
+  const key = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  if(SECTION_ALIAS[key]) setTimeout(()=>goToSection(SECTION_ALIAS[key]),150);
+}
+window.addEventListener('hashchange',openFromHash);
+openFromHash();
+
+/* -------------------- BUSCADOR -------------------- */
+const searchPanel = document.getElementById('searchPanel');
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+function openSearch(){searchPanel.classList.add('open');searchPanel.setAttribute('aria-hidden','false');document.body.classList.add('scroll-lock');setTimeout(()=>searchInput.focus(),50);runSearch();}
+function closeSearch(){searchPanel.classList.remove('open');searchPanel.setAttribute('aria-hidden','true');document.body.classList.remove('scroll-lock');}
+function runSearch(){
+  const q = searchInput.value.trim().toLowerCase();
+  const list = q ? PRODUCTS.filter(p=>[p.title,p.cat,p.lensLabel,p.lens,p.discipline].join(' ').toLowerCase().includes(q)) : PRODUCTS.slice(0,6);
+  searchResults.innerHTML = list.length ? list.map(p=>`
+    <button class="text-left group" data-id="${p.id}">
+      <div class="aspect-square bg-[#F0F0F0] overflow-hidden mb-2"><img src="${p.img}" alt="${p.title}" loading="lazy" class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"/></div>
+      <p class="font-head font-bold uppercase text-[13px] tr04 leading-tight group-hover:text-[#E10600]">${p.title}</p>
+      <p class="text-[12px] text-[#737373]">$${p.price.toLocaleString('es-AR')}</p>
+    </button>`).join('') : `<p class="col-span-full text-[#737373] py-8">No encontramos "${searchInput.value}". Probá con otro modelo o color.</p>`;
+}
+document.getElementById('openSearch').addEventListener('click',openSearch);
+document.getElementById('closeSearch').addEventListener('click',closeSearch);
+searchPanel.addEventListener('click',e=>{if(e.target===searchPanel) closeSearch();});
+searchInput.addEventListener('input',runSearch);
+searchResults.addEventListener('click',e=>{const b=e.target.closest('[data-id]'); if(b){closeSearch(); openProduct(b.dataset.id);}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && searchPanel.classList.contains('open')) closeSearch();
+  if(e.key==='/' && !/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();openSearch();}
+});
 
 if(localStorage.getItem('cookieOk')==='1'){const cb=document.getElementById('cookieBar');if(cb)cb.remove();}
 </script>
